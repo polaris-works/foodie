@@ -513,6 +513,89 @@
         <span data-i18n="nav.settings">Settings</span>
       </button>
     </nav>
+<div id="cuisine-sheet" class="sheet-layer" hidden="">
+      <div id="cuisine-veil" class="sheet-veil">
+</div>
+      <form id="cuisine-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cuisine-sheet-title" autocomplete="off" novalidate="">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="cuisine-sheet-title" class="sheet-title main">Edit cooking style</h2>
+<button id="cuisine-close" class="button tonal" type="button" data-i18n="place.close">Close</button>
+</header>
+        <div class="sheet-body">
+          <label class="field">
+<input id="cuisine-name" class="input field-input" type="text" maxlength="80" required="" placeholder="Name" aria-describedby="cuisine-name-error" value="Brunch">
+<span class="field-label" data-i18n="place.name">Name</span>
+</label>
+          <p id="cuisine-name-error" class="input-help danger" hidden="">You already have a cooking style with that name.</p>
+          <fieldset class="place-group">
+            <legend class="field-label">Emoji</legend>
+            <div class="emoji-grid">
+<button class="emoji-pick" type="button" aria-pressed="false">🍕</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍔</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🌮</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🌯</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥙</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍣</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍜</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍝</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥘</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍲</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍛</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥗</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥪</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥖</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥐</button>
+<button class="emoji-pick" type="button" aria-pressed="true">🥞</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🧇</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍳</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥓</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍗</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥩</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍤</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🦐</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🦞</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🐟</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍱</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥟</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥡</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍙</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🫕</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🧆</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥮</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍰</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍩</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍪</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍦</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🧁</button>
+<button class="emoji-pick" type="button" aria-pressed="false">☕</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🧋</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍷</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍺</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🍹</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🥤</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🚚</button>
+<button class="emoji-pick" type="button" aria-pressed="false">🌿</button>
+</div>
+            <label class="field">
+<input id="cuisine-emoji" class="input field-input" type="text" maxlength="16" placeholder="Or type any emoji" value="🥞">
+<span class="field-label">Or type any emoji</span>
+</label>
+          </fieldset>
+        </div>
+        <footer class="sheet-foot">
+<button id="cuisine-delete" class="button outline danger" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span>Delete</span>
+</button>
+<button class="button primary wide" type="submit" data-i18n="place.save">Save</button>
+</footer>
+      </form>
+    </div>
 <div id="whatsnew-sheet" class="sheet-layer" hidden="">
       <div id="whatsnew-veil" class="sheet-veil">
 </div>
@@ -561,6 +644,65 @@
 </label>
           <label class="field">
 <select id="place-cuisine" class="select field-input">
+<optgroup label="My styles" data-group="mine">
+<option value="c-1">🚚 Food trucks</option>
+<option value="c-2">🥞 Brunch</option>
+</optgroup>
+<optgroup label="Cuisines of the world" data-group="origin">
+<option value="spanish">🥘 Spanish</option>
+<option value="tapas">🍤 Tapas</option>
+<option value="mexican" selected>🌮 Mexican</option>
+<option value="japanese">🍣 Japanese</option>
+<option value="italian">🍝 Italian</option>
+<option value="asian">🥢 Asian</option>
+<option value="indian">🍛 Indian</option>
+<option value="peruvian">🐟 Peruvian</option>
+<option value="mediterranean">🫒 Mediterranean</option>
+<option value="american">🍟 American</option>
+<option value="chinese">🥡 Chinese</option>
+<option value="thai">🥥 Thai</option>
+<option value="vietnamese">🍲 Vietnamese</option>
+<option value="korean">🍚 Korean</option>
+<option value="taiwanese">🧋 Taiwanese</option>
+<option value="arabic">🧆 Arabic</option>
+<option value="moroccan">🫖 Moroccan</option>
+<option value="greek">🍢 Greek</option>
+<option value="latin">🥭 Latin American</option>
+<option value="venezuelan">🫓 Venezuelan</option>
+<option value="texmex">🌯 Tex-Mex</option>
+<option value="grill">🥩 Grill</option>
+<option value="gourmet">🍷 Fine dining</option>
+<option value="international">🌍 International</option>
+</optgroup>
+<optgroup label="Dishes" data-group="dish">
+<option value="pizza">🍕 Pizza</option>
+<option value="burger">🍔 Burgers</option>
+<option value="kebab">🥙 Kebab</option>
+<option value="sushi">🍱 Sushi</option>
+<option value="poke">🐠 Poke</option>
+<option value="ramen">🍜 Ramen</option>
+<option value="chicken">🍗 Chicken</option>
+<option value="sandwiches">🥖 Sandwiches</option>
+<option value="seafood">🦞 Seafood</option>
+<option value="bakery">🥐 Bakery</option>
+</optgroup>
+<optgroup label="Diets" data-group="diet">
+<option value="vegetarian">🥗 Vegetarian</option>
+<option value="healthy">🥑 Healthy</option>
+<option value="vegan">🌱 Vegan</option>
+<option value="glutenfree">🌾 Gluten-free</option>
+<option value="halal">☪️ Halal</option>
+</optgroup>
+<optgroup label="Breakfast and treats" data-group="moment">
+<option value="cafe">☕ Cafe</option>
+<option value="dessert">🍰 Desserts</option>
+<option value="breakfast">🍳 Breakfast</option>
+<option value="snacks">🍿 Snacks</option>
+<option value="icecream">🍨 Ice cream</option>
+</optgroup>
+<option value="other">🍽️ Other</option>
+<!-- An orphan id (its style was deleted): kept on save, shown as Other. -->
+<option value="c-orphan" hidden>🍽️ Other</option>
 </select>
 <span class="field-label" data-i18n="place.cuisine">Cuisine</span>
 </label>
@@ -752,7 +894,7 @@
           </div>
           <div id="filter-distance" class="filter-part cluster" hidden="">
 </div>
-          <div id="filter-cuisine" class="filter-part cluster" hidden="">
+          <div id="filter-cuisine" class="filter-part filter-groups" hidden="">
 </div>
           <form id="filter-max" class="filter-part" autocomplete="off" hidden="">
             <p class="filter-hint" data-i18n="filter.maxPriceHint">Dishes with no price or a higher price drop out.</p>

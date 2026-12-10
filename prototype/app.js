@@ -27,7 +27,51 @@
     if (target.matches('.filter-chip[aria-haspopup]')) return openSheet('filter-sheet');
     if (target.matches('.filter-chip')) return target.setAttribute('aria-pressed', String(target.getAttribute('aria-pressed') !== 'true'));
     if (target.id === 'show-whatsnew') return openSheet('whatsnew-sheet');
+    if (target.matches('.cuisine-row, #cuisine-add')) return openCuisine(target);
+    if (target.matches('.emoji-pick')) return pickEmoji(target.textContent);
+    if (target.id === 'cuisine-delete') return deleteCuisine();
   });
-  document.addEventListener('submit', (event) => { event.preventDefault(); closeSheets(); });
+
+  // Cooking styles: the sheet edits a row or adds one; Delete closes it and offers Undo in the toast.
+  const $ = (id) => document.getElementById(id);
+  let editing = null;
+  const pickEmoji = (emoji) => {
+    $('cuisine-emoji').value = emoji;
+    document.querySelectorAll('.emoji-pick').forEach((pick) => pick.setAttribute('aria-pressed', String(pick.textContent === emoji)));
+  };
+  const showError = (shown) => {
+    $('cuisine-name-error').hidden = !shown;
+    $('cuisine-name').toggleAttribute('aria-invalid', shown);
+  };
+  const openCuisine = (row) => {
+    editing = row.matches('.cuisine-row') ? row : null;
+    $('cuisine-sheet-title').textContent = editing ? 'Edit cooking style' : 'New cooking style';
+    $('cuisine-delete').hidden = !editing;
+    $('cuisine-name').value = editing?.querySelector('.settings-row-label').textContent ?? '';
+    pickEmoji(editing?.querySelector('.cuisine-emoji').textContent ?? '');
+    showError(false);
+    openSheet('cuisine-sheet');
+  };
+  const deleteCuisine = () => {
+    const name = editing.querySelector('.settings-row-label').textContent;
+    const row = editing;
+    row.hidden = true;
+    closeSheets();
+    $('toast-text').textContent = `“${name}” deleted.`;
+    $('toast-action').textContent = 'Undo';
+    $('toast-action').hidden = false;
+    $('toast-action').onclick = () => { row.hidden = false; $('toast').hidden = true; };
+    $('toast').hidden = false;
+  };
+  document.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (event.target.id === 'cuisine-form') {
+      const name = $('cuisine-name').value.trim().toLowerCase();
+      const taken = [...document.querySelectorAll('.cuisine-row:not([hidden]) .settings-row-label')]
+        .some((label) => label.closest('.cuisine-row') !== editing && label.textContent.toLowerCase() === name);
+      if (taken) return showError(true);
+    }
+    closeSheets();
+  });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSheets(); });
 })();
