@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Toast order and Back on a layer that stays (LYR-1): `#toast` follows `main` in `index.html`, so Tab reaches
+  Undo after the content. Back on an account screen that must stay calls `history.forward()` instead of
+  `pushState` inside popstate, so it adds no entry.
 - Offline notices (SW-14, SW-15, SW-16): the first worker to take control of a profile shows `toast.offlineReady`
   once (`takeOfflineReady`, key `pwa-foodie.offline-ready`). Offline, `#subtitle` shows `status.offline` and,
   signed in, `status.waiting` (`offline-status`). `navigator.storage.persist()` moves from the start to the
