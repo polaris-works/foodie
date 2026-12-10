@@ -24,6 +24,16 @@ npm test          # node:test; starts a throwaway postgres:17-alpine with Docker
 ## API
 
 - `GET /v1/meta` → `{ googleClientId, version }`; `version` comes from `package.json`.
+- The routes below need `Authorization: Bearer <bodega access token>` (aud `foodie`, access `approved`).
+- `POST /v1/sync/push` `{ changes: [{ changeId, kind, key, data, deleted, schemaVersion }] }`, at most
+  500 → `{ results: [{ changeId, status: applied|duplicate|rejected, revision?, fields? }] }`. Each
+  applied change takes the next server revision; the last one wins. A tombstone stores no data.
+- `GET /v1/sync/pull?since=<revision>&limit=<1..500>` → `{ records, nextSince, hasMore }`, the
+  caller's records after `since`, by revision.
+- `PUT /v1/photos/<sha256>` raw JPEG or WebP (by magic bytes), at most 307200 bytes → 201 new,
+  200 already stored; 413 `too_large`, 415 `unsupported_type`, 422 `hash_mismatch`.
+- `GET /v1/photos/<sha256>` → the bytes, `Cache-Control: private, max-age=31536000, immutable`.
+- Once a day the API deletes the photos that no live place names and that nothing named for 30 days.
 - An error is `application/problem+json`: `{ type: "urn:foodie:problem:<code>", status, code }`,
   `code` one of `unauthorized`, `access_pending`, `access_revoked`, `bad_request`, `not_found`,
   `too_large`, `unsupported_type`, `hash_mismatch`.
