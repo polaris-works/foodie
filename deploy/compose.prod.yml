@@ -1,0 +1,33 @@
+# Production stack: the foodie API. The server Caddy terminates TLS and forwards /v1 to it through the external
+# network edge (deploy/caddy/foodie.caddy). The database is `foodie` in the shared Postgres `db` of pwa-server,
+# on the external network db: the API migrates as foodie_owner at start, then serves as foodie_app.
+# No port is published: deploy.sh checks /v1/meta with docker exec. Every secret comes from the env file
+# named in RUNBOOK.md.
+# Run it from the repository root: docker compose -f deploy/compose.prod.yml up -d
+name: foodie-prod
+
+services:
+  api:
+    # deploy.sh sets API_IMAGE to the image it loaded and starts it with --no-build.
+    image: ${API_IMAGE:-foodie-api:prod}
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    env_file: /etc/foodie/prod.env
+    networks:
+      edge: {aliases: [foodie-api]}
+      db: {}
+    mem_limit: 128m
+    healthcheck:
+      # node:22-alpine has the busybox wget.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/v1/meta"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  # Both are created once by hand on pwa-server. `docker compose down` leaves them.
+  edge: {external: true, name: edge}
+  db: {external: true, name: db}

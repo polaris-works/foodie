@@ -10,6 +10,10 @@ User-visible changes, newest first.
   location (`place.routeNamed`). `distanceText` is exported from `src/ui/place.js`. The
   "Can't decide?" banner gets the kicker `explore.decideKicker`, a pill button and a wheel badge
   (PLC-36). The prototype language swap now lists texts hidden by a placeholder-only entry.
+- `deploy/` deploys the foodie API: `server/Dockerfile` (`node:22-alpine` by digest),
+  `compose.prod.yml` (`foodie-prod-api-1`, 128 MB, networks `edge` and `db`), `deploy.sh`
+  (`pg_dump` first, `--dry-run`, `--rollback`), `caddy/foodie.caddy` (`/v1/auth` to bodega, `/v1` to
+  the API, the rest to Pages) and `RUNBOOK.md`.
 - `server/` holds the foodie API skeleton: `node:http` with `pg` and `jose`, numbered SQL
   migrations (`001_schema.sql`: `records`, `record_revision`, `applied_changes`, `photos`),
   `GET /v1/meta` and problems `{ type, status, code }`. Its tests start a throwaway Postgres in

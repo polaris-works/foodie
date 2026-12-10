@@ -1,0 +1,38 @@
+# Spinach (foodie) on the server Caddy: /v1/auth to bodega's API, the rest of /v1 to the foodie API, and the
+# app on GitHub Pages otherwise. The server Caddyfile imports this file in place of `import app spinach foodie
+# polaris-works`; deploy/deploy.sh copies it to /etc/caddy/foodie/foodie.caddy.
+
+# The body of the `app` snippet of the server Caddyfile for foodie on polaris-works.
+(foodie_pages) {
+	rewrite * /foodie{uri}
+	reverse_proxy https://polaris-works.github.io {
+		header_up Host {upstream_hostport}
+		# GitHub serves static files and needs no client IP: it sees only this server.
+		header_up -X-Forwarded-For
+		header_down Location ^https?://polaris-works\.github\.io/foodie(.*)$ https://{host}$1
+	}
+}
+
+spinach.{$APPS_DOMAIN} {
+	encode zstd gzip
+
+	handle /v1/auth/* {
+		# Sign-in and refresh are bodega's: the foodie API only checks its tokens.
+		reverse_proxy {$BODEGA_API:bodega-api:8080}
+	}
+
+	handle /v1/* {
+		# foodie-api is the alias of the API on the external network edge, which Caddy joins too.
+		reverse_proxy {$FOODIE_API:foodie-api:8080}
+	}
+
+	handle {
+		import foodie_pages
+	}
+}
+
+# The legacy name keeps the app only: its origin holds the data of old installs, and it has no API.
+spinach.{$LEGACY_APPS_DOMAIN} {
+	encode zstd gzip
+	import foodie_pages
+}
