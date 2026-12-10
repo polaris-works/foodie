@@ -55,7 +55,8 @@
     history.pushState(null, '', format(route));
     render(route);
   };
-  addEventListener('popstate', () => render(parse(location.hash) ?? { view: 'explore' }, { from: shown }));
+  // Back with a sheet open pops its `{ sheet: true }` entry: it closes the sheet and keeps the view (UX NAV-14).
+  addEventListener('popstate', () => (opener ? hideSheets() : render(parse(location.hash) ?? { view: 'explore' }, { from: shown })));
 
   // A deep link keeps Explore under it, so Back from it lands in the app, not outside it.
   const start = parse(location.hash) ?? shown;
@@ -63,14 +64,31 @@
   if (start.view !== 'explore') history.pushState(null, '', format(start));
   render(start, { focus: false });
 
-  // Sheets: each page holds every sheet in a hidden `.sheet-layer`; the veil, the head button or Escape closes it.
+  // Sheets: each page holds every sheet in a hidden `.sheet-layer`; the veil, the head button, Escape or Back
+  // closes it. While one is open the page under it is inert, and closing it gives the focus back (UX DESK-1, DESK-2, LAY-8).
+  const BACKGROUND = '.app-header, main, .fab, .nav-bar, #toast';
+  let opener = null;
+  const setInert = (inert) => document.querySelectorAll(BACKGROUND).forEach((element) => { element.inert = inert; });
   const openSheet = (id) => {
     const layer = document.getElementById(id);
     if (!layer) return;
+    if (!opener) {
+      opener = document.activeElement;
+      setInert(true);
+      history.pushState({ sheet: true }, '');
+    }
     layer.hidden = false;
-    layer.querySelector('input')?.focus();
+    const first = (selector) => [...layer.querySelectorAll(selector)].find((element) => element.checkVisibility());
+    (first('input') ?? first('button'))?.focus();
   };
-  const closeSheets = () => document.querySelectorAll('.sheet-layer').forEach((layer) => { layer.hidden = true; });
+  const hideSheets = () => {
+    document.querySelectorAll('.sheet-layer').forEach((layer) => { layer.hidden = true; });
+    setInert(false);
+    opener?.focus();
+    opener = null;
+  };
+  // The sheet's history entry goes too, so the next Back leaves the view; popstate then hides the sheet.
+  const closeSheets = () => (history.state?.sheet ? history.back() : hideSheets());
 
   document.addEventListener('click', (event) => {
     if (event.target.matches('.sheet-veil') || event.target.closest('.sheet-head .button')) return closeSheets();
