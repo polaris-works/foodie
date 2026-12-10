@@ -66,7 +66,7 @@
 
   // Sheets: each page holds every sheet in a hidden `.sheet-layer`; the veil, the head button, Escape or Back
   // closes it. While one is open the page under it is inert, and closing it gives the focus back (UX DESK-1, DESK-2, LAY-8).
-  const BACKGROUND = '.app-header, main, .fab, .nav-bar, #toast';
+  const BACKGROUND = '.skip-link, .app-header, main, .fab, .nav-bar, #toast';
   let opener = null;
   const setInert = (inert) => document.querySelectorAll(BACKGROUND).forEach((element) => { element.inert = inert; });
   const openSheet = (id) => {
