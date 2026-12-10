@@ -84,7 +84,8 @@
   const hideSheets = () => {
     document.querySelectorAll('.sheet-layer').forEach((layer) => { layer.hidden = true; });
     setInert(false);
-    opener?.focus();
+    // A deleted cuisine row is hidden: the focus goes to the toast's Undo, else to Add (UX LAY-8).
+    [opener, $('toast-action'), $('cuisine-add')].find((element) => element?.isConnected && element.checkVisibility())?.focus();
     opener = null;
   };
   // The sheet's history entry goes too, so the next Back leaves the view; popstate then hides the sheet.
