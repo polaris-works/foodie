@@ -34,3 +34,26 @@ test('Settings shows the offline status and the changes that wait to sync (UX PW
   assert.match(html, /<p id="subtitle" class="app-header-subtitle offline-status">Offline · your places are on this device · 3 changes wait to sync<\/p>/);
   assert.match(html, /<div id="account-row" class="settings-row">/);
 });
+
+const css = readFileSync(new URL('css/styles.css', dir), 'utf8');
+const token = (name) => css.match(new RegExp(`${name}: light-dark\\((#[0-9a-f]{6}), (#[0-9a-f]{6})\\)`)).slice(1);
+const luminance = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+test('--control is at least 3:1 on --surface and --bg in both themes (UX VIS-2)', () => {
+  const control = token('--control');
+  for (const ground of ['--surface', '--bg']) {
+    token(ground).forEach((hex, theme) => assert.ok(contrast(control[theme], hex) >= 3, `${ground} theme ${theme}`));
+  }
+});
+
+test('an input has 16px text and grows with text spacing (UX FORM-9, VIS-6)', () => {
+  assert.match(css, /\.input \{\s*font-size: max\(1rem, 16px\);\s*height: auto;\s*min-height: var\(--tap\);\s*\}/);
+});
