@@ -27,7 +27,10 @@ test('the design system has rules to run', () => {
   assert.ok(RULES.length > 0);
 });
 
-for (const rule of RULES) test(rule.title, () => assert.deepEqual(rule.check(files), []));
+// D1: the app keeps the input focus ring that FOCUS-1 forbids (UX VIS-7) until pwa-design-system drops the rule.
+const waived = (rule, finding) => rule.id === 'FOCUS-1' && finding.endsWith('.input:focus-visible { outline: 2px solid var(--text) }');
+
+for (const rule of RULES) test(rule.title, () => assert.deepEqual(rule.check(files).filter((finding) => !waived(rule, finding)), []));
 
 test('the parts of the app are documented in styles.css (DSV-3)', () => {
   const names = parseCatalog({ css: read('styles.css'), sprite: files.sprite }).components.map((part) => part.name);

@@ -21,7 +21,8 @@
     --text: light-dark(#1a1a1a, #f5f0eb); /* charred truffle */
     --muted: light-dark(#6b564c, #b9aa9f);
     --line: light-dark(#e9e2da, #3a312a);
-    --control: light-dark(#d7ccc8, #4a4039);
+    --control: light-dark(#937f75, #806f65); /* input borders: 3.6:1 on --bg and --surface in both themes */
+    --text-input: max(1rem, 16px); /* input text: a phone does not zoom on focus (UX FORM-9) */
     --primary: light-dark(#b33f00, #ff8f59); /* paprika, dark enough for white text: 5.8:1 */
     --on-primary: light-dark(#ffffff, #2a0e00); /* 5.8:1 light, 8.0:1 dark */
     --paprika: light-dark(#e65100, #ff7a2f); /* the brand hue for art and the wheel; text on it is --on-wheel-1, never white */
@@ -863,6 +864,19 @@
 
   .rating-star[aria-pressed="true"] > .icon {
     fill: currentColor;
+  }
+
+  /* An input: 16px text, so a phone does not zoom on focus; the box grows with text spacing. */
+  .input {
+    font-size: var(--text-input);
+    height: auto;
+    min-height: var(--tap);
+  }
+
+  /* An input keeps the focus ring: a darker border alone is not enough (UX VIS-7). */
+  .input:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
   }
 
   /* The select of a field draws the border of an input. */
