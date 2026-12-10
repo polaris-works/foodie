@@ -34,7 +34,7 @@ export const metaOf = (place) => {
 };
 
 // The distance as text, `1,5 km` in Spanish (LOC-6).
-const distanceText = (km) => {
+export const distanceText = (km) => {
   const { key, params } = distanceLabel(km);
   const number = new Intl.NumberFormat(lang);
   return t(key, Object.fromEntries(Object.entries(params).map(([name, value]) => [name, number.format(value)])));

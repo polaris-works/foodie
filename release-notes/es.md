@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- **Explorar** tiene tarjetas nuevas: una banda grande con el plato de cada cocina, a qué distancia está el sitio, tu valoración y el precio, y el corazón en su esquina. Los platos estrella van en **Platos que debes pedir**, y un sitio con ubicación tiene un botón que abre la ruta. **¿Indeciso hoy?** tiene un aspecto nuevo.
 
 ## 0.2.2 - 2026-11-13
 

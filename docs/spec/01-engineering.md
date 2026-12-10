@@ -29,7 +29,7 @@
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
 | `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
-| `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
+| `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
 | `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position` |
 | `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position` |
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |

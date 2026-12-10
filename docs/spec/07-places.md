@@ -84,18 +84,21 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-20** Explore lists the places as cards, in the order of PLC-19, from `visiblePlaces` with
   the text of the search, the filters of the device (PLC-32) and the location of the fresh fix
   (`currentFix`, LOC-7), or no position when there is none.
-- **PLC-21** A card shows the cuisine tile, the name, `place.meta` (the cuisine and the area, or the
-  cuisine alone), the tier as `tier.<n>` (`€` to `€€€€`), the distance of LOC-6 when a fresh fix
-  and a location of the place are known, the own rating with a star, up to two
-  star dishes in `sortDishes` order, and the heart. The tile shows the emoji of the cuisine on
-  `--tile-<n>`, a soft tint of `--wheel-<n>`: n is the index of the cuisine in `CUISINES`, modulo
-  4, plus 1. The tile holds no text.
+- **PLC-21** A card starts with a media band: the emoji of the cuisine on `--tile-<n>`, a soft
+  tint of `--wheel-<n>` (n is the index of the cuisine in `CUISINES`, modulo 4, plus 1). On the
+  bottom of the band, the distance of LOC-6 (when a fresh fix and a location of the place are
+  known) and the area, then the own rating with a star and the tier as `tier.<n>` (`€` to
+  `€€€€`). The heart is on the band. Below the band: the name, the cuisine, and up to two star
+  dishes in `sortDishes` order in a tray under `explore.mustOrder`. A place with a location has
+  a route button, `place.routeNamed`, that opens `routeUrl` in a new tab. The detail and the
+  roulette keep the cuisine tile, which holds no text.
 - **PLC-22** The search above the cards filters them at each key, as PLC-17 says. It is not
   stored. With no place, the search hides and Explore shows `explore.emptyTitle`,
   `explore.empty` and **Add place**. With places and no match, it shows `explore.noMatch`.
 - **PLC-23** **+** and **Add place** open the sheet of a new place. A tap on a card opens its
   detail (LAY-3); from 840px the card of the open place is marked. A tap on the heart flips the
-  favourite (PLC-9). A card slides left to show **Delete** (PLC-26).
+  favourite (PLC-9). A tap on the route button opens the route (PLC-21). A card slides left to
+  show **Delete** (PLC-26).
 - **PLC-24** The detail shows the large tile, the name, `place.meta`, the tier, the distance from a
   fresh fix (LOC-6, LOC-7) and the rating, the heart, **Route**, **Edit**, **Delete**, the note,
   and the dishes, star dishes first (`sortDishes`). A dish shows its star, its name, its rating,
@@ -152,7 +155,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   part is a price field, read by `parsePrice` on **Apply** or Enter; an empty field clears the
   filter. An error shows in the toast and the sheet stays open. The field shows the current
   price with two decimals in the language of the screen.
-- **PLC-36** The card `explore.decideTitle` stands under the chips, with **Go to the roulette**,
+- **PLC-36** The card `explore.decideTitle`, under the kicker `explore.decideKicker`, stands under
+  the chips, with **Go to the roulette**,
   which opens the Roulette section with the same filters. It hides with no place and while the
   `roulette` module is off.
 

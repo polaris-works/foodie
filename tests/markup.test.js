@@ -110,7 +110,7 @@ test('Explore is a pane: the search and the cards in the list, the place in the 
 test('Explore has the filter row and the "Can\'t decide?" card under the search (PLC-32, PLC-36)', () => {
   const [list = ''] = body.match(/<div class="pane-list">[\s\S]*?<ul id="place-list"/) ?? [];
   assert.match(list, /<div id="explore-filters" class="cluster scroll filter-bar" role="group" data-i18n-attr="aria-label:filter.label"><\/div>/);
-  assert.match(list, /<div id="explore-decide" class="decide"[\s\S]*?<button id="explore-spin" class="button tonal" type="button">[\s\S]*?<span data-i18n="explore.decideSpin"><\/span><\/button>/);
+  assert.match(list, /<div id="explore-decide" class="decide"[\s\S]*?<p class="decide-kicker" data-i18n="explore.decideKicker"><\/p>[\s\S]*?<button id="explore-spin" class="button tonal decide-go" type="button"><span data-i18n="explore.decideSpin"><\/span><\/button>/);
   assert.ok(list.indexOf('explore-query') < list.indexOf('explore-filters'));
   assert.ok(list.indexOf('explore-filters') < list.indexOf('explore-decide'));
 });

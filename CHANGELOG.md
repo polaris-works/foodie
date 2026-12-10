@@ -4,7 +4,12 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- Explore cards follow the Stitch food card (PLC-21, PLC-23): a media band with the cuisine emoji
+  on its wheel tint, the distance and area, rating and tier in capsules on it, the heart on the
+  band, the star dishes in a tray (`explore.mustOrder`) and a route button for a place with a
+  location (`place.routeNamed`). `distanceText` is exported from `src/ui/place.js`. The
+  "Can't decide?" banner gets the kicker `explore.decideKicker`, a pill button and a wheel badge
+  (PLC-36). The prototype language swap now lists texts hidden by a placeholder-only entry.
 
 ## 0.2.2 - 2026-11-13
 

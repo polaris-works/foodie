@@ -1,10 +1,11 @@
-import { CUISINES } from '#cuisines';
 import { sortDishes } from '#dishes';
 import { visiblePlaces } from '#filters';
 import { settle } from '#swipe';
 import { SIDE_BUTTON, DRAG_START, $, el, ui, state, filters, t, render, guardClick, isOn } from '#ui/context';
 import { icon, iconButton } from '#ui/controls';
-import { tile, metaOf, facts, markFavorite, flipFavorite, removePlace, openPlaceSheet } from '#ui/place';
+import { CUISINES, cuisineOf } from '#cuisines';
+import { routeUrl } from '#geo';
+import { wheelOf, distanceText, markFavorite, flipFavorite, removePlace, openPlaceSheet } from '#ui/place';
 import { renderChips, refreshFix } from '#ui/filters';
 import { setView } from '#ui/nav';
 import { currentFix } from '#ui/position';
@@ -58,24 +59,46 @@ const bindSwipe = (body, width, id) => {
   body.addEventListener('pointercancel', finish);
 };
 
-// A card: the cuisine tile, the name, the cuisine and the area, the tier, the distance and the
-// rating, up to two star dishes and the heart. It slides left to show Delete.
+// The media band: the emoji on the wheel tint, then the distance and the area, the rating and the tier (PLC-21).
+const media = (place, km) => {
+  const where = [...(km === null ? [] : [distanceText(km)]), ...(place.area ? [place.area] : [])].join(' · ');
+  const rating = place.rating === null
+    ? []
+    : [el('span', { className: 'place-card-rating', title: t('place.rated', { rating: place.rating }) }, [icon('star', 'small'), el('span', { textContent: String(place.rating) })])];
+  const band = el('span', { className: 'place-card-media' }, [
+    el('span', { className: 'place-card-emoji', textContent: cuisineOf(place.cuisine).emoji, ariaHidden: 'true' }),
+    el('span', { className: 'place-card-overlay' }, [
+      where ? el('span', { className: 'place-card-where' }, [icon('pin', 'small'), el('span', { textContent: where })]) : el('span'),
+      el('span', { className: 'place-card-badges' }, [...rating, el('span', { className: 'place-card-tier', textContent: t(`tier.${place.tier}`) })]),
+    ]),
+  ]);
+  band.dataset.wheel = wheelOf(place.cuisine);
+  return band;
+};
+
+// A card: the media band, the name, the cuisine, up to two star dishes in a tray, the heart and,
+// for a place with a location, the route. It slides left to show Delete.
 const card = ({ place, km }) => {
   const open = ui.openId === place.id;
   const actions = [iconButton('trash', t('place.deleteNamed', { name: place.name }), () => removePlace(place.id), { variant: 'danger' })];
   const width = actions.length * SIDE_BUTTON;
   const stars = sortDishes(place.dishes).filter((dish) => dish.star).slice(0, CARD_DISHES);
   const text = el('span', { className: 'place-card-text' }, [
-    el('span', { className: 'place-card-name', textContent: place.name }),
-    el('span', { className: 'place-card-meta', textContent: metaOf(place) }),
-    el('span', { className: 'place-facts' }, facts(place, km)),
+    el('span', { className: 'place-card-head place-card-name', textContent: place.name }),
+    el('span', { className: 'place-card-meta', textContent: t(`cuisine.${cuisineOf(place.cuisine).id}`) }),
     ...(stars.length
-      ? [el('span', { className: 'place-card-dishes' }, stars.map((dish) => el('span', { className: 'place-card-dish' }, [icon('star', 'small'), el('span', { textContent: dish.name })])))]
+      ? [el('span', { className: 'place-card-tray' }, [
+        el('span', { className: 'place-card-tray-label' }, [icon('star', 'small'), el('span', { textContent: t('explore.mustOrder') })]),
+        el('span', { className: 'place-card-dishes' }, stars.map((dish) => el('span', { className: 'place-card-dish', textContent: dish.name }))),
+      ])]
       : []),
   ]);
-  const button = el('button', { className: 'place-card-open', type: 'button', onclick: () => openDetail(place.id) }, [tile(place), text]);
+  const button = el('button', { className: 'place-card-open', type: 'button', onclick: () => openDetail(place.id) }, [media(place, km), text]);
   const heart = markFavorite(el('button', { className: 'button icon place-fav', type: 'button', onclick: () => flipFavorite(place.id) }, [icon('heart')]), place);
-  const body = el('div', { className: 'place-card-body' }, [button, heart]);
+  const route = place.location
+    ? [el('a', { className: 'button icon place-card-route', href: routeUrl(place.location), target: '_blank', rel: 'noopener', ariaLabel: t('place.routeNamed', { name: place.name }) }, [icon('route')])]
+    : [];
+  const body = el('div', { className: place.location ? 'place-card-body has-route' : 'place-card-body' }, [button, heart, ...route]);
   if (place.id === ui.placeId) body.setAttribute('aria-current', 'true');
   const from = ui.settleFrom?.id === place.id ? ui.settleFrom.x : null;
   if (from !== null) {
