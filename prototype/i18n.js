@@ -14,6 +14,8 @@ if (lang !== 'en') {
     const wanted = target[key] ?? source;
     for (const form of typeof source === 'string' ? [source] : [source.one, source.other]) {
       if (!form.includes('{')) { if (!exact.has(form)) exact.set(form, typeof wanted === 'string' ? wanted : wanted.other); continue; }
+      // A form of placeholders only (`{name}`) would match every text and hide the missing ones.
+      if (!/[A-Za-z]/.test(form.replace(/\{\w+\}/g, ''))) continue;
       const pattern = new RegExp(`^${escape(form).replace(/\\?\{(\w+)\\?\}/g, '(?<$1>.+?)')}$`);
       templates.push({ pattern, wanted });
     }
