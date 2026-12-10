@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- Signed in, your places and dishes sync between your devices. A change you make offline goes up when you are online again.
 - **Continue with Google** uses a new account service. If you were signed in, sign in again; your places stay on this phone. Sign-in is only on `spinach.polarisworks.duckdns.org`: on other addresses the app works offline.
 - **Explore** has new cards: a large band with the dish of each cuisine, how far the place is, your rating and the price on it, and the heart in its corner. Star dishes sit under **Must-order dishes**, and a place with a location has a button that opens the route. **Can't decide?** has a new look.
 

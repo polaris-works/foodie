@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Places and dishes sync with the foodie API (SYN-4 to SYN-9): `src/sync.js` keeps an outbox of
+  record changes, the pull cursor and the user the device is bound to; it pushes, pulls every page
+  and joins the records, with one refresh on a 401. `commit` of `ui/context.js` queues each local
+  change; `src/ui/sync.js` syncs at start, `online`, back in view and 2 s after a change.
 - Sign-in goes through bodega instead of PocketBase (ACC-3 to ACC-6, ACC-11): `src/auth.js` replaces
   `src/pocketbase.js` with a Google redirect with PKCE S256, `POST /v1/auth/google/code` with
   `app: "foodie"`, refresh and logout. The session is `{ accessToken, refreshToken, user: { id, email,

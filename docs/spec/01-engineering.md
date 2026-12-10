@@ -21,10 +21,11 @@
 | `src/geo.js` | The location check, the read of a map link, distances and the route link (LOC-1 to LOC-6) | nothing |
 | `src/places.js` | Pure place operations, the places doc and its validation (PLC-1 to PLC-10) | `config`, `cuisines`, `geo` |
 | `src/records.js` | The sync records of places and dishes: the split, the join and the record check (SYN-1 to SYN-3); the foodie API imports it too | `places` |
+| `src/sync.js` | The outbox, the bound user, the push, the pull and the join of the sync (SYN-4 to SYN-8) | `config`, `storage`, `places`, `records`, `auth` |
 | `src/swipe.js` | The rule that settles the slide of a row (optional) | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
-| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit` and `apply` | `places`, `filters`, `storage`, `i18n`, `onboarding` |
+| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), and `apply` | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/motion.js` | Row collapse animation: a deleted card or dish closes before it leaves | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
@@ -40,6 +41,7 @@
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |
 | `src/ui/account.js` | The account screens and the group Account of Settings (ACC-1 to ACC-11) | `auth`, `session`, `config`, `ui/context` |
+| `src/ui/sync.js` | The triggers of the sync (SYN-9) | `sync`, `session`, `config`, `auth`, `ui/context`, `ui/account` |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules
@@ -76,6 +78,8 @@
 The doc keys are in [07-places.md](07-places.md). The device preferences are `pwa-foodie.lang`,
 `pwa-foodie.hand`, `pwa-foodie.theme`, `pwa-foodie.modules`, `pwa-foodie.filters` and `pwa-foodie.onboarded`. The account keeps `pwa-foodie.session` (ACC-5) and
 `pwa-foodie.offline` (ACC-10), and `pwa-foodie.oauth` in `sessionStorage` for the time of a Google redirect (ACC-4).
+The sync keeps `pwa-foodie.bound` (SYN-4), `pwa-foodie.outbox` (SYN-5), `pwa-foodie.rejected` (SYN-6) and
+`pwa-foodie.since` (SYN-7).
 
 ## Change guide
 
@@ -104,6 +108,7 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/geo.test.js` | The location check, the map link read, distances and fixes (LOC-1 to LOC-6) |
 | `tests/places.test.js` | The place operations and the validation of the doc (PLC-1 to PLC-10) |
 | `tests/records.test.js` | The split of a place into records, the join, the record check and the round trip (SYN-1 to SYN-3) |
+| `tests/sync.test.js` | The diff of two docs, the bound user, the push, the pull, the refresh and two devices (SYN-4 to SYN-8) |
 | `tests/auth.test.js` | The sign-in hosts, the Google redirect, the code exchange, refresh, logout and the error types (ACC-3, ACC-4, ACC-6, ACC-11) |
 | `tests/session.test.js` | The session, the start route, the offline flag, the pending sign-in and the return URL (ACC-1, ACC-4, ACC-5, ACC-10) |
 | `tests/storage.test.js` | Load, save, the corrupt copy, export, import and the device preferences |

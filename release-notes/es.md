@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Con la sesión iniciada, tus sitios y platos se sincronizan entre tus dispositivos. Un cambio que haces sin conexión se sube cuando vuelves a tener conexión.
 - **Continuar con Google** usa un servicio de cuentas nuevo. Si tenías la sesión iniciada, vuelve a iniciarla; tus sitios siguen en este teléfono. Solo puedes iniciar sesión en `spinach.polarisworks.duckdns.org`: en otras direcciones la app funciona sin conexión.
 - **Explorar** tiene tarjetas nuevas: una banda grande con el plato de cada cocina, a qué distancia está el sitio, tu valoración y el precio, y el corazón en su esquina. Los platos estrella van en **Platos que debes pedir**, y un sitio con ubicación tiene un botón que abre la ruta. **¿Indeciso hoy?** tiene un aspecto nuevo.
 

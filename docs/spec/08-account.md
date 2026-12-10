@@ -2,8 +2,8 @@
 
 The account and the approval gate. The identity is bodega's: the app signs in with Google through
 bodega's auth, with the app `foodie`, and the operator approves access per app. The app talks to
-it with `fetch`, with no SDK, on its own origin under `/v1`. The places stay on the device: nothing
-syncs. The user picks one of two ways in: **Continue with Google**, or **Use offline** with no
+it with `fetch`, with no SDK, on its own origin under `/v1`. An approved session syncs the places
+([10-sync.md](10-sync.md)). The user picks one of two ways in: **Continue with Google**, or **Use offline** with no
 account.
 
 ## Rules

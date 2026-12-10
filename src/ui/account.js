@@ -1,6 +1,5 @@
 // The account screens (ACC-2): Sign in, with Google or offline, and Waiting for approval, over the
-// whole app; and the group Account of Settings (ACC-8). The places stay on the device: nothing
-// syncs yet.
+// whole app; and the group Account of Settings (ACC-8). ui/sync.js syncs the places.
 import { startSignIn, finishSignIn, refresh as refreshSession, logout as logoutSession, AuthError } from '#auth';
 import { loadSession, saveSession, dropSession, routeAtStart, loadOffline, saveOffline, dropOffline } from '#session';
 import { canSignIn } from '#config';
@@ -147,7 +146,7 @@ const finishOAuth = async (url) => {
 
 // ACC-6: a fresh session carries `access`. An auth error ends the session; any other error keeps
 // it, and the next start or `online` event tries again. Resolves to the fresh session, or null.
-const refresh = () => {
+export const refresh = () => {
   const session = sessionNow();
   if (!session) return Promise.resolve(null);
   refreshing ??= refreshSession({ fetch, session })

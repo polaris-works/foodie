@@ -18,6 +18,7 @@ import {
 import { normalizeFilters } from '#filters';
 import { LANGUAGES, resolveLanguage, translator } from '#i18n';
 import { shouldShow } from '#onboarding';
+import { queueChanges } from '#sync';
 
 // The values that the views share. A view reads them through the import, a live binding, and
 // changes them only through the setters of this module.
@@ -141,10 +142,19 @@ export const setRender = (fn) => {
 };
 export const render = () => renderer();
 
-export const commit = (next) => {
+// Called after each local change; ui/sync.js registers it (SYN-9).
+let changed = () => {};
+export const onChange = (fn) => {
+  changed = fn;
+};
+
+// A local change goes to the outbox of the sync (SYN-5); a doc that the sync brings sets `queue: false`.
+export const commit = (next, { queue = true } = {}) => {
+  if (queue && storage) queueChanges(storage, state, next);
   state = next;
   const saved = storage !== null && saveDoc(storage, PLACES_KEY, state);
   render();
+  if (queue) changed();
   return saved;
 };
 

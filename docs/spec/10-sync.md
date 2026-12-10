@@ -1,7 +1,8 @@
 # Sync
 
-The records that carry the places doc between the app and the foodie API. Its file is
-`src/records.js` and its test `tests/records.test.js`. The foodie API imports the same module.
+The records that carry the places doc between the app and the foodie API. Its files are
+`src/records.js`, which the foodie API imports too, `src/sync.js` and `src/ui/sync.js`; its tests
+`tests/records.test.js` and `tests/sync.test.js`.
 
 ## Records
 
@@ -18,3 +19,27 @@ The records that carry the places doc between the app and the foodie API. Its fi
 - **SYN-3** `fromRecords` joins the records into the doc of PLC-1: the places and the dishes of
   each place in the order of their first record. A dish whose place is missing or deleted is not
   shown. A record that `validRecord` rejects is skipped.
+
+## Sync engine
+
+- **SYN-4** The first approved user that syncs on a device binds it: `pwa-foodie.bound` keeps the
+  user id, and every local place and dish goes to the outbox (`bindUser` answers `first`). The
+  same user answers `same`. Another user answers `different`: nothing is queued, nothing is sent
+  and the device stays bound to the first user.
+- **SYN-5** On a bound device each local change of the doc (an operation, an Undo, an Import)
+  queues in `pwa-foodie.outbox` one change for each record that differs, with a new `changeId`.
+  A removed place or dish is a tombstone, and a removed place tombstones its dishes. A device
+  that is not bound queues nothing. A doc that the sync brings queues nothing.
+- **SYN-6** A sync pushes the outbox, at most 500 changes in one request. An `applied` or
+  `duplicate` change leaves the outbox; a `rejected` one leaves it for `pwa-foodie.rejected`,
+  with its fields. Any other change, and a change queued during the request, stays.
+- **SYN-7** A sync then pulls every page after the cursor `pwa-foodie.since`. The new doc is the
+  join (SYN-3) of the local records, the pulled records and the changes still in the outbox, in
+  that order: a local change that is not sent yet wins over a pulled record. The cursor moves only
+  when the whole sync succeeds.
+- **SYN-8** A request that gets 401 refreshes the session once (ACC-6) and is sent again. A refused
+  refresh ends the session and keeps the outbox. A network or server error stops the sync; the
+  outbox and the cursor stay, and the next trigger tries again.
+- **SYN-9** The app syncs at the start, at the `online` event, when the app comes back in view and
+  2 s after the last local change, only online with an approved session on a sync host (ACC-11).
+  One sync runs at a time; a trigger during a sync runs one more sync after it.

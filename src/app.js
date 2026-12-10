@@ -10,6 +10,7 @@ import { readVersion, renderVersion, offerUpdate } from '#ui/update';
 import { bind as bindOnboarding, closeOnboarding, turnOnboarding } from '#ui/onboarding';
 import { bind as bindWhatsNew, startWhatsNew, isWhatsNewOpen, closeWhatsNew } from '#ui/whatsnew';
 import { bind as bindAccount, renderAccount, startAccount, goOnline, isAccountOpen, closeAccount } from '#ui/account';
+import { bind as bindSync, syncNow } from '#ui/sync';
 import { readOAuthReturn } from '#session';
 
 // The return of the Google sign-in (ACC-4): `code`, `state` and `error` leave the URL at once.
@@ -41,6 +42,7 @@ bindInstall();
 bindOnboarding();
 bindWhatsNew();
 bindAccount();
+bindSync();
 
 document.addEventListener(
   'click',
@@ -86,6 +88,7 @@ $('toast-action').addEventListener('click', () => {
 applyLanguage();
 if (ui.onboarding !== null) $('onboarding-next').focus();
 startAccount(oauth ? returnUrl : null);
+syncNow();
 window.addEventListener('online', goOnline);
 if (!storage) showToast(t('error.noStorage'));
 navigator.storage?.persist?.().catch(() => {});
