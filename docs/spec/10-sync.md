@@ -9,7 +9,7 @@ The records that carry the places doc between the app and the foodie API. Its fi
 - **SYN-1** A record is `{ kind, key, data }`. The kinds are `place` and `dish`, and the schema
   version is 1. `toRecords` splits a place into one `place` record, whose data is the place of
   PLC-2 with no `dishes`, and one `dish` record for each dish, whose data is the dish plus the
-  `placeId` of its place. The key is the id of the place or of the dish. `validRecord` checks
+  `placeId` of its place. The key of a place is its id; the key of a dish is `<placeId>/<dish id>`, because PLC-3 lets two places hold the same dish id. `validRecord` checks
   the data as PLC-3 does and cleans it as PLC-5 does; a `dish` record also needs a `placeId`. A
   rejected record names each bad field as `{ field, error }`.
 - **SYN-2** The last write of a record wins, in the order of the revision that the server gives

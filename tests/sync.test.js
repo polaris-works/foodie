@@ -68,7 +68,7 @@ test('diffChanges emits one change for an edited dish', () => {
   const [change] = changes;
   assert.match(change.changeId, UUID);
   assert.deepEqual({ ...change, changeId: null }, {
-    changeId: null, kind: 'dish', key: 'd1', data: { ...dish('d1', { price: 400 }), placeId: 'p1' }, deleted: false, schemaVersion: 1,
+    changeId: null, kind: 'dish', key: 'p1/d1', data: { ...dish('d1', { price: 400 }), placeId: 'p1' }, deleted: false, schemaVersion: 1,
   });
   assert.deepEqual(diffChanges(before, before), []);
 });
@@ -80,8 +80,8 @@ test('diffChanges tombstones the dishes of a deleted place', () => {
     changes.map(({ kind, key, deleted, data }) => ({ kind, key, deleted, data })),
     [
       { kind: 'place', key: 'p1', deleted: true, data: null },
-      { kind: 'dish', key: 'd1', deleted: true, data: null },
-      { kind: 'dish', key: 'd2', deleted: true, data: null },
+      { kind: 'dish', key: 'p1/d1', deleted: true, data: null },
+      { kind: 'dish', key: 'p1/d2', deleted: true, data: null },
     ],
   );
 });

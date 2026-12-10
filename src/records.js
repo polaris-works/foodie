@@ -10,9 +10,15 @@ const isPrice = (value) => value === null || (Number.isInteger(value) && value >
 
 const placeData = ({ dishes, ...rest }) => rest;
 
+// A dish key holds its place id: PLC-3 lets two places hold the same dish id.
+export const recordKey = (kind, data) => (kind === 'dish' ? `${data.placeId}/${data.id}` : data.id);
+
 export const toRecords = (place) => [
   { kind: 'place', key: place.id, data: placeData(place) },
-  ...place.dishes.map((dish) => ({ kind: 'dish', key: dish.id, data: { ...dish, placeId: place.id } })),
+  ...place.dishes.map((dish) => {
+    const data = { ...dish, placeId: place.id };
+    return { kind: 'dish', key: recordKey('dish', data), data };
+  }),
 ];
 
 const required = (data, names) => names.filter((field) => !isText(data[field])).map((field) => ({ field, error: 'required' }));

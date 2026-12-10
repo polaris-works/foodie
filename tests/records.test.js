@@ -21,8 +21,8 @@ test('toRecords splits a place and its dishes', () => {
   const copy = structuredClone(input);
   assert.deepEqual(toRecords(input), [
     { kind: 'place', key: 'p1', data: withoutDishes(input) },
-    { kind: 'dish', key: 'd1', data: { ...dish('d1'), placeId: 'p1' } },
-    { kind: 'dish', key: 'd2', data: { ...dish('d2'), placeId: 'p1' } },
+    { kind: 'dish', key: 'p1/d1', data: { ...dish('d1'), placeId: 'p1' } },
+    { kind: 'dish', key: 'p1/d2', data: { ...dish('d2'), placeId: 'p1' } },
   ]);
   assert.deepEqual(input, copy);
 });
@@ -36,10 +36,10 @@ test('fromRecords joins them again', () => {
 test('fromRecords drops a dish whose place is missing or deleted', () => {
   const records = [
     { kind: 'place', key: 'p1', data: withoutDishes(place('p1')), deleted: true },
-    { kind: 'dish', key: 'd1', data: { ...dish('d1'), placeId: 'p1' } },
-    { kind: 'dish', key: 'd2', data: { ...dish('d2'), placeId: 'nope' } },
+    { kind: 'dish', key: 'p1/d1', data: { ...dish('d1'), placeId: 'p1' } },
+    { kind: 'dish', key: 'nope/d2', data: { ...dish('d2'), placeId: 'nope' } },
     { kind: 'place', key: 'p2', data: withoutDishes(place('p2')) },
-    { kind: 'dish', key: 'd3', data: { ...dish('d3'), placeId: 'p2' }, deleted: true },
+    { kind: 'dish', key: 'p2/d3', data: { ...dish('d3'), placeId: 'p2' }, deleted: true },
   ];
   assert.deepEqual(fromRecords(records), { version: 1, places: [place('p2')] });
 });
@@ -82,4 +82,11 @@ test('a round trip through toRecords and fromRecords equals normalizePlaces', ()
     ],
   };
   assert.deepEqual(fromRecords(doc.places.flatMap(toRecords)), normalizePlaces(doc));
+});
+
+test('the same dish id in two places gives two records that join again', () => {
+  const doc = { version: 1, places: [place('p1', { dishes: [dish('d1')] }), place('p2', { dishes: [dish('d1')] })] };
+  const records = doc.places.flatMap(toRecords);
+  assert.deepEqual(records.filter((r) => r.kind === 'dish').map((r) => r.key), ['p1/d1', 'p2/d1']);
+  assert.deepEqual(fromRecords(records).places.map((p) => p.dishes.length), [1, 1]);
 });

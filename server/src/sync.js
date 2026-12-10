@@ -1,5 +1,5 @@
 // Push and pull of the sync records (SYN-1, SYN-2). Last write wins by server revision.
-import { validRecord, RECORD_KINDS, SCHEMA_VERSION } from '../../src/records.js';
+import { validRecord, recordKey, RECORD_KINDS, SCHEMA_VERSION } from '../../src/records.js';
 import { problem, readJson } from './app.js';
 
 const MAX_CHANGES = 500;
@@ -18,7 +18,7 @@ const check = ({ changeId, kind, key, data, deleted, schemaVersion }) => {
   if (!Number.isInteger(schemaVersion) || schemaVersion < 1 || schemaVersion > SCHEMA_VERSION) return invalid('schemaVersion');
   if (deleted) return { ok: true, data: {} };
   const result = validRecord(kind, data);
-  if (result.ok && result.data.id !== key) return invalid('key');
+  if (result.ok && recordKey(kind, result.data) !== key) return invalid('key');
   return result;
 };
 
