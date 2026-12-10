@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createPool } from './db.js';
 import { migrate } from './migrate.js';
 import { createApp } from './app.js';
+import { createVerifier } from './auth.js';
 
 const need = (name) => process.env[name] || (console.error(`foodie-api: ${name} is not set`), process.exit(2));
 
@@ -15,10 +16,7 @@ await migrate(owner, fileURLToPath(new URL('../migrations/', import.meta.url)));
 await owner.end();
 
 const pool = createPool(need('DATABASE_URL'));
-// The token check comes with auth.js; until then every route that needs a user refuses.
-const verify = async () => {
-  throw Object.assign(new Error('unauthorized'), { status: 401, code: 'unauthorized' });
-};
+const verify = createVerifier({ jwksUrl: config.jwksUrl });
 const server = createServer(createApp({ pool, verify, config }));
 server.listen(Number(process.env.PORT) || 8080, () => console.log(`foodie-api ${version} on :${server.address().port}`));
 
