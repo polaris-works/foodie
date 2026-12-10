@@ -10,6 +10,10 @@ User-visible changes, newest first.
   location (`place.routeNamed`). `distanceText` is exported from `src/ui/place.js`. The
   "Can't decide?" banner gets the kicker `explore.decideKicker`, a pill button and a wheel badge
   (PLC-36). The prototype language swap now lists texts hidden by a placeholder-only entry.
+- `server/` holds the foodie API skeleton: `node:http` with `pg` and `jose`, numbered SQL
+  migrations (`001_schema.sql`: `records`, `record_revision`, `applied_changes`, `photos`),
+  `GET /v1/meta` and problems `{ type, status, code }`. Its tests start a throwaway Postgres in
+  Docker. The root `npm test` runs only `tests/*.test.js`.
 - `src/records.js` splits a place into sync records and joins them again (SYN-1 to SYN-3). A
   place gains `photo`, `null` or a 64-hex SHA-256 (PLC-2).
 

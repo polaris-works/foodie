@@ -3,3 +3,4 @@ docs/superpowers/
 .claude/*
 !.claude/skills/
 .superpowers/
+node_modules/

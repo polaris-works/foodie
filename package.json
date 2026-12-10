@@ -12,7 +12,7 @@
     "#*": "./src/*.js"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test tests/*.test.js",
     "serve": "python3 -m http.server 8080",
     "prototype": "node prototype/serve.mjs",
     "icons": "node scripts/make-icons.mjs",

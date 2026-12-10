@@ -92,7 +92,8 @@ The doc keys are in [07-places.md](07-places.md). The device preferences are `pw
 
 ## Tests
 
-`npm test` runs `node --test` (Node 20 or later).
+`npm test` runs `node --test tests/*.test.js` (Node 20 or later). The API in `server/` has its own
+tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Postgres).
 
 | Test file | Covers |
 |---|---|
