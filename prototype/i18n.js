@@ -47,17 +47,24 @@ if (lang !== 'en') {
     return text.replace(core, lead + out);
   };
 
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: (node) => (node.parentElement.closest('.mock, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-  });
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) node.nodeValue = translate(node.nodeValue);
-  for (const element of document.body.querySelectorAll('[aria-label], [placeholder], [title], [alt]')) {
-    if (element.closest('.mock')) continue;
-    for (const name of ['aria-label', 'placeholder', 'title', 'alt']) {
-      const value = element.getAttribute(name);
-      if (value) element.setAttribute(name, translate(value));
+  // A route of app.js swaps parts of the page and fires `mock:render` on each new part.
+  const localize = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => (node.parentElement.closest('.mock, script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) node.nodeValue = translate(node.nodeValue);
+    const labelled = '[aria-label], [placeholder], [title], [alt]';
+    for (const element of [root, ...root.querySelectorAll(labelled)].filter((el) => el.matches(labelled))) {
+      if (element.closest('.mock')) continue;
+      for (const name of ['aria-label', 'placeholder', 'title', 'alt']) {
+        const value = element.getAttribute(name);
+        if (value) element.setAttribute(name, translate(value));
+      }
     }
-  }
+  };
+  localize(document.body);
+  document.dispatchEvent(new Event('mock:localized'));
+  document.addEventListener('mock:render', (event) => localize(event.target));
   document.documentElement.lang = lang;
   if (missing.size > 0) console.info(`prototype i18n: ${missing.size} text(s) with no catalog entry in ${lang}:`, [...missing]);
 }

@@ -1,7 +1,67 @@
 // Mock behaviour of the app: just enough to click through the design. No data is kept.
 (() => {
-  const PAGES = { explore: 'explore.html', roulette: 'roulette.html', settings: 'settings.html' };
-  const go = (page) => { location.href = page + location.search; };
+  const $ = (id) => document.getElementById(id);
+  // Routes: `#/explore`, `#/place/<id>`, `#/roulette`, `#/settings`. A route swaps the header, main, FAB and nav
+  // of its page in place, so Back and Forward stay inside this document (UX NAV-1 to NAV-4).
+  const PAGES = { explore: 'explore.html', place: 'explore--place.html', roulette: 'roulette.html', settings: 'settings.html' };
+  const parse = (hash) => {
+    const [, view, id] = /^#\/(\w+)(?:\/(.+))?$/.exec(hash) ?? [];
+    if (view === 'place' && id) return { view, id: decodeURIComponent(id) };
+    return PAGES[view] && view !== 'place' ? { view } : null;
+  };
+  const format = ({ view, id }) => (view === 'place' ? `#/place/${encodeURIComponent(id)}` : `#/${view}`);
+  // The route this file already shows, so the first render needs no fetch.
+  const file = location.pathname.split('/').pop() || 'explore.html';
+  const pageView = file.split(/--|\./)[0];
+  let shown = file === PAGES.place ? { view: 'place', id: 'a' } : { view: PAGES[pageView] ? pageView : 'explore' };
+  // A state page (`explore--sheet.html`) stands for its route until the first route change.
+  let domPage = PAGES[shown.view];
+  const docs = {};
+  const load = (page) => (docs[page] ??= fetch(page).then((res) => res.text()).then((html) => new DOMParser().parseFromString(html, 'text/html')));
+
+  const setTitle = () => { document.title = `${$(shown.view === 'place' ? 'place-title' : 'title').textContent.trim()} - Spinach`; };
+  // i18n.js translates the first page after this script has run.
+  document.addEventListener('mock:localized', setTitle);
+  // `from` is the route left by Back: its place card gets the focus. Without `focus` (first load) nothing moves.
+  let latest;
+  const render = async (route, { focus = true, from } = {}) => {
+    latest = route;
+    const page = PAGES[route.view];
+    const [doc, list] = await Promise.all([load(page), load(PAGES.explore)]);
+    // A quicker second route change wins over this one.
+    if (latest !== route) return;
+    if (page !== domPage) {
+      for (const selector of ['.app-header', 'main', '#fab', '.nav-bar']) {
+        const fresh = document.importNode(doc.querySelector(selector), true);
+        document.querySelector(selector).replaceWith(fresh);
+        fresh.dispatchEvent(new CustomEvent('mock:render', { bubbles: true }));
+      }
+      domPage = page;
+    }
+    if (route.view === 'place') {
+      const card = list.querySelector(`.place-card[data-id="${CSS.escape(route.id)}"] .place-card-name`);
+      if (card) $('place-title').textContent = card.textContent;
+    }
+    shown = route;
+    setTitle();
+    if (!focus) return;
+    const heading = $('title');
+    heading.tabIndex = -1;
+    const card = from?.view === 'place' && document.querySelector(`.place-card[data-id="${CSS.escape(from.id)}"] .place-card-open`);
+    (card || heading).focus();
+  };
+  const go = (route) => {
+    if (format(route) === location.hash) return;
+    history.pushState(null, '', format(route));
+    render(route);
+  };
+  addEventListener('popstate', () => render(parse(location.hash) ?? { view: 'explore' }, { from: shown }));
+
+  // A deep link keeps Explore under it, so Back from it lands in the app, not outside it.
+  const start = parse(location.hash) ?? shown;
+  history.replaceState(null, '', '#/explore');
+  if (start.view !== 'explore') history.pushState(null, '', format(start));
+  render(start, { focus: false });
 
   // Sheets: each page holds every sheet in a hidden `.sheet-layer`; the veil, the head button or Escape closes it.
   const openSheet = (id) => {
@@ -18,10 +78,11 @@
     if (!target) return;
 
     const view = target.dataset.view;
-    if (view && PAGES[view]) return go(PAGES[view]);
-    if (target.matches('.place-card-open, #roulette-open')) return go('explore--place.html');
-    if (target.id === 'place-back') return go('explore.html');
-    if (target.id === 'explore-spin') return go('roulette.html');
+    if (view && PAGES[view]) return go({ view });
+    if (target.matches('.place-card-open')) return go({ view: 'place', id: target.closest('.place-card').dataset.id });
+    if (target.id === 'roulette-open') return go({ view: 'place', id: 'a' });
+    if (target.id === 'place-back') return history.back();
+    if (target.id === 'explore-spin') return go({ view: 'roulette' });
     if (target.matches('#fab, #explore-add, #place-edit')) return openSheet('place-sheet');
     if (target.matches('#dish-add, .dish-row-open')) return openSheet('dish-sheet');
     if (target.matches('.filter-chip[aria-haspopup]')) return openSheet('filter-sheet');
@@ -33,7 +94,6 @@
   });
 
   // Cooking styles: the sheet edits a row or adds one; Delete closes it and offers Undo in the toast.
-  const $ = (id) => document.getElementById(id);
   let editing = null;
   const pickEmoji = (emoji) => {
     $('cuisine-emoji').value = emoji;
