@@ -95,6 +95,8 @@
     if (event.target.matches('.sheet-veil') || event.target.closest('.sheet-head .button')) return closeSheets();
     const target = event.target.closest('button');
     if (!target) return;
+    // Undo or Dismiss hides an action toast; it has no timer (UX FORM-11).
+    if (target.matches('#toast-action, #toast-close')) $('toast').hidden = true;
 
     const view = target.dataset.view;
     if (view && PAGES[view]) return go({ view });

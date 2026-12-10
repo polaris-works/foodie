@@ -21,6 +21,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite">
       <span id="toast-text" class="toast-text">“Sora Nikkei Bar” deleted.</span>
       <button id="toast-action" class="button strong" type="button">Undo</button>
+<!-- An action toast waits for the user: no timer. Undo, Dismiss or the next change to the doc hides it (UX FORM-11).
+     The port adds a `close` symbol to icons.svg; the prototype draws it inline. -->
+<button id="toast-close" class="button icon toast-close" type="button" aria-label="Dismiss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     </div>
 <main>
       <section id="explore" class="pane">
