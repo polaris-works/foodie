@@ -3,7 +3,7 @@
 import { API_BASE } from '#config';
 import { keyOf, loadDoc, saveDoc } from '#storage';
 import { PLACES_KEY, normalizePlaces, emptyPlaces } from '#places';
-import { toRecords, fromRecords, SCHEMA_VERSION } from '#records';
+import { toRecords, toCuisineRecords, fromRecords, SCHEMA_VERSION } from '#records';
 import { refresh as refreshSession } from '#auth';
 
 export const OUTBOX_KEY = keyOf('outbox');
@@ -52,7 +52,7 @@ export const boundUser = (storage) => {
 };
 
 const idOf = ({ kind, key }) => `${kind}:${key}`;
-const recordsOf = (doc) => doc.places.flatMap(toRecords);
+const recordsOf = (doc) => [...doc.places.flatMap(toRecords), ...toCuisineRecords(doc)];
 const byId = (doc) => new Map(recordsOf(doc).map((record) => [idOf(record), record]));
 
 const changeOf = ({ kind, key, data }, deleted = false) => ({
@@ -64,7 +64,7 @@ const changeOf = ({ kind, key, data }, deleted = false) => ({
   schemaVersion: SCHEMA_VERSION,
 });
 
-// One change for each record that differs; a removed place or dish is a tombstone.
+// One change for each record that differs; a removed place, dish or style is a tombstone.
 export const diffChanges = (before, after) => {
   const old = byId(before);
   const next = byId(after);

@@ -6,6 +6,9 @@ const MAX_CHANGES = 500;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PHOTO = /^[0-9a-f]{64}$/;
 
+// SYN-13: the oldest client schema each kind accepts. A v1 client knows no cooking styles.
+const MIN_SCHEMA = { place: 2, cuisine: 2, dish: 1 };
+
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 const invalid = (field) => ({ ok: false, fields: [{ field, error: 'invalid' }] });
 
@@ -15,7 +18,7 @@ const check = ({ changeId, kind, key, data, deleted, schemaVersion }) => {
   if (!RECORD_KINDS.includes(kind)) return invalid('kind');
   if (typeof key !== 'string' || key === '') return invalid('key');
   if (typeof deleted !== 'boolean') return invalid('deleted');
-  if (!Number.isInteger(schemaVersion) || schemaVersion < 1 || schemaVersion > SCHEMA_VERSION) return invalid('schemaVersion');
+  if (!Number.isInteger(schemaVersion) || schemaVersion < MIN_SCHEMA[kind] || schemaVersion > SCHEMA_VERSION) return invalid('schemaVersion');
   if (deleted) return { ok: true, data: {} };
   const result = validRecord(kind, data);
   if (result.ok && recordKey(kind, result.data) !== key) return invalid('key');

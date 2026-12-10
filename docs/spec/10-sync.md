@@ -6,10 +6,12 @@ The records that carry the places doc between the app and the foodie API. Its fi
 
 ## Records
 
-- **SYN-1** A record is `{ kind, key, data }`. The kinds are `place` and `dish`, and the schema
-  version is 1. `toRecords` splits a place into one `place` record, whose data is the place of
+- **SYN-1** A record is `{ kind, key, data }`. The kinds are `place`, `dish` and `cuisine`, and
+  the schema version is 2. `toRecords` splits a place into one `place` record, whose data is the place of
   PLC-2 with no `dishes`, and one `dish` record for each dish, whose data is the dish plus the
-  `placeId` of its place. The key of a place is its id; the key of a dish is `<placeId>/<dish id>`, because PLC-3 lets two places hold the same dish id. `validRecord` checks
+  `placeId` of its place. The key of a place is its id; the key of a dish is `<placeId>/<dish id>`, because PLC-3 lets two places hold the same dish id. `toCuisineRecords` gives one `cuisine`
+  record for each cooking style of PLC-38, keyed by its id, whose data is the style. A `cuisine`
+  record is checked and cleaned as PLC-38 does. `validRecord` checks
   the data as PLC-3 does and cleans it as PLC-5 does; a `dish` record also needs a `placeId`. A
   rejected record names each bad field as `{ field, error }`.
 - **SYN-2** The last write of a record wins, in the order of the revision that the server gives
@@ -17,8 +19,13 @@ The records that carry the places doc between the app and the foodie API. Its fi
   (`deleted: true`), and `fromRecords` skips it. A later record of a key replaces the earlier one
   in its place in the order.
 - **SYN-3** `fromRecords` joins the records into the doc of PLC-1: the places and the dishes of
-  each place in the order of their first record. A dish whose place is missing or deleted is not
+  each place in the order of their first record, and the cooking styles in the order of their
+  first record. A record stored with schema version 1 is read as it is. A dish whose place is missing or deleted is not
   shown. A record that `validRecord` rejects is skipped.
+- **SYN-13** The foodie API refuses a change whose schema version is above 2 or below the oldest
+  version of its kind: 2 for `place` and `cuisine`, 1 for `dish`. The change is `rejected` with
+  the field `schemaVersion`. A client of version 1 knows no cooking styles, so its `place` change
+  could write over a custom cuisine.
 
 ## Sync engine
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { RECORD_KINDS, SCHEMA_VERSION, toRecords, fromRecords, validRecord } from '#records';
+import { RECORD_KINDS, SCHEMA_VERSION, toRecords, toCuisineRecords, fromRecords, validRecord } from '#records';
 import { normalizePlaces, cleanPlace } from '#places';
 
 const HASH = 'a'.repeat(64);
@@ -12,8 +12,33 @@ const place = (id, extra = {}) => ({
 const withoutDishes = ({ dishes, ...rest }) => rest;
 
 test('the record kinds and the schema version', () => {
-  assert.deepEqual(RECORD_KINDS, ['place', 'dish']);
-  assert.equal(SCHEMA_VERSION, 1);
+  assert.deepEqual(RECORD_KINDS, ['place', 'dish', 'cuisine']);
+  assert.equal(SCHEMA_VERSION, 2);
+});
+
+const style = (n, extra = {}) => ({ id: `c-0000000${n}-0000-4000-8000-000000000000`, name: `Style ${n}`, emoji: '🍜', ...extra });
+
+test('validRecord checks and cleans a cooking style', () => {
+  assert.deepEqual(validRecord('cuisine', style(1, { name: ' Ramen ' })), { ok: true, data: style(1, { name: 'Ramen' }) });
+  assert.deepEqual(validRecord('cuisine', style(1, { name: ' ' })), { ok: false, fields: [{ field: 'name', error: 'required' }] });
+  assert.deepEqual(validRecord('cuisine', style(1, { id: 'sushi' })), { ok: false, fields: [{ field: 'data', error: 'invalid' }] });
+});
+
+test('toCuisineRecords and fromRecords carry the styles in the order of their first record', () => {
+  const doc = { version: 2, places: [], cuisines: [style(1), style(2)] };
+  const records = toCuisineRecords(doc);
+  assert.deepEqual(records, [
+    { kind: 'cuisine', key: style(1).id, data: style(1) },
+    { kind: 'cuisine', key: style(2).id, data: style(2) },
+  ]);
+  const edited = { kind: 'cuisine', key: style(1).id, data: style(1, { name: 'New' }) };
+  assert.deepEqual(fromRecords([...records, edited]), { version: 2, places: [], cuisines: [style(1, { name: 'New' }), style(2)] });
+});
+
+test('a style tombstone followed by a new record of the same key keeps the style', () => {
+  const [record] = toCuisineRecords({ cuisines: [style(1)] });
+  assert.deepEqual(fromRecords([record, { ...record, data: null, deleted: true }, record]).cuisines, [style(1)]);
+  assert.deepEqual(fromRecords([record, { ...record, data: null, deleted: true }]).cuisines, []);
 });
 
 test('toRecords splits a place and its dishes', () => {

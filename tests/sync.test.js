@@ -70,7 +70,7 @@ test('diffChanges emits one change for an edited dish', () => {
   const [change] = changes;
   assert.match(change.changeId, UUID);
   assert.deepEqual({ ...change, changeId: null }, {
-    changeId: null, kind: 'dish', key: 'p1/d1', data: { ...dish('d1', { price: 400 }), placeId: 'p1' }, deleted: false, schemaVersion: 1,
+    changeId: null, kind: 'dish', key: 'p1/d1', data: { ...dish('d1', { price: 400 }), placeId: 'p1' }, deleted: false, schemaVersion: 2,
   });
   assert.deepEqual(diffChanges(before, before), []);
 });
@@ -84,6 +84,20 @@ test('diffChanges tombstones the dishes of a deleted place', () => {
       { kind: 'place', key: 'p1', deleted: true, data: null },
       { kind: 'dish', key: 'p1/d1', deleted: true, data: null },
       { kind: 'dish', key: 'p1/d2', deleted: true, data: null },
+    ],
+  );
+});
+
+test('diffChanges queues a create, an edit and a tombstone of a style', () => {
+  const style = (n, name = `Style ${n}`) => ({ id: `c-0000000${n}-0000-4000-8000-000000000000`, name, emoji: '🍜' });
+  const before = { ...docOf(), cuisines: [style(1), style(2)] };
+  const after = { ...docOf(), cuisines: [style(1, 'New'), style(3)] };
+  assert.deepEqual(
+    diffChanges(before, after).map(({ changeId, ...change }) => change),
+    [
+      { kind: 'cuisine', key: style(1).id, data: style(1, 'New'), deleted: false, schemaVersion: 2 },
+      { kind: 'cuisine', key: style(3).id, data: style(3), deleted: false, schemaVersion: 2 },
+      { kind: 'cuisine', key: style(2).id, data: null, deleted: true, schemaVersion: 2 },
     ],
   );
 });

@@ -33,7 +33,7 @@ const push = (user, changes) => call(user, 'POST', '/v1/sync/push', { changes })
 const pull = (user, query = '') => call(user, 'GET', `/v1/sync/pull${query}`);
 
 const place = (id, extra = {}) => ({ id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null, note: '', photo: null, created: '2026-12-10T00:00:00.000Z', ...extra });
-const change = (kind, key, data, deleted = false) => ({ changeId: randomUUID(), kind, key, data, deleted, schemaVersion: 1 });
+const change = (kind, key, data, deleted = false, schemaVersion = 2) => ({ changeId: randomUUID(), kind, key, data, deleted, schemaVersion });
 
 test('push applies a place and pull returns it with its revision', async () => {
   const sent = change('place', 'p1', place('p1'));
@@ -47,7 +47,7 @@ test('push applies a place and pull returns it with its revision', async () => {
   const pulled = await pull('u-apply');
   assert.equal(pulled.status, 200);
   assert.deepEqual(pulled.body, {
-    records: [{ kind: 'place', key: 'p1', data: place('p1'), deleted: false, schemaVersion: 1, revision: result.revision }],
+    records: [{ kind: 'place', key: 'p1', data: place('p1'), deleted: false, schemaVersion: 2, revision: result.revision }],
     nextSince: result.revision,
     hasMore: false,
   });
@@ -74,13 +74,36 @@ test('a change with a bad changeId, kind, key or schemaVersion is rejected', asy
     { ...change('place', 'p1', place('p1')), changeId: 'not-a-uuid' },
     change('photo', 'p1', place('p1'), true),
     change('place', 'p2', place('p1')),
-    { ...change('place', 'p1', place('p1')), schemaVersion: 2 },
+    { ...change('place', 'p1', place('p1')), schemaVersion: 3 },
   ]);
   assert.deepEqual(body.results.map((result) => result.fields), [
     [{ field: 'changeId', error: 'invalid' }],
     [{ field: 'kind', error: 'invalid' }],
     [{ field: 'key', error: 'invalid' }],
     [{ field: 'schemaVersion', error: 'invalid' }],
+  ]);
+});
+
+test('a place or cuisine change below schema version 2 is refused; a dish of version 1 is applied', async () => {
+  const { body } = await push('u-gate', [
+    change('place', 'p1', place('p1'), false, 1),
+    change('dish', 'p1/d1', { id: 'd1', name: 'Soup', price: null, star: false, rating: null, note: '', placeId: 'p1' }, false, 1),
+    change('cuisine', 'c-x', null, true, 1),
+  ]);
+  assert.deepEqual(body.results.map((result) => result.fields ?? result.status), [
+    [{ field: 'schemaVersion', error: 'invalid' }],
+    'applied',
+    [{ field: 'schemaVersion', error: 'invalid' }],
+  ]);
+});
+
+test('a cuisine change is stored and pulled back', async () => {
+  const style = { id: 'c-00000001-0000-4000-8000-000000000000', name: 'Ramen', emoji: '🍜' };
+  const sent = change('cuisine', style.id, style);
+  const { body } = await push('u-style', [sent]);
+  assert.equal(body.results[0].status, 'applied');
+  assert.deepEqual((await pull('u-style')).body.records, [
+    { kind: 'cuisine', key: style.id, data: style, deleted: false, schemaVersion: 2, revision: body.results[0].revision },
   ]);
 });
 

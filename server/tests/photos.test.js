@@ -91,7 +91,7 @@ test('prunePhotos keeps a named photo and deletes one unnamed for 31 days', asyn
   const pushed = await fetch(`${server.base}/v1/sync/push`, {
     method: 'POST',
     headers: { authorization: 'Bearer u-prune', 'content-type': 'application/json' },
-    body: JSON.stringify({ changes: [{ changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(named) }, deleted: false, schemaVersion: 1 }] }),
+    body: JSON.stringify({ changes: [{ changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(named) }, deleted: false, schemaVersion: 2 }] }),
   });
   assert.equal((await pushed.json()).results[0].status, 'applied');
   await db.ownerPool.query(
@@ -111,7 +111,7 @@ test('a push of a place that names a photo marks it as named now', async () => {
   await fetch(`${server.base}/v1/sync/push`, {
     method: 'POST',
     headers: { authorization: 'Bearer u-mark', 'content-type': 'application/json' },
-    body: JSON.stringify({ changes: [{ changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(bytes) }, deleted: false, schemaVersion: 1 }] }),
+    body: JSON.stringify({ changes: [{ changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(bytes) }, deleted: false, schemaVersion: 2 }] }),
   });
   const { rows } = await db.appPool.query("SELECT last_named_at > now() - interval '1 minute' AS recent FROM photos WHERE user_id = 'u-mark'");
   assert.deepEqual(rows, [{ recent: true }]);
