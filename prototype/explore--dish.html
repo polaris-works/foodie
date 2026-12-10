@@ -27,7 +27,8 @@
 <main>
       <section id="explore" class="pane" data-detail="">
         <div class="pane-list">
-          <input id="explore-query" class="input explore-search" type="search" autocomplete="off" data-i18n-attr="aria-label:explore.search,placeholder:explore.search" aria-label="Search places, dishes or cuisines" placeholder="Search places, dishes or cuisines">
+          <label class="field-label explore-search-label" for="explore-query">Search</label>
+<input id="explore-query" class="input explore-search" type="search" autocomplete="off" data-i18n-attr="placeholder:explore.search" placeholder="Search places, dishes or cuisines">
           <div id="explore-filters" class="cluster scroll filter-bar" role="group" data-i18n-attr="aria-label:filter.label" aria-label="Filters">
 <button class="chip filter-chip" type="button" data-filter="price" aria-pressed="false" aria-haspopup="dialog">
 <span>Price</span>
@@ -416,7 +417,7 @@
 <div id="place-sheet" class="sheet-layer" hidden="">
       <div id="place-veil" class="sheet-veil">
 </div>
-      <form id="place-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="place-sheet-title" autocomplete="off">
+      <form id="place-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="place-sheet-title" autocomplete="off" novalidate="">
         <div class="sheet-grab">
 </div>
         <header class="sheet-head">
@@ -448,9 +449,10 @@
 </div>
           </fieldset>
           <label class="field">
-<input id="place-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:place.name" placeholder="Name">
+<input id="place-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:place.name" aria-describedby="place-name-error" placeholder="Name">
 <span class="field-label" data-i18n="place.name">Name</span>
 </label>
+          <p id="place-name-error" class="input-help danger" hidden="">Enter a name</p>
           <label class="field">
 <select id="place-cuisine" class="select field-input">
 </select>
@@ -517,10 +519,12 @@
 </button>
 <button id="location-clear" class="button outline" type="button" data-i18n="location.clear" disabled="">Clear</button>
 </div>
+            <label class="field-label" for="location-link">Map link or coordinates</label>
             <div class="input-row">
-<input id="location-link" class="input" type="text" inputmode="url" data-i18n-attr="aria-label:location.paste,placeholder:location.paste" aria-label="Paste a Google Maps link or &quot;lat, lng&quot;" placeholder="Paste a Google Maps link or &quot;lat, lng&quot;">
+<input id="location-link" class="input" type="text" inputmode="url" aria-describedby="location-link-error" data-i18n-attr="placeholder:location.paste" placeholder="Paste a Google Maps link or &quot;lat, lng&quot;">
 <button id="location-apply" class="button primary" type="button" data-i18n="location.apply" disabled="">Apply</button>
 </div>
+            <p id="location-link-error" class="input-help danger" hidden="">Paste a Google Maps link or a pair like 40.4, -3.7</p>
           </fieldset>
           <label class="field">
 <textarea id="place-note" class="input field-input" maxlength="280" rows="3" data-i18n-attr="placeholder:place.note" placeholder="Note">
@@ -623,7 +627,7 @@
 <div id="dish-sheet" class="sheet-layer">
       <div id="dish-veil" class="sheet-veil">
 </div>
-      <form id="dish-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dish-sheet-title" autocomplete="off">
+      <form id="dish-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dish-sheet-title" autocomplete="off" novalidate="">
         <div class="sheet-grab">
 </div>
         <header class="sheet-head">
@@ -632,13 +636,15 @@
 </header>
         <div class="sheet-body">
           <label class="field">
-<input id="dish-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:dish.name" placeholder="Dish name">
+<input id="dish-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:dish.name" aria-describedby="dish-name-error" aria-invalid="true" placeholder="Dish name">
 <span class="field-label" data-i18n="dish.name">Dish name</span>
 </label>
+          <p id="dish-name-error" class="input-help danger">Enter a name</p>
           <label class="field">
-<input id="dish-price" class="input field-input" type="text" inputmode="decimal" maxlength="12" data-i18n-attr="placeholder:dish.priceHint" placeholder="14.50">
+<input id="dish-price" class="input field-input" type="text" inputmode="decimal" maxlength="12" data-i18n-attr="placeholder:dish.priceHint" aria-describedby="dish-price-error" aria-invalid="true" placeholder="14.50" value="about 12">
 <span class="field-label" data-i18n="dish.price">Price (€)</span>
 </label>
+          <p id="dish-price-error" class="input-help danger">Enter a price like 12.50</p>
           <label class="switch">
 <span data-i18n="dish.star">Star dish</span>
 <input id="dish-star" class="switch-input" type="checkbox" role="switch">
@@ -733,9 +739,10 @@
           <div id="filter-cuisine" class="filter-part filter-groups" hidden="">
 </div>
           <form id="filter-max" class="filter-part" autocomplete="off" hidden="">
-            <p class="filter-hint" data-i18n="filter.maxPriceHint">Dishes with no price or a higher price drop out.</p>
+            <label class="field-label" for="filter-max-input" data-i18n="filter.maxPrice">Max price</label>
+            <p id="filter-max-hint" class="filter-hint" data-i18n="filter.maxPriceHint">Dishes with no price or a higher price drop out.</p>
             <div class="input-row">
-<input id="filter-max-input" class="input" type="text" inputmode="decimal" maxlength="12" data-i18n-attr="aria-label:filter.maxPrice,placeholder:dish.priceHint" aria-label="Max price" placeholder="14.50">
+<input id="filter-max-input" class="input" type="text" inputmode="decimal" maxlength="12" aria-describedby="filter-max-hint" data-i18n-attr="placeholder:dish.priceHint" placeholder="14.50">
 <button class="button primary" type="submit" data-i18n="filter.apply">Apply</button>
 </div>
           </form>

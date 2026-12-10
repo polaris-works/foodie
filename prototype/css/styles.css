@@ -121,6 +121,15 @@
     border-radius: var(--radius-pill);
   }
 
+  /* The visible name of the search, above it (UX FORM-3). */
+  .explore-search-label {
+    margin: var(--space-3) var(--space-4) 0;
+  }
+
+  .explore-search-label + .explore-search {
+    margin-top: 0;
+  }
+
   /* @component filter-bar
      @scope explore
      @summary The filter chips under the search of Explore and of the roulette: one row (cluster scroll) that scrolls sideways. A chip with a value is pressed, in --ink.
@@ -747,6 +756,11 @@
   .place-group > .field-label {
     display: block;
     padding: 0;
+  }
+
+  /* A field-label of its own, above an input-row or a search box: a block, so its margin applies. */
+  label.field-label {
+    display: block;
   }
 
   /* The photo of the place sheet: a dashed tile to add one, or the photo with Replace and Remove. */

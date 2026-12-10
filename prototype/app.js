@@ -152,6 +152,15 @@
         .some((label) => label.closest('.cuisine-row') !== editing && label.textContent.toLowerCase() === name);
       if (taken) return showError(true);
     }
+    // Place and dish: an empty name or a price that is no number shows its error under the field (UX FORM-2).
+    const checks = { 'place-form': { 'place-name': (v) => v }, 'dish-form': { 'dish-name': (v) => v, 'dish-price': (v) => !v || /^\d{1,3}([.,]\d{1,2})?$/.test(v) } }[event.target.id] ?? {};
+    const wrong = Object.entries(checks).filter(([id, ok]) => {
+      const shown = !ok($(id).value.trim());
+      $(`${id}-error`).hidden = !shown;
+      if (shown) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid');
+      return shown;
+    });
+    if (wrong.length) return $(wrong[0][0]).focus();
     closeSheets();
   });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSheets(); });
