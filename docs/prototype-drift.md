@@ -18,10 +18,3 @@ means approved design that is not in the app yet.
 ```
 
 ## Entries
-
-## every page · inputs — field contrast, size and focus ring
-
-- **Prototype:** cdb71e9 and 3ec4b73, `prototype/css/styles.css:24`
-- **Live:** `styles.css` (override, decision D1; `vendor/` untouched)
-- **What changed:** `--control` is `light-dark(#937f75, #806f65)`, at least 3.6:1 on `--bg` and `--surface`. `.input` text is 16px, its height grows with text spacing, and `:focus-visible` keeps the 2px outline that the design system removes (UX VIS-2, FORM-9, VIS-6, VIS-7).
-- **Also needs:** the contrast probe in light and dark. Port: plan task 15 (C7).
