@@ -19,6 +19,7 @@ The names of the screen are the English ones; `src/locales/es.js` is the source 
 | [07-places.md](07-places.md) | The places doc, Explore and the place detail: restaurants, dishes, cuisines and locations |
 | [08-account.md](08-account.md) | Google sign-in, the approval gate and the offline choice |
 | [09-roulette.md](09-roulette.md) | The roulette: the candidates, the draw, the landing, reduced motion and the screen |
+| [10-sync.md](10-sync.md) | The sync records of places and dishes, their order and their tombstones |
 
 ## Rule identifiers
 
@@ -40,6 +41,7 @@ The rules DS-1 to DS-8 and LAY-1 to LAY-4 belong to the design system, `pwa-desi
 | `PLC`, `LOC` | 07-places |
 | `ACC` | 08-account |
 | `RUL` | 09-roulette |
+| `SYN` | 10-sync |
 
 ## Words
 

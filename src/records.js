@@ -1,0 +1,53 @@
+import { validPlace, cleanPlace, validDish, cleanDish } from '#places';
+
+// The sync records of the places doc (SYN-1 to SYN-3). Pure: the foodie API imports it too.
+export const RECORD_KINDS = ['place', 'dish'];
+export const SCHEMA_VERSION = 1;
+
+const isObject = (value) => typeof value === 'object' && value !== null;
+const isText = (value) => typeof value === 'string' && value.trim() !== '';
+const isPrice = (value) => value === null || (Number.isInteger(value) && value >= 0);
+
+const placeData = ({ dishes, ...rest }) => rest;
+
+export const toRecords = (place) => [
+  { kind: 'place', key: place.id, data: placeData(place) },
+  ...place.dishes.map((dish) => ({ kind: 'dish', key: dish.id, data: { ...dish, placeId: place.id } })),
+];
+
+const required = (data, names) => names.filter((field) => !isText(data[field])).map((field) => ({ field, error: 'required' }));
+
+const problems = {
+  place: (data) => required(data, ['id', 'name']),
+  dish: (data) => [
+    ...required(data, ['id', 'name', 'placeId']),
+    ...(isPrice(data.price) ? [] : [{ field: 'price', error: 'invalid' }]),
+  ],
+};
+
+export const validRecord = (kind, data) => {
+  if (!RECORD_KINDS.includes(kind)) return { ok: false, fields: [{ field: 'kind', error: 'invalid' }] };
+  if (!isObject(data)) return { ok: false, fields: [{ field: 'data', error: 'invalid' }] };
+  const fields = problems[kind](data);
+  if (fields.length > 0) return { ok: false, fields };
+  if (kind === 'place') {
+    const place = { ...data, dishes: [] };
+    return validPlace(place) ? { ok: true, data: placeData(cleanPlace(place)) } : { ok: false, fields: [{ field: 'data', error: 'invalid' }] };
+  }
+  return validDish(data) ? { ok: true, data: { ...cleanDish(data), placeId: data.placeId } } : { ok: false, fields: [{ field: 'data', error: 'invalid' }] };
+};
+
+// The places doc of the live records, in the order of their first record. A later record of a key wins.
+export const fromRecords = (records) => {
+  const places = new Map();
+  const dishes = new Map();
+  for (const { kind, key, data, deleted } of records) {
+    const result = validRecord(kind, data);
+    const target = kind === 'place' ? places : dishes;
+    if (deleted || !result.ok) target.delete(key);
+    else target.set(key, result.data);
+  }
+  const byPlace = new Map([...places.keys()].map((key) => [key, []]));
+  for (const { placeId, ...dish } of dishes.values()) byPlace.get(placeId)?.push(dish);
+  return { version: 1, places: [...places].map(([key, place]) => ({ ...place, dishes: byPlace.get(key) })) };
+};

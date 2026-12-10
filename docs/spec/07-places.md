@@ -13,10 +13,11 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-1** The doc is `{ version: 1, places: [place] }`, newest place first, stored as JSON under
   `pwa-foodie.places`. A stored doc that is not valid is kept under
   `pwa-foodie.places.corrupt`, and the app starts with no places.
-- **PLC-2** A place is `{ id, name, cuisine, area, tier, location, favorite, rating, note, dishes,
-  created }`. `location` is `null` or `{ lat, lng }`, `rating` is `null` or an integer from 1 to
-  5, and `created` is an ISO date string. A dish is `{ id, name, price, star, rating, note }`,
-  and `price` is `null` or integer cents.
+- **PLC-2** A place is `{ id, name, cuisine, area, tier, location, favorite, rating, note, photo,
+  dishes, created }`. `location` is `null` or `{ lat, lng }`, `rating` is `null` or an integer
+  from 1 to 5, `photo` is `null` or the lowercase hex SHA-256 of a photo (64 characters; any
+  other value is `null`), and `created` is an ISO date string. A dish is `{ id, name, price,
+  star, rating, note }`, and `price` is `null` or integer cents.
 - **PLC-3** `normalizePlaces` accepts a doc of version 1 whose places have a non-empty id and a
   name that is not blank, and no place id two times. The dishes of a place have a non-empty id, a
   name that is not blank, a price that is `null` or a whole number of cents of 0 or more, and no

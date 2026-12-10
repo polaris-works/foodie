@@ -36,6 +36,7 @@ const SHELL = [
   './src/cuisines.js',
   './src/geo.js',
   './src/places.js',
+  './src/records.js',
   './src/dishes.js',
   './src/filters.js',
   './src/roulette.js',

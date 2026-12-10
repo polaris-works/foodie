@@ -8,7 +8,7 @@ import {
 const NOW = new Date('2026-11-09T12:00:00Z');
 const place = (id, extra = {}) => ({
   id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null,
-  note: '', dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,
+  note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,
 });
 const build = (...places) => ({ version: 1, places });
 const add = (fields) => addPlace(emptyPlaces(), fields, 'p1', NOW);
@@ -21,7 +21,7 @@ test('addPlace puts a place first with defaults, and the input is unchanged', ()
   assert.equal(error, undefined);
   assert.deepEqual(next.places[0], {
     id: 'p1', name: 'Taquería del Sol', cuisine: 'mexican', area: '', tier: 2, location: null, favorite: false,
-    rating: null, note: '', dishes: [], created: '2026-11-09T12:00:00.000Z',
+    rating: null, note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z',
   });
   assert.deepEqual(state, emptyPlaces());
   assert.equal(addPlace(next, { name: 'B' }, 'p2', NOW).state.places[0].id, 'p2');

@@ -15,6 +15,9 @@ const isObject = (value) => typeof value === 'object' && value !== null;
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const inRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
+// A photo is named by the lowercase hex SHA-256 of its bytes.
+const PHOTO = /^[0-9a-f]{64}$/;
+
 const cleanLocation = (value) => (isLocation(value) ? { lat: value.lat, lng: value.lng } : null);
 const cleanTier = (value) => (inRange(value, 1, 4) ? value : DEFAULT_TIER);
 const cleanRating = (value) => (inRange(value, 1, 5) ? value : null);
@@ -52,7 +55,7 @@ export const findPlace = (state, id) => state.places.find((place) => place.id ==
 export const addPlace = (state, fields, id = crypto.randomUUID(), now = new Date()) => {
   const { clean, error } = checkFields(fields ?? {});
   if (error) return { state, error };
-  const place = { id, ...clean, favorite: false, dishes: [], created: now.toISOString() };
+  const place = { id, ...clean, favorite: false, photo: null, dishes: [], created: now.toISOString() };
   return { state: { ...state, places: [place, ...state.places] } };
 };
 
@@ -80,13 +83,13 @@ export const toggleFavorite = (state, id) => {
   return { state: { ...state, places: state.places.map((other) => (other.id === id ? { ...place, favorite: !place.favorite } : other)) } };
 };
 
-const validDish = (dish) =>
+export const validDish = (dish) =>
   isObject(dish) &&
   isText(dish.id) &&
   isText(dish.name) &&
   (dish.price === null || (Number.isInteger(dish.price) && dish.price >= 0));
 
-const cleanDish = (dish) => ({
+export const cleanDish = (dish) => ({
   id: dish.id,
   name: dish.name.trim(),
   price: dish.price,
@@ -95,7 +98,7 @@ const cleanDish = (dish) => ({
   note: text(dish.note),
 });
 
-const validPlace = (place) =>
+export const validPlace = (place) =>
   isObject(place) &&
   isText(place.id) &&
   isText(place.name) &&
@@ -103,7 +106,7 @@ const validPlace = (place) =>
   place.dishes.every(validDish) &&
   new Set(place.dishes.map((dish) => dish.id)).size === place.dishes.length;
 
-const cleanPlace = (place) => ({
+export const cleanPlace = (place) => ({
   id: place.id,
   name: place.name.trim(),
   cuisine: cuisineOf(place.cuisine).id,
@@ -113,6 +116,7 @@ const cleanPlace = (place) => ({
   favorite: place.favorite === true,
   rating: cleanRating(place.rating),
   note: text(place.note),
+  photo: PHOTO.test(place.photo) ? place.photo : null,
   dishes: place.dishes.map(cleanDish),
   created: typeof place.created === 'string' ? place.created : new Date(0).toISOString(),
 });
