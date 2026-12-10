@@ -1593,4 +1593,27 @@
     border-color: var(--text);
     background: color-mix(in srgb, var(--text) 8%, transparent);
   }
+
+  /* @component skip-link
+     @summary The first stop of Tab: it jumps to main. Off screen until it has the focus (UX NAV-13). */
+  .skip-link {
+    position: fixed;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 30;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-m);
+    background: var(--text);
+    color: var(--bg);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* The not-found page is a document of its own: its sections are links. */
+  a.nav-item {
+    text-decoration: none;
+  }
 }

@@ -93,6 +93,12 @@
 
   document.addEventListener('click', (event) => {
     if (event.target.matches('.sheet-veil') || event.target.closest('.sheet-head .button')) return closeSheets();
+    // `#main` is no route: the skip link moves the focus and leaves the hash alone (UX NAV-13).
+    if (event.target.closest('.skip-link')) {
+      event.preventDefault();
+      $('main').tabIndex = -1;
+      return $('main').focus();
+    }
     const target = event.target.closest('button');
     if (!target) return;
     // Undo or Dismiss hides an action toast; it has no timer (UX FORM-11).

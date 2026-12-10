@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found - Spinach</title>
+<link rel="stylesheet" href="/vendor/design-system/design-system.css">
+<link rel="stylesheet" href="css/styles.css">
+<script src="mock.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- The view of an unknown address (UX NAV-8, NAV-9). The app serves it as 404.html: a document of its own, so its
+     links go back into the app and no section is current. No app.js: there is no route to mock. -->
+<header class="app-header">
+      <div class="app-header-text">
+        <h1 id="title" class="app-header-title">Page not found</h1>
+      </div>
+    </header>
+<main id="main">
+      <div class="empty-state">
+        <p>Check the address, or go to one of the sections.</p>
+        <a class="button primary" href="explore.html">Go to Explore</a>
+      </div>
+    </main>
+<nav class="nav-bar" aria-label="Sections">
+      <a class="nav-item" href="explore.html">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#compass">
+</use>
+</svg>
+        <span data-i18n="nav.explore">Explore</span>
+      </a>
+      <a class="nav-item" href="roulette.html">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#wheel">
+</use>
+</svg>
+        <span data-i18n="nav.roulette">Roulette</span>
+      </a>
+      <a class="nav-item" href="settings.html">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#settings">
+</use>
+</svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </a>
+    </nav>
+</body>
+</html>
