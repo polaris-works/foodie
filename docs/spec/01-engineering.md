@@ -28,7 +28,7 @@
 | `src/swipe.js` | The rule that settles the slide of a row (optional) | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
-| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), and `apply` | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync`, `toast` |
+| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), `apply` and `fieldError`, the error line under a field | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync`, `toast` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/motion.js` | Row collapse animation: a deleted card or dish closes before it leaves | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |

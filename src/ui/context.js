@@ -72,6 +72,15 @@ export let navMotion = false;
 // The text of a message of a pure module.
 export const textOf = ({ key, params }) => t(key, params);
 
+// The error line `<id>-error` under the field `id` (UX FORM-2): an error shows there with
+// aria-invalid on the field; null clears both.
+export const fieldError = (id, error) => {
+  $(`${id}-error`).textContent = error ? textOf(error) : '';
+  $(`${id}-error`).hidden = !error;
+  if (error) $(id).setAttribute('aria-invalid', 'true');
+  else $(id).removeAttribute('aria-invalid');
+};
+
 // Read before the doc. A stored doc, valid or not, means that the install is not new.
 const firstStart = storage ? shouldShow({ seen: loadOnboarded(storage), hasState: hasStoredDoc(storage, PLACES_KEY) }) : false;
 

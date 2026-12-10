@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- A form error now shows under its field, and the cursor goes to that field. The search, the map link and the max price have a label above them.
 - **Undo** after a delete stays until you use it, close it with **×** or make another change. It no longer goes away after 5 seconds.
 - With a keyboard, the first Tab shows **Skip to content**, which jumps past the header to the content. An unknown address on the web shows **Page not found** too.
 - With a sheet open, the Back button of your phone closes the sheet and you stay where you were. With a keyboard, Tab stays inside the sheet, and when the sheet closes you are back on the button that opened it.

@@ -19,13 +19,6 @@ means approved design that is not in the app yet.
 
 ## Entries
 
-## explore, explore--sheet, explore--dish · forms — inline errors and visible labels
-
-- **Prototype:** 5715271, `prototype/explore--dish.html:645`, `prototype/explore--sheet.html:775`, `prototype/explore.html:31`
-- **Live:** `index.html` (search, place and dish sheets, filter sheet), `src/ui/place.js`, `src/ui/filters.js`
-- **What changed:** the place and dish forms are `novalidate`; an empty name shows "Enter a name", a bad price "Enter a price like 12.50" and a bad map link "Paste a Google Maps link or a pair like 40.4, -3.7" under the field, with `aria-invalid` and `aria-describedby`. The search, the map link and the max price get a visible `field-label` above the input (UX FORM-2, FORM-3, FORM-4; decision D2).
-- **Also needs:** spec in `07-places.md`, locale keys for each label and error, focus on the first invalid field. Port: plan task 13 (C5).
-
 ## explore, settings · header and toast — offline ready and offline status
 
 - **Prototype:** 309fb26, `prototype/explore.html:24`, `prototype/settings.html:19`

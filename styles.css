@@ -114,13 +114,23 @@
   /* @component explore-search
      @scope explore
      @summary The search of Explore, at the top of the list: a capsule input. It matches the name, the area, the cuisine and the dishes of a place.
-     @example <input class="input explore-search" type="search" placeholder="Search places, dishes or cuisines"> */
+     @part explore-search-label  The visible label above the search (UX FORM-3); it hides with the search.
+     @example <label class="field-label explore-search-label" for="ex-search">Search</label><input id="ex-search" class="input explore-search" type="search" placeholder="Search places, dishes or cuisines"> */
   .explore-search {
     display: block;
     width: calc(100% - 2 * var(--space-4));
     margin: var(--space-3) var(--space-4);
     padding-inline: var(--space-5);
     border-radius: var(--radius-pill);
+  }
+
+  /* The visible name of the search, above it (UX FORM-3). */
+  .explore-search-label {
+    margin: var(--space-3) var(--space-4) 0;
+  }
+
+  .explore-search-label + .explore-search {
+    margin-top: 0;
   }
 
   /* @component filter-bar
@@ -761,6 +771,11 @@
   .place-group > .field-label {
     display: block;
     padding: 0;
+  }
+
+  /* A field-label of its own, above an input-row or a search box: a block, so its margin applies. */
+  label.field-label {
+    display: block;
   }
 
   /* The photo of the place sheet: a dashed tile to add one, or the photo with Replace and Remove. */

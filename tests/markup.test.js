@@ -68,7 +68,7 @@ test('the place sheet has the location field: the pair, Use my position, Clear, 
   assert.match(group, /<legend class="field-label" data-i18n="location.title"><\/legend>/);
   assert.match(group, /<p id="place-location" class="place-location-pair"><\/p>/);
   assert.match(group, /<div class="cluster"><button id="location-here" class="button tonal" type="button">[\s\S]*?<span data-i18n="location.here"><\/span><\/button><button id="location-clear" class="button outline" type="button" data-i18n="location.clear"><\/button><\/div>/);
-  assert.match(group, /<div class="input-row"><input id="location-link" class="input" type="text" inputmode="url" data-i18n-attr="aria-label:location.paste,placeholder:location.paste"><button id="location-apply" class="button primary" type="button" data-i18n="location.apply"><\/button><\/div>/);
+  assert.match(group, /<div class="input-row"><input id="location-link" class="input" type="text" inputmode="url" aria-describedby="location-link-error" data-i18n-attr="placeholder:location.paste"><button id="location-apply" class="button primary" type="button" data-i18n="location.apply"><\/button><\/div>/);
   // The location comes before the note.
   assert.ok(layer.indexOf('place-location') < layer.indexOf('place-note'));
 });
@@ -235,4 +235,21 @@ test('Backup ends with Delete all data, a danger row with no chevron (SET-2)', (
 test('a skip link to main is the first element of the body (UX NAV-13)', () => {
   assert.match(body, /^<body>\s*<a class="skip-link" href="#main"[^>]*>/);
   assert.match(body, /<main id="main">/);
+});
+
+// UX FORM-2, FORM-3: each error shows under its field, and the search, the map link and the max price have a visible label.
+test('the place and dish forms check on Save, with an error line under each checked field', () => {
+  assert.match(body, /<form id="place-form" [^>]*novalidate/);
+  assert.match(body, /<form id="dish-form" [^>]*novalidate/);
+  for (const id of ['place-name', 'location-link', 'dish-name', 'dish-price', 'filter-max-input']) {
+    assert.match(body, new RegExp(`<(input|textarea) id="${id}"[^>]*aria-describedby="[^"]*\\b${id}-error\\b`), id);
+    assert.match(body, new RegExp(`<p id="${id}-error" class="input-help danger" hidden></p>`), id);
+  }
+});
+
+test('the search, the map link and the max price have a visible label and no aria-label', () => {
+  for (const id of ['explore-query', 'location-link', 'filter-max-input']) {
+    assert.match(body, new RegExp(`<label class="field-label[^"]*" for="${id}" data-i18n="[^"]+"></label>`), id);
+    assert.doesNotMatch(body, new RegExp(`id="${id}"[^>]*aria-label:`), id);
+  }
 });

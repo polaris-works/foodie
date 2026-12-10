@@ -3,7 +3,7 @@ import { addPlace, editPlace, deletePlace, findPlace, toggleFavorite, DEFAULT_TI
 import { addDish, editDish, deleteDish, sortDishes, parsePrice } from '#dishes';
 import { parseLocation, routeUrl, distanceKm, distanceLabel } from '#geo';
 import { bindSheetDrag } from '#ds/sheet';
-import { $, el, ui, state, t, lang, apply, render } from '#ui/context';
+import { $, el, ui, state, t, lang, apply, render, fieldError } from '#ui/context';
 import { icon } from '#ui/controls';
 import { collapse } from '#ui/motion';
 import { go } from '#ui/nav';
@@ -148,6 +148,8 @@ export const openPlaceSheet = (id = null) => {
   $('place-area').value = place?.area ?? '';
   $('place-note').value = place?.note ?? '';
   $('location-link').value = '';
+  fieldError('place-name', null);
+  fieldError('location-link', null);
   setPreview(null);
   Object.assign(draft, { tier: place?.tier ?? DEFAULT_TIER, rating: place?.rating ?? null, location: place?.location ?? null, photo: place?.photo ?? null, file: null });
   // Before the render, which hides the add button: the open keeps it as the control to go back to.
@@ -178,6 +180,8 @@ export const openDishSheet = (dishId = null) => {
   $('dish-note').value = dish?.note ?? '';
   $('dish-delete').hidden = !dish;
   dishDraft.rating = dish?.rating ?? null;
+  fieldError('dish-name', null);
+  fieldError('dish-price', null);
   openLayer($('dish-sheet'), { close: closeDishSheet, focus: $('dish-name') });
   render();
 };
@@ -248,11 +252,12 @@ const locateHere = async () => {
   render();
 };
 
-// Apply: the location of a pasted map link or pair. An error shows in the toast (LOC-2).
+// Apply: the location of a pasted map link or pair. An error shows under the field (LOC-2).
 const applyLink = () => {
   const result = parseLocation($('location-link').value);
+  fieldError('location-link', result.error ?? null);
   if (result.error) {
-    apply(result);
+    $('location-link').focus();
     return;
   }
   draft.location = result.location;
@@ -376,6 +381,13 @@ export const bind = () => {
       photo: draft.photo,
     };
     const result = ui.editing ? editPlace(state, ui.editing, fields) : addPlace(state, fields);
+    // A name error shows under the name; any other error goes to the toast.
+    const nameError = result.error?.key.startsWith('error.name') ? result.error : null;
+    fieldError('place-name', nameError);
+    if (nameError) {
+      $('place-name').focus();
+      return;
+    }
     if (apply(result)) closePlaceSheet();
   });
   $('dish-veil').addEventListener('click', closeDishSheet);
@@ -385,18 +397,22 @@ export const bind = () => {
   $('dish-form').addEventListener('submit', (event) => {
     event.preventDefault();
     const typed = parsePrice($('dish-price').value);
-    if (typed.error) {
-      apply(typed);
-      return;
-    }
     const fields = {
       name: $('dish-name').value,
-      price: typed.cents,
+      price: typed.error ? null : typed.cents,
       star: $('dish-star').checked,
       rating: dishDraft.rating,
       note: $('dish-note').value,
     };
     const result = ui.dishId ? editDish(state, ui.placeId, ui.dishId, fields) : addDish(state, ui.placeId, fields);
+    // The name and the price errors show under their fields, both at once; focus goes to the first.
+    fieldError('dish-name', result.error?.key.startsWith('error.dishName') ? result.error : null);
+    fieldError('dish-price', typed.error ?? null);
+    const invalid = ['dish-name', 'dish-price'].find((id) => $(id).hasAttribute('aria-invalid'));
+    if (invalid) {
+      $(invalid).focus();
+      return;
+    }
     if (apply(result)) closeDishSheet();
   });
 };

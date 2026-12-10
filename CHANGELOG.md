@@ -4,6 +4,11 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Inline form errors (PLC-25, PLC-28, PLC-30, PLC-35): the place and dish forms are `novalidate`; a name,
+  price, map link or max price error shows in `#<field>-error` under its field with `aria-invalid`
+  (`fieldError` in `src/ui/context.js`), and the first invalid field takes the focus. The search, the map link
+  and the max price have a visible `field-label` (`explore.searchLabel`, `location.link`). Error texts of
+  `error.nameRequired`, `error.dishNameRequired`, `error.priceInvalid` and `error.locationInvalid` are new.
 - Undo waits for the user (PLC-8): `src/toast.js` (`toastTimeout`) gives a toast with Undo or an action no
   timer, and `#toast-close` (`toast.dismiss`) hides it. `apply` hides the toast before a change, so an old Undo
   never applies over a newer doc. `UNDO_MS` is gone.

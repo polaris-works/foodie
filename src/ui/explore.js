@@ -141,6 +141,7 @@ export const renderExplore = () => {
   }
   $('explore-empty').hidden = !none;
   $('explore-query').hidden = none;
+  $('explore-query').labels[0].hidden = none;
   $('explore-filters').hidden = none;
   if (!none) renderChips($('explore-filters'), { mode: 'places' });
   $('explore-decide').hidden = none || !isOn('roulette');

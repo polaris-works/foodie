@@ -2,7 +2,7 @@ import { cuisineOf, cuisineName, cuisineSections } from '#cuisines';
 import { DISTANCES, DEFAULT_FILTERS, distanceChip, knownCuisines } from '#filters';
 import { parsePrice } from '#dishes';
 import { bindSheetDrag } from '#ds/sheet';
-import { $, el, ui, t, state, filters, setFilters, apply, render } from '#ui/context';
+import { $, el, ui, t, state, filters, setFilters, apply, render, fieldError } from '#ui/context';
 import { icon } from '#ui/controls';
 import { price, priceInput } from '#ui/place';
 import { readPosition, currentFix, silentFix } from '#ui/position';
@@ -113,6 +113,7 @@ export const openFilterSheet = (name) => {
   ui.filter = name;
   $('filter-sheet-title').textContent = t(`filter.${name}`);
   if (name === 'maxPrice') $('filter-max-input').value = filters.maxPrice === null ? '' : priceInput(filters.maxPrice);
+  fieldError('filter-max-input', null);
   render();
   openLayer($('filter-sheet'), { close: closeFilterSheet, focus: $(name === 'maxPrice' ? 'filter-max-input' : 'filter-close') });
 };
@@ -211,8 +212,9 @@ export const bind = () => {
   $('filter-max').addEventListener('submit', (event) => {
     event.preventDefault();
     const typed = parsePrice($('filter-max-input').value);
+    fieldError('filter-max-input', typed.error ?? null);
     if (typed.error) {
-      apply(typed);
+      $('filter-max-input').focus();
       return;
     }
     setFilters({ ...filters, maxPrice: typed.cents });

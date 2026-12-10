@@ -135,7 +135,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   roulette keep the cuisine tile, which holds no text; the tile of the detail shows the photo
   over the emoji, as the band does.
 - **PLC-22** The search above the cards filters them at each key, as PLC-17 says. It is not
-  stored. With no place, the search hides and Explore shows `explore.emptyTitle`,
+  stored. Its visible label `explore.searchLabel` stands above it. With no place, the search and its label hide and Explore shows `explore.emptyTitle`,
   `explore.empty` and **Add place**. With places and no match, it shows `explore.noMatch`.
 - **PLC-23** **+** and **Add place** open the sheet of a new place. A tap on a card opens its
   detail (LAY-3); from 840px the card of the open place is marked. A tap on the heart flips the
@@ -153,7 +153,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   hidden option, its value that id and its text the one of `other`, so a save keeps the id), an area (60 characters), a tier (four segments, `€` to `€€€€`; 2 for a
   new place), a rating (five stars; a tap on the current rating clears it) and a note (280
   characters), with the location of PLC-28 before the note. **Save** runs `addPlace` or
-  `editPlace`; an error shows in the toast and the sheet stays open. **Close**, a tap on the veil,
+  `editPlace`. The form is `novalidate`: a name error (`error.nameRequired`, `error.nameTooLong`)
+  shows in `#place-name-error` under the name, with `aria-invalid`, and the name takes the focus;
+  any other error shows in the toast. The sheet stays open. **Close**, a tap on the veil,
   a drag down of the head and Escape close it with no save. Only one sheet is open at a time
   (`ui.sheet` is `place`, `dish`, `filter` or null), and Escape closes that one.
 - **PLC-26** **Delete**, in the detail or behind a card, runs `deletePlace`. A card that shows
@@ -168,8 +170,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-28** The location field of the place sheet shows the location as `location.pair` (lat and
   lng to 5 decimals) or `location.none`. **Use my position** reads the position once (LOC-7) and
   puts it in the field; an error shows in the toast. **Clear** empties the field. The link field
-  and **Apply** (or Enter) read the text with `parseLocation`; an error (`error.shortLink`,
-  `error.locationInvalid`) shows in the toast and the field stays as it was. **Apply** is off
+  has the visible label `location.link` above it. It and **Apply** (or Enter) read the text with
+  `parseLocation`; an error (`error.shortLink`, `error.locationInvalid`) shows in
+  `#location-link-error` under the field, with `aria-invalid`, the field takes the focus and keeps its text. **Apply** is off
   while the link is blank, **Clear** while there is no location. The location is stored only on
   **Save**.
 - **PLC-29** **Route** is a link to `routeUrl` of the location, opened in a new tab with
@@ -178,8 +181,11 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   a tap on a dish opens it to edit. The sheet has a name (80 characters), a price (a text field
   read by `parsePrice`; the field of a dish to edit shows the price with two decimals in the
   language of the screen), **Star dish** (a switch), a rating (five stars; a tap on the current
-  rating clears it) and a note (280 characters). **Save** runs `addDish` or `editDish`; an error,
-  of the price too, shows in the toast and the sheet stays open. **Close**, a tap on the veil, a
+  rating clears it) and a note (280 characters). The form is `novalidate`. **Save** runs `addDish`
+  or `editDish`; a name error (`error.dishNameRequired`, `error.dishNameTooLong`) shows in
+  `#dish-name-error` and a price error in `#dish-price-error`, both at once, each with
+  `aria-invalid`, and the first invalid field takes the focus. Any other error shows in the toast.
+  The sheet stays open. **Close**, a tap on the veil, a
   drag down of the head and Escape close it with no save.
 - **PLC-31** **Delete dish**, in the sheet of a dish to edit, closes the sheet, closes the row of
   the dish (`collapse`) and runs `deleteDish`. The toast `toast.dishDeleted` offers **Undo** with no
@@ -204,7 +210,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   with no heading; a tap adds or removes it.
 - **PLC-35** **Max price** shows `filter.maxPrice` or `filter.upTo` with the price in EUR. Its
   part is a price field, read by `parsePrice` on **Apply** or Enter; an empty field clears the
-  filter. An error shows in the toast and the sheet stays open. The field shows the current
+  filter. The field has the visible label `filter.maxPrice` above it. An error shows in
+  `#filter-max-input-error` under the field, with `aria-invalid`; the field takes the focus and the
+  sheet stays open. The field shows the current
   price with two decimals in the language of the screen.
 - **PLC-36** The card `explore.decideTitle`, under the kicker `explore.decideKicker`, stands under
   the chips, with **Go to the roulette**,
