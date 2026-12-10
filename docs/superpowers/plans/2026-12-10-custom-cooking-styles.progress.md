@@ -34,7 +34,7 @@ the 🎯 indicators (terminal status bar, tab ring, overlord tile) draw from thi
 | 4 | Sync the styles, schema version 2 | ☑ | Sync cooking styles as cuisine records | 2026-12-10 | 2026-12-10T21:35:24Z | 2026-12-10T21:36:54Z |  |
 | 5 | Read paths know the custom styles | ☑ | Show custom cooking styles on cards, filters and the roulette | 2026-12-10 | 2026-12-10T21:37:20Z | 2026-12-10T21:38:52Z |  |
 | 6 | Port the grouped pickers | ☑ | Group the cuisine pickers | 2026-12-10 | 2026-12-10T21:39:16Z | 2026-12-10T21:42:26Z |  |
-| 7 | Port the cooking styles screen in Settings | ☐ |  |  |  |  |  |
+| 7 | Port the cooking styles screen in Settings | ☑ | Add cooking styles to Settings | 2026-12-10 | 2026-12-10T21:42:51Z | 2026-12-10T21:49:48Z |  |
 | 8 | Full checks and rollout ⏸ | ☐ |  |  |  |  |  |
 
 ## Blockers

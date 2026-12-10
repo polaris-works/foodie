@@ -37,7 +37,7 @@
 | `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos` |
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |
 | `src/ui/roulette.js` | The Roulette section: the Places and Dishes switch, the chips, the wheel and its spin, the result card and the empty state (RUL-10 to RUL-15) | `roulette`, `places`, `geo`, `ui/context`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
-| `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `places`, `storage`, `i18n`, `modules`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos` |
+| `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), and the text of the page in its language | `places`, `cuisines`, `storage`, `i18n`, `modules`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |

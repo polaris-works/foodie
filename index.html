@@ -147,6 +147,8 @@
             <select id="theme" class="select" data-i18n-attr="aria-label:settings.theme"></select>
           </div>
         </div>
+        <h2 class="list-group-head" data-i18n="settings.cuisines"></h2>
+        <div id="cuisine-list" class="list-group"></div>
         <h2 class="list-group-head" data-i18n="settings.modules"></h2>
         <div class="list-group">
           <label class="switch"><span data-i18n="nav.roulette"></span><input class="switch-input" type="checkbox" role="switch" data-module="roulette"></label>
@@ -227,6 +229,25 @@
           <label class="field"><textarea id="place-note" class="input field-input" maxlength="280" rows="3" data-i18n-attr="placeholder:place.note"></textarea><span class="field-label" data-i18n="place.note"></span></label>
         </div>
         <footer class="sheet-foot"><button class="button primary wide" type="submit" data-i18n="place.save"></button></footer>
+      </form>
+    </div>
+
+    <div id="cuisine-sheet" class="sheet-layer" hidden>
+      <div id="cuisine-veil" class="sheet-veil"></div>
+      <form id="cuisine-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cuisine-sheet-title" autocomplete="off" novalidate>
+        <div class="sheet-grab"></div>
+        <header class="sheet-head"><h2 id="cuisine-sheet-title" class="sheet-title main"></h2><button id="cuisine-close" class="button tonal" type="button" data-i18n="place.close"></button></header>
+        <div class="sheet-body">
+          <label class="field"><input id="cuisine-name" class="input field-input" type="text" maxlength="80" required aria-describedby="cuisine-name-error" data-i18n-attr="placeholder:place.name"><span class="field-label" data-i18n="place.name"></span></label>
+          <p id="cuisine-name-error" class="input-help danger" hidden></p>
+          <fieldset class="place-group">
+            <legend class="field-label" data-i18n="cuisine.emoji"></legend>
+            <div id="emoji-grid" class="emoji-grid"></div>
+            <label class="field"><input id="cuisine-emoji" class="input field-input" type="text" maxlength="16" aria-describedby="cuisine-emoji-error" data-i18n-attr="placeholder:cuisine.emojiOther"><span class="field-label" data-i18n="cuisine.emojiOther"></span></label>
+            <p id="cuisine-emoji-error" class="input-help danger" hidden></p>
+          </fieldset>
+        </div>
+        <footer class="sheet-foot"><button id="cuisine-delete" class="button outline danger" type="button" hidden><svg class="icon small" aria-hidden="true"><use href="icons.svg#trash"/></svg><span data-i18n="place.delete"></span></button><button class="button primary wide" type="submit" data-i18n="place.save"></button></footer>
       </form>
     </div>
 

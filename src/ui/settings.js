@@ -1,4 +1,6 @@
-import { normalizePlaces, mergePlaces } from '#places';
+import { normalizePlaces, mergePlaces, addCuisine, editCuisine, deleteCuisine } from '#places';
+import { CUISINES } from '#cuisines';
+import { bindSheetDrag } from '#ds/sheet';
 import { exportJson, exportFilename, importJson, resetAll } from '#storage';
 import { LANGUAGES, LANGUAGE_NAMES } from '#i18n';
 import { switchModule } from '#modules';
@@ -18,6 +20,7 @@ import {
   showToast,
   apply,
   render,
+  ui,
   setLanguage,
   setHand,
   setTheme,
@@ -73,6 +76,87 @@ export const applyLanguage = () => {
   renderOnboarding();
 };
 
+// SET-3: the cooking styles of the user, inline in Settings, oldest first (PLC-38).
+let styleId = null;
+// The food emoji of the grid of the style sheet.
+const EMOJI = [...'🍕🍔🌮🌯🥙🍣🍜🍝🥘🍲🍛🥗🥪🥖🥐🥞🧇🍳🥓🍗🥩🍤🦐🦞🐟🍱🥟🥡🍙🫕🧆🥮🍰🍩🍪🍦🧁☕🧋🍷🍺🍹🥤🚚🌿'];
+
+export const renderCuisines = () => {
+  const row = (style) =>
+    el('button', { className: 'settings-row cuisine-row', type: 'button', onclick: () => openCuisineSheet(style.id) }, [
+      el('span', { className: 'cuisine-emoji', ariaHidden: 'true', textContent: style.emoji }),
+      el('span', { className: 'settings-row-label', textContent: style.name }),
+      el('span', { className: 'chevron', ariaHidden: 'true', textContent: '›' }),
+    ]);
+  const empty = el('p', { className: 'settings-row cuisine-empty', textContent: t('cuisine.empty') });
+  const add = el('button', { id: 'cuisine-add', className: 'settings-row', type: 'button', onclick: () => openCuisineSheet() }, [
+    el('span', { className: 'settings-row-label', textContent: t('cuisine.add') }),
+    el('span', { className: 'chevron', ariaHidden: 'true', textContent: '›' }),
+  ]);
+  $('cuisine-list').replaceChildren(...(state.cuisines.length ? state.cuisines.map(row) : [empty]), add);
+  $('cuisine-sheet').hidden = ui.sheet !== 'cuisine';
+};
+
+// The pressed emoji of the grid is the one in the field.
+const markEmoji = () => {
+  const emoji = $('cuisine-emoji').value.trim();
+  document.querySelectorAll('#emoji-grid .emoji-pick').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.textContent === emoji));
+  });
+};
+
+// An error of PLC-39 shows under its field, and the sheet stays open.
+const showStyleError = (error) => {
+  const field = error?.key === 'error.cuisineEmojiRequired' ? 'emoji' : 'name';
+  for (const id of ['name', 'emoji']) {
+    const shown = Boolean(error) && id === field;
+    $(`cuisine-${id}-error`).textContent = shown ? textOf(error) : '';
+    $(`cuisine-${id}-error`).hidden = !shown;
+    if (shown) $(`cuisine-${id}`).setAttribute('aria-invalid', 'true');
+    else $(`cuisine-${id}`).removeAttribute('aria-invalid');
+  }
+};
+
+export const openCuisineSheet = (id = null) => {
+  const style = state.cuisines.find((other) => other.id === id) ?? null;
+  styleId = style?.id ?? null;
+  ui.sheet = 'cuisine';
+  $('cuisine-sheet-title').textContent = t(style ? 'cuisine.editTitle' : 'cuisine.newTitle');
+  $('cuisine-delete').hidden = !style;
+  $('cuisine-name').value = style?.name ?? '';
+  $('cuisine-emoji').value = style?.emoji ?? '';
+  markEmoji();
+  showStyleError(null);
+  render();
+  $('cuisine-name').focus();
+};
+
+export const closeCuisineSheet = () => {
+  ui.sheet = null;
+  styleId = null;
+  render();
+};
+
+const saveStyle = () => {
+  const fields = { name: $('cuisine-name').value, emoji: $('cuisine-emoji').value };
+  const names = CUISINES.map((cuisine) => t(`cuisine.${cuisine.id}`));
+  const result = styleId ? editCuisine(state, styleId, fields, names) : addCuisine(state, fields, names);
+  // A style that a sync deleted meanwhile: the toast says so and the sheet closes.
+  if (result.error && result.error.key !== 'error.cuisineMissing') {
+    showStyleError(result.error);
+    return;
+  }
+  apply(result);
+  closeCuisineSheet();
+};
+
+// Delete closes the sheet; the toast offers Undo for 5 seconds (PLC-40, as PLC-8).
+const removeStyle = () => {
+  const style = state.cuisines.find((other) => other.id === styleId);
+  closeCuisineSheet();
+  if (style) apply(deleteCuisine(state, style.id), { undoText: t('toast.cuisineDeleted', { name: style.name }) });
+};
+
 const download = (filename, text) => {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   el('a', { href: url, download: filename }).click();
@@ -80,6 +164,22 @@ const download = (filename, text) => {
 };
 
 export const bind = () => {
+  $('cuisine-veil').addEventListener('click', closeCuisineSheet);
+  $('cuisine-close').addEventListener('click', closeCuisineSheet);
+  bindSheetDrag($('cuisine-sheet'), { close: closeCuisineSheet });
+  $('cuisine-delete').addEventListener('click', removeStyle);
+  $('emoji-grid').replaceChildren(...EMOJI.map((emoji) => el('button', { className: 'emoji-pick', type: 'button', textContent: emoji })));
+  $('emoji-grid').addEventListener('click', (event) => {
+    const pick = event.target.closest('.emoji-pick');
+    if (!pick) return;
+    $('cuisine-emoji').value = pick.textContent;
+    markEmoji();
+  });
+  $('cuisine-emoji').addEventListener('input', markEmoji);
+  $('cuisine-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    saveStyle();
+  });
   $('export').addEventListener('click', () => {
     download(exportFilename(new Date()), exportJson(state));
   });

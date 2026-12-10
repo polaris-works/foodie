@@ -84,7 +84,7 @@ export const ui = {
   view: 'explore',
   // The place whose detail is open, or null.
   placeId: null,
-  // The open sheet: `place`, `dish` or `filter`, or null.
+  // The open sheet: `place`, `dish`, `filter` or `cuisine`, or null.
   sheet: null,
   // The part of the filter sheet in view: `price`, `distance`, `cuisine` or `maxPrice`.
   filter: null,

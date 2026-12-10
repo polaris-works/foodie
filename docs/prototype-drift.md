@@ -18,23 +18,3 @@ means approved design that is not in the app yet.
 ```
 
 ## Entries
-
-## settings · Cooking styles — the user's own cuisines, inline in Settings
-
-- **Prototype:** the commit that adds this entry, `prototype/settings.html:470` (empty), `prototype/settings--cuisines.html:470`
-  (two styles), the sheet at `prototype/settings--cuisines.html:567`, `prototype/css/styles.css:1538` (`cooking-styles`),
-  the mock of add, edit, delete and Undo in `prototype/app.js`
-- **Live:** `index.html#settings`, `src/ui/settings.js` (or a new `src/ui/cuisines.js`), `styles.css`
-- **What changed:** a **Cooking styles** group between Preferences and Modules. It lists the custom styles inline (emoji,
-  name, chevron) in creation order, then **Add a cooking style**; with no style, a muted hint row comes first. The design
-  doc had one row that opened a list screen: the user approved the inline group instead. A row opens the style sheet
-  (**Edit cooking style**, or **New cooking style** from Add): the name field, an emoji grid of 45 food emoji (the pressed
-  one is the style's emoji) and a field **Or type any emoji**; the foot has Delete (edit only) and Save. A duplicate
-  name shows `error.cuisineExists` under the name field (`input-help danger`, `aria-invalid`) and keeps the sheet open.
-  Delete closes the sheet and shows the toast `“{name}” deleted.` with Undo for 5 seconds, as PLC-8 does.
-- **Also needs:** locale keys in `es.js` and `en.js`: `settings.cuisines` (Cooking styles), `cuisine.add` (Add a cooking
-  style), `cuisine.empty` (Make your own, such as Brunch or Food trucks. They show first when you pick a cuisine.),
-  `cuisine.editTitle`, `cuisine.newTitle`, `cuisine.emoji` (Emoji), `cuisine.emojiOther` (Or type any emoji),
-  `error.cuisineExists` (You already have a cooking style with that name.), `toast.cuisineDeleted` (`“{name}” deleted.`);
-  Name, Close, Delete and Save reuse `place.name`, `place.close`, `place.delete`, `place.save`. Spec: the new PLC rules
-  for the styles and their operations, and the Settings rule for the group. Tests of the style operations (Task 3).

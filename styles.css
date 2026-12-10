@@ -64,6 +64,8 @@
     --media-max: 12rem;
     --media-h: min(100cqi * 9 / 16, var(--media-max)); /* 16:9 of the card, read in the card body */
     --media-emoji: 3.5rem;
+    --row-emoji: 1.25rem; /* the emoji of a cooking style row */
+    --pick-emoji: 1.5rem; /* an emoji of the grid of the style sheet */
     --on-media: #ffffff;
     --on-media-star: #ffb68f; /* a light paprika star on the veil */
     --decide-badge: 4.5rem; /* the round wheel badge */
@@ -1544,5 +1546,54 @@
   /* Settings › Account: the sync state. A count row shows only when its count is not 0. */
   .settings-row.sync-refused .settings-row-value {
     color: var(--danger);
+  }
+}
+
+@layer screens {
+  /* @component cooking-styles
+     @scope settings
+     @summary The Cooking styles group of Settings: one row per custom style (its emoji, then its name), the empty hint, and Add. A row opens the style sheet: the name, a grid of food emoji and a field for any other emoji.
+     @part cuisine-empty  The hint when there is no style yet, in muted text.
+     @part cuisine-row    The row of one style: it opens the style sheet.
+     @part cuisine-emoji  The emoji of a style row.
+     @part emoji-grid     The emoji choices of the sheet; the pressed one is the style's emoji.
+     @part emoji-pick     One emoji of the grid, a tap target.
+     @example <div class="emoji-grid"><button class="emoji-pick" type="button" aria-pressed="true">🥞</button><button class="emoji-pick" type="button" aria-pressed="false">🚚</button></div> */
+  .settings .cuisine-empty {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--text-s);
+  }
+
+  .cuisine-emoji {
+    flex: none;
+    font-size: var(--row-emoji);
+    line-height: 1;
+  }
+
+  .emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tap), 1fr));
+    gap: var(--space-1);
+    margin-bottom: var(--space-3);
+  }
+
+  .emoji-pick {
+    min-height: var(--tap);
+    border: 1px solid transparent;
+    border-radius: var(--radius-m);
+    background: none;
+    font-size: var(--pick-emoji);
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .emoji-pick:hover {
+    background: var(--surface-2);
+  }
+
+  .emoji-pick[aria-pressed='true'] {
+    border-color: var(--text);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
 }

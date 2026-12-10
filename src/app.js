@@ -4,7 +4,7 @@ import { bind as bindExplore, renderExplore } from '#ui/explore';
 import { bind as bindPlace, renderPlace, closeSheet } from '#ui/place';
 import { bind as bindFilters, renderFilterSheet, closeFilterSheet } from '#ui/filters';
 import { bind as bindRoulette, renderRoulette } from '#ui/roulette';
-import { bind as bindSettings, applyLanguage } from '#ui/settings';
+import { bind as bindSettings, applyLanguage, renderCuisines, closeCuisineSheet } from '#ui/settings';
 import { bind as bindInstall, renderInstall } from '#ui/install';
 import { readVersion, renderVersion, offerUpdate } from '#ui/update';
 import { bind as bindOnboarding, closeOnboarding, turnOnboarding } from '#ui/onboarding';
@@ -26,6 +26,7 @@ const renderAll = () => {
   renderFilterSheet();
   renderRoulette();
   $('settings').hidden = ui.view !== 'settings';
+  renderCuisines();
   renderVersion();
   renderInstall();
   renderAccount();
@@ -72,6 +73,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (ui.sheet === 'filter') closeFilterSheet();
+  else if (ui.sheet === 'cuisine') closeCuisineSheet();
   else if (ui.sheet !== null) closeSheet();
   else if (ui.placeId !== null) {
     ui.placeId = null;

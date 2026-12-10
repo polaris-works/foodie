@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Cooking styles in Settings (SET-1, SET-3): the group lists the styles inline, with the hint `cuisine.empty`
+  when there is none, and Add. The style sheet (`cuisine-sheet` in `index.html`, `src/ui/settings.js`) has the name,
+  a grid of 45 food emoji and a free emoji field; PLC-39 errors show under their field. Delete has Undo for 5 s.
 - Grouped cuisine pickers (PLC-25, PLC-34): `cuisineSections` and `isOrphan` in `src/cuisines.js`. The place
   sheet select has one `<optgroup>` per group (My styles first) and a hidden option that keeps an orphan id; the
   Cuisine part of the filter sheet has one headed cluster per group. Keys `cuisine.group.*`.

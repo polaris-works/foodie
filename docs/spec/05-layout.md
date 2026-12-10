@@ -37,7 +37,7 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 
 - **SET-1** Settings is a column of groups, each a `list-group-head` above a `list-group` of
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
-  (**Language**, **Hand**, **Theme**), **Modules** (MOD-1), **App** (INS-2) and **Help** (ONB-3),
+  (**Language**, **Hand**, **Theme**), **Cooking styles** (SET-3), **Modules** (MOD-1), **App** (INS-2) and **Help** (ONB-3),
   then the version lines (VER-4). A row of Preferences shows its current value and a chevron, and
   a tap on it opens the native picker of its select. A row that opens something ends with a
   chevron. Modules keeps its switches.
@@ -48,6 +48,16 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
   install, with the walkthrough (ONB-1), and a device that had a session opens Sign in (ACC-1). It
   has no Undo. When the removal fails, `error.resetFailed` shows and nothing else changes. The
   caches of the worker stay.
+- **SET-3** **Cooking styles** lists the styles of the user (PLC-38) in the order of the doc, one
+  row each with its emoji, its name and a chevron, then **Add a cooking style** (`cuisine.add`).
+  With no style, the hint `cuisine.empty` comes first. A row opens the style sheet
+  (`cuisine.editTitle`), Add opens it empty (`cuisine.newTitle`): the name, a grid of food emoji
+  whose pressed one is the emoji of the field **Or type any emoji**, and Save; an edit also has
+  Delete. Save runs `addCuisine` or `editCuisine` with the built-in names of the current
+  language. An error of PLC-39 shows under its field (`aria-invalid`) and the sheet stays open;
+  `error.cuisineMissing` shows in the toast and the sheet closes. Delete closes the sheet and the
+  toast `toast.cuisineDeleted` offers **Undo** for 5 seconds (PLC-40). Escape, Close, the veil
+  and a slide down close the sheet with no save.
 
 ## Walkthrough
 
