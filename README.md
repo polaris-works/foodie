@@ -25,19 +25,21 @@ Stitch project "Social Food Roulette PWA"; `DESIGN.md` holds its design system.
 ## Develop
 
 ```sh
-npm run serve   # http://localhost:8080
+npm run serve   # http://localhost:8080; BODEGA_URL and FOODIE_API_URL point /v1 at the local APIs
 npm test
 npm run ds      # copy the design system again from ../pwa-design-system
 ```
 
 ## Account and set-up outside the app
 
-The app opens with **Sign in**: **Continue with Google** (an account on the PocketBase server of
-`pwa-server`, approved per app) or **Use offline** (no account). The places stay on the device in
+The app opens with **Sign in**: **Continue with Google** (bodega's identity, approved per app)
+or **Use offline** (no account). Sign-in exists only on `spinach.polarisworks.duckdns.org` and
+`localhost`; elsewhere the app works offline. The places stay on the device in
 both modes; nothing syncs. The rules are in [docs/spec/08-account.md](docs/spec/08-account.md).
 
-The app runs on `https://spinach.polarisworks.duckdns.org/`: Caddy on pwa-server proxies the Pages
-site `https://polaris-works.github.io/foodie/`. The server slug is `pwa-foodie` (`APP_SLUG`). The
+The app runs on `https://spinach.polarisworks.duckdns.org/`: Caddy on pwa-server sends `/v1/auth`
+to bodega, `/v1` to the foodie API and the rest to the Pages site
+`https://polaris-works.github.io/foodie/`. The
 steps outside the app, which the app does not need to work offline, are in
 [docs/spec/08-account.md](docs/spec/08-account.md) ("Set-up outside the app").
 

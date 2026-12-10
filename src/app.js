@@ -13,7 +13,8 @@ import { bind as bindAccount, renderAccount, startAccount, goOnline, isAccountOp
 import { readOAuthReturn } from '#session';
 
 // The return of the Google sign-in (ACC-4): `code`, `state` and `error` leave the URL at once.
-const { oauth, clean } = readOAuthReturn(new URL(location.href));
+const returnUrl = new URL(location.href);
+const { oauth, clean } = readOAuthReturn(returnUrl);
 if (oauth) history.replaceState(history.state, '', clean);
 
 const renderAll = () => {
@@ -84,7 +85,7 @@ $('toast-action').addEventListener('click', () => {
 
 applyLanguage();
 if (ui.onboarding !== null) $('onboarding-next').focus();
-startAccount(oauth);
+startAccount(oauth ? returnUrl : null);
 window.addEventListener('online', goOnline);
 if (!storage) showToast(t('error.noStorage'));
 navigator.storage?.persist?.().catch(() => {});

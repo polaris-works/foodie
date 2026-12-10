@@ -4,8 +4,8 @@
 
 | Module | Responsibility | May import |
 |---|---|---|
-| `src/config.js` | The slug of the app, which `npm run init` rewrites, and the URL of the account server | nothing |
-| `src/pocketbase.js` | The client of the account server: Google sign-in, refresh, the access row (ACC-3) | `config` |
+| `src/config.js` | The slug of the app, which `npm run init` rewrites, the hosts that may sign in and the base of the API (ACC-3, ACC-11) | nothing |
+| `src/auth.js` | Sign-in through bodega: the Google redirect with PKCE, the code exchange, refresh and logout (ACC-3, ACC-4, ACC-6) | `config`, `session` |
 | `src/session.js` | The session on the device, the start route and the return from Google (ACC-1, ACC-4, ACC-5) | `storage` |
 | `src/version.js` | Version rules and the update offer rule | nothing |
 | `src/whatsnew.js` | The parse of the release notes and the versions that a user has not seen | `version` |
@@ -39,7 +39,7 @@
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |
-| `src/ui/account.js` | The account screens and the group Account of Settings (ACC-1 to ACC-10) | `pocketbase`, `session`, `config`, `ui/context` |
+| `src/ui/account.js` | The account screens and the group Account of Settings (ACC-1 to ACC-11) | `auth`, `session`, `config`, `ui/context` |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules
@@ -104,7 +104,7 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/geo.test.js` | The location check, the map link read, distances and fixes (LOC-1 to LOC-6) |
 | `tests/places.test.js` | The place operations and the validation of the doc (PLC-1 to PLC-10) |
 | `tests/records.test.js` | The split of a place into records, the join, the record check and the round trip (SYN-1 to SYN-3) |
-| `tests/pocketbase.test.js` | The client of the account server and its URL (ACC-3, ACC-4, ACC-6) |
+| `tests/auth.test.js` | The sign-in hosts, the Google redirect, the code exchange, refresh, logout and the error types (ACC-3, ACC-4, ACC-6, ACC-11) |
 | `tests/session.test.js` | The session, the start route, the offline flag, the pending sign-in and the return URL (ACC-1, ACC-4, ACC-5, ACC-10) |
 | `tests/storage.test.js` | Load, save, the corrupt copy, export, import and the device preferences |
 | `tests/install.test.js` | The install offer states (INS-1) |

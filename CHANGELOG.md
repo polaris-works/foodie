@@ -4,6 +4,13 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Sign-in goes through bodega instead of PocketBase (ACC-3 to ACC-6, ACC-11): `src/auth.js` replaces
+  `src/pocketbase.js` with a Google redirect with PKCE S256, `POST /v1/auth/google/code` with
+  `app: "foodie"`, refresh and logout. The session is `{ accessToken, refreshToken, user: { id, email,
+  access } }`; a PocketBase session saved before loads as none. `src/config.js` has `SYNC_HOSTS`,
+  `canSignIn` and `API_BASE = '/v1'`; on another host Settings shows no Account group.
+  `npm run serve` is `scripts/serve.mjs`: static files on 8080, `/v1/auth/*` to `BODEGA_URL`
+  (503 without it) and `/v1/*` to `FOODIE_API_URL` (`http://localhost:8090` by default).
 - Explore cards follow the Stitch food card (PLC-21, PLC-23): a media band with the cuisine emoji
   on its wheel tint, the distance and area, rating and tier in capsules on it, the heart on the
   band, the star dishes in a tray (`explore.mustOrder`) and a route button for a place with a

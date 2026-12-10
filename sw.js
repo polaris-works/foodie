@@ -12,7 +12,7 @@ const SHELL = [
   './manifest.webmanifest',
   './src/app.js',
   './src/config.js',
-  './src/pocketbase.js',
+  './src/auth.js',
   './src/session.js',
   './src/ui/context.js',
   './src/ui/controls.js',

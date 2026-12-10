@@ -1,9 +1,9 @@
 // The account screens (ACC-2): Sign in, with Google or offline, and Waiting for approval, over the
 // whole app; and the group Account of Settings (ACC-8). The places stay on the device: nothing
-// syncs.
-import { createClient, PocketBaseError } from '#pocketbase';
-import { loadSession, saveSession, dropSession, routeAtStart, savePending, takePending, loadOffline, saveOffline, dropOffline } from '#session';
-import { apiUrl } from '#config';
+// syncs yet.
+import { startSignIn, finishSignIn, refresh as refreshSession, logout as logoutSession, AuthError } from '#auth';
+import { loadSession, saveSession, dropSession, routeAtStart, loadOffline, saveOffline, dropOffline } from '#session';
+import { canSignIn } from '#config';
 import { $, storage, t, showToast } from '#ui/context';
 
 const SCREENS = ['login', 'waiting'];
@@ -17,8 +17,11 @@ const pendingStorage = (() => {
   }
 })();
 
-// ACC-9: with no storage the app keeps no session, shows no account screen and works as before.
-const client = storage ? createClient({ url: apiUrl(location.hostname), fetch: window.fetch.bind(window) }) : null;
+const fetch = window.fetch.bind(window);
+
+// ACC-9 and ACC-11: with no storage, or on a host with no foodie API, the app keeps no session, shows
+// no account screen and works as before.
+const client = Boolean(storage) && canSignIn(location.hostname);
 
 // The screen in view, or null.
 let screen = null;
@@ -40,7 +43,7 @@ export const renderAccount = () => {
   $('account-row').hidden = !session;
   $('logout').hidden = !session;
   $('account-login').hidden = session !== null;
-  $('account-email').textContent = session ? session.user.email || session.user.name : '';
+  $('account-email').textContent = session ? session.user.email : '';
 };
 
 const show = (name) => {
@@ -71,7 +74,7 @@ const showError = (key) => {
 
 const errorKey = (error) => {
   if (error?.type === 'rate') return 'account.error.tooMany';
-  if (!(error instanceof PocketBaseError) || error.type === 'network' || error.type === 'server') return 'account.error.network';
+  if (!(error instanceof AuthError) || error.type === 'network' || error.type === 'server') return 'account.error.network';
   return 'account.error.google';
 };
 
@@ -90,15 +93,16 @@ const busy = async (name, task) => {
   }
 };
 
-const redirectUrl = () => `${location.origin}${location.pathname}`;
-
 const enter = (session) => {
   saveSession(storage, session);
   showRoute(session);
 };
 
-// A device with the offline flag goes back to the app (the Log out of Waiting for approval).
+// A device with the offline flag goes back to the app (the Log out of Waiting for approval). Bodega
+// revokes the refresh family when it can; the local session goes at once (ACC-8).
 const logout = () => {
+  const session = sessionNow();
+  if (session) logoutSession({ fetch, session }).catch(() => {});
   dropSession(storage);
   showError(null);
   showRoute(null);
@@ -117,46 +121,39 @@ const openLogin = () => {
   show('login');
 };
 
-// ACC-4: the server gives the URL of Google; the state and the verifier wait in sessionStorage.
+// ACC-4: the state and the verifier wait in sessionStorage; the browser leaves for Google.
 const google = () =>
   busy('login', async () => {
     showError(null);
     try {
-      const { url, pending } = await client.oauthStart(redirectUrl());
-      if (!savePending(pendingStorage, pending)) throw new PocketBaseError('storage');
-      location.assign(url);
+      await startSignIn({ fetch, storage: pendingStorage, location });
     } catch (error) {
       showError(errorKey(error));
     }
   });
 
-// ACC-4: the return from Google. app.js has removed `code`, `state` and `error` from the URL already.
-const finishOAuth = async ({ code, state }) => {
-  const pending = takePending(pendingStorage);
+// ACC-4: the return from Google. app.js has removed `code`, `state` and `error` from the address bar
+// already; `url` is the address of the return.
+const finishOAuth = async (url) => {
   show('login');
-  if (!pending || !code) {
-    showError('account.error.google');
-    return;
-  }
   await busy('login', async () => {
     try {
-      enter(await client.oauthFinish({ code, state }, pending, redirectUrl()));
+      enter(await finishSignIn({ fetch, storage: pendingStorage, url }));
     } catch (error) {
       showError(errorKey(error));
     }
   });
 };
 
-// ACC-6: a fresh session carries `approved`. An auth error ends the session; any other error keeps
+// ACC-6: a fresh session carries `access`. An auth error ends the session; any other error keeps
 // it, and the next start or `online` event tries again. Resolves to the fresh session, or null.
 const refresh = () => {
   const session = sessionNow();
   if (!session) return Promise.resolve(null);
-  refreshing ??= client
-    .refresh(session.token)
+  refreshing ??= refreshSession({ fetch, session })
     .then((fresh) => {
       // A logout during the request: the answer saves nothing.
-      if (sessionNow()?.token !== session.token) return null;
+      if (sessionNow()?.refreshToken !== session.refreshToken) return null;
       enter(fresh);
       return fresh;
     })
@@ -175,14 +172,14 @@ const refresh = () => {
 const checkAgain = () =>
   busy('waiting', async () => {
     const fresh = await refresh();
-    if (fresh && fresh.user.approved !== true) showToast(t('account.waiting.still'));
+    if (fresh && fresh.user.access !== 'approved') showToast(t('account.waiting.still'));
   });
 
 // ACC-1 and ACC-6: a saved session opens at once, offline too; online, it is refreshed after.
-export const startAccount = (oauth) => {
+export const startAccount = (returnUrl) => {
   if (!client) return;
-  if (oauth) {
-    finishOAuth(oauth);
+  if (returnUrl) {
+    finishOAuth(returnUrl);
     return;
   }
   const session = sessionNow();

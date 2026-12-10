@@ -31,7 +31,7 @@ const memory = (entries = {}, { broken = false } = {}) => {
   };
 };
 
-const SESSION = { token: 'T', user: { id: 'u1', email: 'a@b.c', name: 'Ana', approved: true } };
+const SESSION = { accessToken: 'A', refreshToken: 'R', user: { id: 'u1', email: 'a@b.c', access: 'approved' } };
 
 test('the keys have the slug of the app', () => {
   assert.equal(SESSION_KEY, 'pwa-foodie.session');
@@ -45,7 +45,7 @@ test('a saved session loads back as it was (ACC-5)', () => {
 });
 
 test('no session, or a value that is not one, loads as null', () => {
-  const values = ['', 'nope', '{}', '{"token":1,"user":{"id":"u"}}', '{"token":"T"}', '{"token":"T","user":{"id":2}}', 'null'];
+  const values = ['', 'nope', '{}', '{"token":1,"user":{"id":"u"}}', '{"token":"T"}', '{"token":"T","user":{"id":2}}', 'null', '{"token":"T","user":{"id":"u"}}', '{"accessToken":"A","user":{"id":"u"}}'];
   assert.equal(loadSession(memory()), null);
   for (const text of values) assert.equal(loadSession(memory({ [SESSION_KEY]: text })), null, text);
 });
@@ -66,14 +66,14 @@ test('dropSession removes the session and nothing else (ACC-8)', () => {
 test('the start routes by the session (ACC-1)', () => {
   assert.equal(routeAtStart(null), 'login');
   assert.equal(routeAtStart(SESSION), 'app');
-  assert.equal(routeAtStart({ ...SESSION, user: { ...SESSION.user, approved: false } }), 'waiting');
+  assert.equal(routeAtStart({ ...SESSION, user: { ...SESSION.user, access: 'pending' } }), 'waiting');
 });
 
 test('with no session the offline flag opens the app; a session wins over it (ACC-1)', () => {
   assert.equal(routeAtStart(null, true), 'app');
   assert.equal(routeAtStart(null, false), 'login');
   assert.equal(routeAtStart(SESSION, true), 'app');
-  assert.equal(routeAtStart({ ...SESSION, user: { ...SESSION.user, approved: false } }, true), 'waiting');
+  assert.equal(routeAtStart({ ...SESSION, user: { ...SESSION.user, access: 'pending' } }, true), 'waiting');
 });
 
 test('the offline flag is saved, read and removed (ACC-10)', () => {

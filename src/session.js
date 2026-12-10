@@ -3,7 +3,7 @@
 import { keyOf } from '#storage';
 
 export const SESSION_KEY = keyOf('session');
-// In sessionStorage, for the time of the Google redirect only: the state and the verifier.
+// In sessionStorage, for the time of the Google redirect only: the state, the verifier and the return address.
 export const OAUTH_KEY = keyOf('oauth');
 // The device works with no account: Use offline (ACC-10).
 export const OFFLINE_KEY = keyOf('offline');
@@ -39,7 +39,12 @@ const remove = (storage, key) => {
 // The saved session, or null when there is none or the value is not one.
 export const loadSession = (storage) => {
   const session = read(storage, SESSION_KEY);
-  const valid = isObject(session) && typeof session.token === 'string' && isObject(session.user) && typeof session.user.id === 'string';
+  const valid =
+    isObject(session) &&
+    typeof session.accessToken === 'string' &&
+    typeof session.refreshToken === 'string' &&
+    isObject(session.user) &&
+    typeof session.user.id === 'string';
   return valid ? session : null;
 };
 
@@ -71,7 +76,7 @@ export const dropOffline = (storage) => remove(storage, OFFLINE_KEY);
 // the offline flag.
 export const routeAtStart = (session, offline = false) => {
   if (!session) return offline ? 'app' : 'login';
-  return session.user.approved === true ? 'app' : 'waiting';
+  return session.user.access === 'approved' ? 'app' : 'waiting';
 };
 
 export const savePending = (storage, pending) => write(storage, OAUTH_KEY, pending);
