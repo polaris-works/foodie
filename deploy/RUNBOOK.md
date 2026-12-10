@@ -35,10 +35,12 @@ previous image. Migrations run forward only: to undo one, `pg_restore` the dump 
 
 ## Approve a user
 
-A user who signs in to Spinach gets the foodie access `pending`. Approve the user in bodega's database:
+A user who signs in to Spinach gets the foodie access `pending`. Approve the user in bodega's database. The
+shared db asks for a password: take `DATABASE_OWNER_PASSWORD` of `/etc/bodega/prod.env` (the value may be quoted):
 
 ```sh
-docker exec -it pwa-server-db-1 psql -U bodega_owner -d bodega -v email=user@example.com
+PGPASSWORD=$(sed -n 's/^DATABASE_OWNER_PASSWORD=//p' /etc/bodega/prod.env | tr -d "\"'") \
+  docker exec -it -e PGPASSWORD pwa-server-db-1 psql -h 127.0.0.1 -U bodega_owner -d bodega -v email=user@example.com
 ```
 
 ```sql
