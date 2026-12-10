@@ -407,15 +407,26 @@
         <div id="account-group">
           <h2 class="list-group-head" data-i18n="settings.account">Account</h2>
           <div class="list-group">
-            <div id="account-row" class="settings-row" hidden="">
-<span id="account-email" class="settings-row-label">
-</span>
+            <div id="account-row" class="settings-row">
+<span id="account-email" class="settings-row-label">ana@example.com</span>
 </div>
-            <button id="logout" class="settings-row" type="button" hidden="">
+            <div id="sync-row" class="settings-row">
+<span class="settings-row-label" data-i18n="sync.last">Last sync</span>
+<span id="sync-last" class="settings-row-value">2 min ago</span>
+</div>
+            <div id="sync-waiting-row" class="settings-row">
+<span class="settings-row-label" data-i18n="sync.waiting">Changes waiting to sync</span>
+<span id="sync-waiting" class="settings-row-value">3</span>
+</div>
+            <div id="sync-refused-row" class="settings-row sync-refused">
+<span class="settings-row-label" data-i18n="sync.refused">Changes the server refused</span>
+<span id="sync-refused" class="settings-row-value">1</span>
+</div>
+            <button id="logout" class="settings-row" type="button">
 <span class="settings-row-label" data-i18n="account.logout">Log out</span>
 <span class="chevron" aria-hidden="true">›</span>
 </button>
-            <button id="account-login" class="settings-row" type="button">
+            <button id="account-login" class="settings-row" type="button" hidden="">
 <span class="settings-row-label" data-i18n="account.signIn">Sign in with Google</span>
 <span class="chevron" aria-hidden="true">›</span>
 </button>
@@ -573,6 +584,14 @@
 <button id="place-close" class="button tonal" type="button" data-i18n="place.close">Close</button>
 </header>
         <div class="sheet-body">
+          <fieldset class="place-group photo-group">
+            <legend class="field-label" data-i18n="place.photo">Photo</legend>
+            <label class="photo-add">
+<input id="place-photo-file" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span class="photo-add-title" data-i18n="place.photoAdd">Add a photo</span>
+<span class="photo-add-hint" data-i18n="place.photoHint">Camera or gallery</span>
+</label>
+          </fieldset>
           <label class="field">
 <input id="place-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:place.name" placeholder="Name">
 <span class="field-label" data-i18n="place.name">Name</span>
@@ -862,6 +881,13 @@
         <p id="login-error" class="input-help danger" role="alert" hidden="">
 </p>
         <button id="login-offline" class="button accent" type="button" data-i18n="account.offline">Use offline</button>
+      </div>
+      <div id="switch" class="account-page" hidden="">
+        <img class="account-logo" src="./icons/logo.png" alt="">
+        <h2 id="switch-title" class="account-title" tabindex="-1" data-i18n="account.switch.title">Another account</h2>
+        <p id="switch-text" class="account-text">The places on this device belong to another account. Replace them with the places of ana@example.com?</p>
+        <button id="switch-replace" class="button primary wide" type="button" data-i18n="account.switch.replace">Replace the places</button>
+        <button id="switch-cancel" class="button accent" type="button" data-i18n="account.switch.cancel">Cancel and log out</button>
       </div>
       <div id="waiting" class="account-page" hidden="">
         <svg class="icon account-wait" aria-hidden="true">

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Invented sample photo for the prototype: a plate of tacos on a wooden table. -->
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a4a2a"/><stop offset="1" stop-color="#4a2a16"/></linearGradient>
+    <radialGradient id="plate" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fbf6ee"/><stop offset=".8" stop-color="#e9dfd0"/><stop offset="1" stop-color="#cfc2ae"/></radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c46b"/><stop offset="1" stop-color="#c98a2e"/></linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#wood)"/>
+  <g stroke="#3a2010" stroke-opacity=".35" stroke-width="3" fill="none">
+    <path d="M0 60 C160 40 320 90 640 50"/><path d="M0 300 C200 280 400 330 640 290"/><path d="M0 180 C180 170 420 200 640 175"/>
+  </g>
+  <ellipse cx="330" cy="190" rx="230" ry="150" fill="#000" opacity=".25"/>
+  <ellipse cx="320" cy="180" rx="225" ry="145" fill="url(#plate)"/>
+  <g transform="rotate(-12 250 175)">
+    <path d="M140 200 A110 90 0 0 1 360 200 Z" fill="url(#shell)"/>
+    <circle cx="190" cy="175" r="18" fill="#7b3a1d"/><circle cx="235" cy="160" r="20" fill="#8c4423"/><circle cx="285" cy="165" r="18" fill="#7b3a1d"/>
+    <circle cx="210" cy="150" r="9" fill="#4f9a3a"/><circle cx="262" cy="145" r="8" fill="#5cae44"/><circle cx="310" cy="178" r="9" fill="#4f9a3a"/>
+    <circle cx="245" cy="182" r="7" fill="#f3f0e6"/><circle cx="200" cy="190" r="6" fill="#f3f0e6"/>
+  </g>
+  <g transform="rotate(10 410 190)">
+    <path d="M300 230 A110 90 0 0 1 520 230 Z" fill="url(#shell)"/>
+    <circle cx="350" cy="205" r="18" fill="#8c4423"/><circle cx="400" cy="192" r="20" fill="#7b3a1d"/><circle cx="450" cy="200" r="18" fill="#8c4423"/>
+    <circle cx="372" cy="182" r="9" fill="#5cae44"/><circle cx="428" cy="176" r="8" fill="#4f9a3a"/><circle cx="475" cy="212" r="7" fill="#d23c2a"/>
+  </g>
+  <circle cx="470" cy="110" r="22" fill="#9fd36a"/><circle cx="470" cy="110" r="15" fill="#c9ea9c"/>
+  <circle cx="150" cy="110" r="12" fill="#d23c2a"/><circle cx="168" cy="100" r="9" fill="#e5543f"/>
+</svg>
