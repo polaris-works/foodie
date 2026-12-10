@@ -47,6 +47,7 @@ const SHELL = [
   './src/roulette.js',
   './src/install.js',
   './src/router.js',
+  './src/toast.js',
   './src/sections.js',
   './src/modules.js',
   './src/storage.js',

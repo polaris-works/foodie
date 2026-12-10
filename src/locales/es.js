@@ -183,6 +183,7 @@ export default {
   'version.current': 'Al día',
   'version.unknown': 'Sin conexión',
   'toast.undo': 'Deshacer',
+  'toast.dismiss': 'Cerrar aviso',
   'toast.update': 'Hay una versión nueva.',
   'toast.imported': 'Copia importada.',
   'import.confirm': '¿Sustituir los datos por la copia ({places})?',

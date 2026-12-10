@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Undo waits for the user (PLC-8): `src/toast.js` (`toastTimeout`) gives a toast with Undo or an action no
+  timer, and `#toast-close` (`toast.dismiss`) hides it. `apply` hides the toast before a change, so an old Undo
+  never applies over a newer doc. `UNDO_MS` is gone.
 - Skip link and 404 (NAV-6): `a.skip-link` (`app.skip`) is the first element of `body` and focuses
   `main#main` without touching the hash. `404.html` sends an unknown path on GitHub Pages to `#/not-found`.
 - Modal layers (LYR-1): `src/ui/layer.js` (`openLayer`, `closeLayer`) for the place, dish, filter and style

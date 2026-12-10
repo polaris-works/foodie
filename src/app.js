@@ -76,6 +76,7 @@ $('toast-action').addEventListener('click', () => {
   hideToast();
   action?.run();
 });
+$('toast-close').addEventListener('click', hideToast);
 
 applyLanguage();
 if (ui.onboarding !== null) $('onboarding-next').focus();

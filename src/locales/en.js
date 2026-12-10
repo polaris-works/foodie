@@ -183,6 +183,7 @@ export default {
   'version.current': 'Up to date',
   'version.unknown': 'Offline',
   'toast.undo': 'Undo',
+  'toast.dismiss': 'Dismiss',
   'toast.update': 'A new version is ready.',
   'toast.imported': 'Backup imported.',
   'import.confirm': 'Replace the data with the backup ({places})?',

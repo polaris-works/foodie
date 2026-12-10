@@ -19,12 +19,11 @@ import { normalizeFilters } from '#filters';
 import { LANGUAGES, resolveLanguage, translator } from '#i18n';
 import { shouldShow } from '#onboarding';
 import { queueChanges } from '#sync';
+import { toastTimeout } from '#toast';
 
 // The values that the views share. A view reads them through the import, a live binding, and
 // changes them only through the setters of this module.
 
-export const UNDO_MS = 5000;
-export const MESSAGE_MS = 3000;
 export const CLICK_GUARD_MS = 350;
 // Width of one swipe-action of a row, the same as in styles.css.
 export const SIDE_BUTTON = 64;
@@ -119,14 +118,16 @@ let toastTimer = null;
 export let toastAction = null;
 
 // `undo` is the doc to go back to; `action` is { label, run } for any other button.
-export const showToast = (text, { undo = null, action = null, ms = undo || action ? UNDO_MS : MESSAGE_MS } = {}) => {
+export const showToast = (text, { undo = null, action = null } = {}) => {
   clearTimeout(toastTimer);
   toastAction = undo ? { label: t('toast.undo'), run: () => commit(undo) } : action;
   $('toast-text').textContent = text;
   $('toast-action').textContent = toastAction?.label ?? '';
   $('toast-action').hidden = !toastAction;
+  $('toast-close').hidden = !toastAction;
   $('toast').hidden = false;
-  toastTimer = setTimeout(hideToast, ms);
+  const ms = toastTimeout({ undo, action });
+  if (ms !== null) toastTimer = setTimeout(hideToast, ms);
 };
 
 export const hideToast = () => {
@@ -158,17 +159,18 @@ export const commit = (next, { queue = true } = {}) => {
   return saved;
 };
 
-// Applies a pure operation. `undoText` makes the change reversible for a few seconds.
+// Applies a pure operation. `undoText` makes the change reversible until the next change.
 export const apply = (result, { undoText = null } = {}) => {
   if (result.error) {
     showToast(textOf(result.error));
     return false;
   }
   const previous = state;
+  // An older Undo must never apply over this newer doc.
+  hideToast();
   const saved = commit(result.state);
   if (!saved) showToast(t('error.notSaved'));
   else if (undoText) showToast(undoText, { undo: previous });
-  else hideToast();
   return true;
 };
 

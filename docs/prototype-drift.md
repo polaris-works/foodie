@@ -19,13 +19,6 @@ means approved design that is not in the app yet.
 
 ## Entries
 
-## explore--undo · toast — Undo waits for the user
-
-- **Prototype:** c3b7821, `prototype/explore--undo.html:27`
-- **Live:** `src/ui/context.js` (`showToast`, `hideToast`), `index.html` (`#toast`), `styles.css`
-- **What changed:** a toast with an action (Undo) has no timer. It shows the text, Undo and a Dismiss icon button, and hides on Undo, on Dismiss or on the next change to the doc. A toast with no action keeps its 3 s timer (UX FORM-11).
-- **Also needs:** spec PLC-8 and PLC-31 (no time limit), locale key "Dismiss", a test of the timeout decision, `UNDO_MS` deleted. Port: plan task 12 (C4).
-
 ## explore, explore--sheet, explore--dish · forms — inline errors and visible labels
 
 - **Prototype:** 5715271, `prototype/explore--dish.html:645`, `prototype/explore--sheet.html:775`, `prototype/explore.html:31`

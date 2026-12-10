@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- **Undo** after a delete stays until you use it, close it with **×** or make another change. It no longer goes away after 5 seconds.
 - With a keyboard, the first Tab shows **Skip to content**, which jumps past the header to the content. An unknown address on the web shows **Page not found** too.
 - With a sheet open, the Back button of your phone closes the sheet and you stay where you were. With a keyboard, Tab stays inside the sheet, and when the sheet closes you are back on the button that opened it.
 - Each section and each place has its own address: the Back button of your phone goes back through the sections and places you opened, and a link to a place opens it. An unknown address shows **Page not found** with a button to Explore.

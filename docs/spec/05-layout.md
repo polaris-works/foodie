@@ -85,7 +85,7 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
   Delete. Save runs `addCuisine` or `editCuisine` with the built-in names of the current
   language. An error of PLC-39 shows under its field (`aria-invalid`) and the sheet stays open;
   `error.cuisineMissing` shows in the toast and the sheet closes. Delete closes the sheet and the
-  toast `toast.cuisineDeleted` offers **Undo** for 5 seconds (PLC-40). Escape, Close, the veil
+  toast `toast.cuisineDeleted` offers **Undo** with no time limit (PLC-8, PLC-40). Escape, Close, the veil
   and a slide down close the sheet with no save.
 
 ## Walkthrough

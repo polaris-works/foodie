@@ -57,7 +57,10 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   one place, with the checks of PLC-4 and PLC-5. A field that is not given is kept; a `photo` of
   `null` removes the photo. The id, favorite,
   dishes and created date never change.
-- **PLC-8** `deletePlace` removes one place. The toast offers **Undo** for 5 seconds.
+- **PLC-8** `deletePlace` removes one place. The toast offers **Undo** and **Dismiss**
+  (`toast.dismiss`) with no time limit (`src/toast.js`): Undo, Dismiss or the next change to the
+  doc hides it, so an old Undo never applies over a newer doc. A toast with no button hides after
+  3 seconds.
 - **PLC-9** `toggleFavorite` flips `favorite` of one place.
 - **PLC-10** An id that is not in the doc is `error.placeMissing`, and the state is the same
   object.
@@ -154,7 +157,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   a drag down of the head and Escape close it with no save. Only one sheet is open at a time
   (`ui.sheet` is `place`, `dish`, `filter` or null), and Escape closes that one.
 - **PLC-26** **Delete**, in the detail or behind a card, runs `deletePlace`. A card that shows
-  closes first (`collapse`). The toast `toast.placeDeleted` offers **Undo** for 5 seconds.
+  closes first (`collapse`). The toast `toast.placeDeleted` offers **Undo** with no time limit (PLC-8).
 - **PLC-27** Export writes the places doc. Import reads a file through `normalizePlaces` and asks
   `import.confirm` with the count `places.count` before it replaces the doc. With a session it
   asks `import.confirmMerge` and merges (`mergePlaces`): a place of the backup that is not in the
@@ -179,8 +182,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   of the price too, shows in the toast and the sheet stays open. **Close**, a tap on the veil, a
   drag down of the head and Escape close it with no save.
 - **PLC-31** **Delete dish**, in the sheet of a dish to edit, closes the sheet, closes the row of
-  the dish (`collapse`) and runs `deleteDish`. The toast `toast.dishDeleted` offers **Undo** for 5
-  seconds.
+  the dish (`collapse`) and runs `deleteDish`. The toast `toast.dishDeleted` offers **Undo** with no
+  time limit (PLC-8).
 - **PLC-32** The filter chips stand under the search, in one row that scrolls sideways; a
   horizontal drag on the row scrolls it and does not change the section. The chips are
   **Price**, **Distance**, **Favourites** and **Cuisine**; the roulette in Dishes mode adds

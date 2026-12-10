@@ -11,6 +11,7 @@
 | `src/whatsnew.js` | The parse of the release notes and the versions that a user has not seen | `version` |
 | `src/i18n.js` | The language choice and the translator | `locales/*` |
 | `src/router.js` | The route of each address and the fallback of a route that cannot show (NAV-3, NAV-4) | `sections` |
+| `src/toast.js` | How long a toast stays: a message 3 seconds, a toast with a button until the user acts (PLC-8) | nothing |
 | `src/sections.js` | The order of the sections and the rule of the slide between them | nothing |
 | `src/modules.js` | The modules that Settings turns off, and the visible sections | `sections` |
 | `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `modules`, `filters` |
@@ -27,7 +28,7 @@
 | `src/swipe.js` | The rule that settles the slide of a row (optional) | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
-| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), and `apply` | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync` |
+| `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), and `apply` | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync`, `toast` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/motion.js` | Row collapse animation: a deleted card or dish closes before it leaves | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
@@ -123,6 +124,7 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13) |
 | `tests/sections.test.js` | The slide between sections |
 | `tests/router.test.js` | The parse, the format and the fallback of a route (NAV-3, NAV-4) |
+| `tests/toast.test.js` | How long a toast stays: 3 seconds with no button, no timer with Undo or an action (PLC-8) |
 | `tests/modules.test.js` | The visible sections and the switch of a module |
 | `tests/particles.test.js` | The particles of a picture and their place in time |
 | `tests/onboarding.test.js` | The show rule and the page steps of the walkthrough |
