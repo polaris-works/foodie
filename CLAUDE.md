@@ -10,6 +10,7 @@ dependencies. Built from `pwa-template`. The target design is `DESIGN.md` (Stitc
 ```sh
 npm test                           # unit tests (node --test)
 npm run serve                      # http://localhost:8080
+npm run prototype                  # the design prototype, http://localhost:8081
 npm run icons                      # write the PNG icons again from icons/source.png
 npm run init -- <slug> "<Name>"    # turn a copy into a new app (once)
 npm run release                    # bump, commit and tag vX.Y.Z; git push --follow-tags deploys
@@ -20,6 +21,12 @@ npm run ds                         # copy the design system again from ../pwa-de
 
 Read `.claude/conventions/` (loaded at session start): GIT, WRITING, CANONICAL,
 WORKFLOW, AUTONOMY, ARCHITECTURE, RELEVANT-FILES.
+
+## UI changes
+
+A change to what the app shows starts in `prototype/` (`npm run prototype`) and is ported to
+the app only after the user approves its screenshot. Use the `prototype-first` skill
+(`.claude/skills/prototype-first/SKILL.md`). Open entries live in `docs/prototype-drift.md`.
 
 ## Changelog and release notes
 

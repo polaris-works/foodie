@@ -1,4 +1,5 @@
 designs/prototypes/
 docs/superpowers/
-.claude/
+.claude/*
+!.claude/skills/
 .superpowers/
