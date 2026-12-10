@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- When you pick the cuisine of a place or filter by cuisine, the choices are in groups: **My styles**, **Cuisines of the world**, **Dishes**, **Diets** and **Breakfast and treats**, with **Other** last.
 - A place can have a photo: add it from the camera or the gallery in the place sheet, then replace or remove it. It shows on the card and in the detail, and it syncs with your places. **Settings › Account** shows the last sync and the changes that wait or that the server refused. Signed in as another account on this device, you choose to replace the places or to log out. An import while signed in adds the places of the backup and deletes nothing.
 - Signed in, your places and dishes sync between your devices. A change you make offline goes up when you are online again.
 - **Continue with Google** uses a new account service. If you were signed in, sign in again; your places stay on this phone. Sign-in is only on `spinach.polarisworks.duckdns.org`: on other addresses the app works offline.

@@ -1,4 +1,4 @@
-import { CUISINES, cuisineOf, cuisineName, wheelIndex } from '#cuisines';
+import { cuisineOf, cuisineName, cuisineSections, isOrphan, wheelIndex } from '#cuisines';
 import { addPlace, editPlace, deletePlace, findPlace, toggleFavorite, DEFAULT_TIER } from '#places';
 import { addDish, editDish, deleteDish, sortDishes, parsePrice } from '#dishes';
 import { parseLocation, routeUrl, distanceKm, distanceLabel } from '#geo';
@@ -138,9 +138,15 @@ export const openPlaceSheet = (id = null) => {
   ui.sheet = 'place';
   ui.editing = place ? id : null;
   $('place-sheet-title').textContent = t(place ? 'place.editTitle' : 'place.new');
+  const cuisineOption = (cuisine) => el('option', { value: cuisine.id, textContent: t('place.cuisineOption', { emoji: cuisine.emoji, name: cuisineName(cuisine, t) }) });
   $('place-cuisine').replaceChildren(
-    ...CUISINES.map(({ id: cuisine, emoji }) => el('option', { value: cuisine, textContent: t('place.cuisineOption', { emoji, name: t(`cuisine.${cuisine}`) }) })),
+    ...cuisineSections(state.cuisines).flatMap(({ group, items }) =>
+      group === 'other' ? items.map(cuisineOption) : [el('optgroup', { label: t(`cuisine.group.${group}`) }, items.map(cuisineOption))]),
   );
+  // A deleted style: a hidden option keeps its id on save, with the text of `other`.
+  if (place && isOrphan(place.cuisine, state.cuisines)) {
+    $('place-cuisine').append(Object.assign(cuisineOption(cuisineOf(place.cuisine)), { value: place.cuisine, hidden: true }));
+  }
   $('place-name').value = place?.name ?? '';
   $('place-cuisine').value = place?.cuisine ?? cuisineOf(null).id;
   $('place-area').value = place?.area ?? '';

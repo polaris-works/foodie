@@ -144,8 +144,10 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   its note on one line and its price in EUR in the language of the screen
   (`Intl.NumberFormat`, so 1450 is `14,50 €` in Spanish and `€14.50` in English). With no dish it
   shows `place.noDishes`. **Back** and Escape close it.
-- **PLC-25** The place sheet has first a photo (PLC-37), then a name (80 characters), a cuisine (a select of `CUISINES`;
-  `other` for a new place), an area (60 characters), a tier (four segments, `€` to `€€€€`; 2 for a
+- **PLC-25** The place sheet has first a photo (PLC-37), then a name (80 characters), a cuisine (a select of the sections of `cuisineSections(state.cuisines)`:
+  one `<optgroup>` labelled `cuisine.group.<group>` for My styles, only with a style, then `origin`, `dish`, `diet`
+  and `moment`, then `other` alone; `other` for a new place; a place whose cuisine `isOrphan` gets one more
+  hidden option, its value that id and its text the one of `other`, so a save keeps the id), an area (60 characters), a tier (four segments, `€` to `€€€€`; 2 for a
   new place), a rating (five stars; a tap on the current rating clears it) and a note (280
   characters), with the location of PLC-28 before the note. **Save** runs `addPlace` or
   `editPlace`; an error shows in the toast and the sheet stays open. **Close**, a tap on the veil,
@@ -194,8 +196,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   `filter.tiers`. Its part has **From** and **To**, four tier segments each; a pick of one end
   moves the other end to it when they would cross. **Cuisine** shows `filter.cuisine` with none,
   the emoji and name of one, else `filter.cuisines` with the count. It counts only the ids that
-  PLC-16 applies. Its part is one chip for each
-  cuisine of `CUISINES`; a tap adds or removes it.
+  PLC-16 applies. Its part has, for each section of `cuisineSections(state.cuisines)` but
+  `other`, a muted heading `cuisine.group.<group>` over one chip for each of its cuisines, then the chip of `other`
+  with no heading; a tap adds or removes it.
 - **PLC-35** **Max price** shows `filter.maxPrice` or `filter.upTo` with the price in EUR. Its
   part is a price field, read by `parsePrice` on **Apply** or Enter; an empty field clears the
   filter. An error shows in the toast and the sheet stays open. The field shows the current

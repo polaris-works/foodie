@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Grouped cuisine pickers (PLC-25, PLC-34): `cuisineSections` and `isOrphan` in `src/cuisines.js`. The place
+  sheet select has one `<optgroup>` per group (My styles first) and a hidden option that keeps an orphan id; the
+  Cuisine part of the filter sheet has one headed cluster per group. Keys `cuisine.group.*`.
 - Photos of places (PLC-21, PLC-25, PLC-27, PLC-37, SYN-6, SYN-10 to SYN-12): `src/photos.js` (photo id,
   API path, the photos of a doc), `src/ui/photos.js` (shrink to 1280 px and 300 KB, WebP then JPEG;
   IndexedDB `pwa-foodie-photos` with stores `photos` and `uploads`; `PUT`/`GET /v1/photos/<id>`). A place

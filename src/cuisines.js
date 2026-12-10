@@ -35,3 +35,12 @@ export const wheelIndex = (id, custom = []) => {
   for (const char of entry.id) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
   return (hash % 4) + 1;
 };
+
+// The sections of a cuisine picker: My styles (only with a style), the built-in groups, `other` last.
+export const cuisineSections = (custom = []) => [
+  ...(custom.length ? [{ group: 'mine', items: custom }] : []),
+  ...GROUPS.map((group) => ({ group, items: CUISINES.filter((cuisine) => cuisine.group === group) })),
+];
+
+// An id that no built-in and no style of `custom` resolves: a place keeps it, the pickers show it as `other`.
+export const isOrphan = (id, custom = []) => cuisineOf(id, custom).id !== id;

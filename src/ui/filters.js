@@ -1,4 +1,4 @@
-import { CUISINES, cuisineOf, cuisineName } from '#cuisines';
+import { cuisineOf, cuisineName, cuisineSections } from '#cuisines';
 import { DISTANCES, DEFAULT_FILTERS, distanceChip, knownCuisines } from '#filters';
 import { parsePrice } from '#dishes';
 import { bindSheetDrag } from '#ds/sheet';
@@ -154,13 +154,23 @@ export const renderFilterSheet = () => {
     );
   }
   if (ui.filter === 'cuisine') {
+    const chips = (items) => el('div', { className: 'cluster' }, items.map((cuisine) =>
+      option(t('place.cuisineOption', { emoji: cuisine.emoji, name: cuisineName(cuisine, t) }), filters.cuisines.includes(cuisine.id), () => {
+        const { id } = cuisine;
+        const cuisines = filters.cuisines.includes(id) ? filters.cuisines.filter((other) => other !== id) : [...filters.cuisines, id];
+        setFilters({ ...filters, cuisines });
+        render();
+      })));
     $('filter-cuisine').replaceChildren(
-      ...CUISINES.map(({ id, emoji }) =>
-        option(t('place.cuisineOption', { emoji, name: t(`cuisine.${id}`) }), filters.cuisines.includes(id), () => {
-          const cuisines = filters.cuisines.includes(id) ? filters.cuisines.filter((other) => other !== id) : [...filters.cuisines, id];
-          setFilters({ ...filters, cuisines });
-          render();
-        })),
+      ...cuisineSections(state.cuisines).map(({ group, items }) => {
+        if (group === 'other') return chips(items);
+        const section = el('section', { className: 'filter-group' }, [
+          el('h3', { id: `filter-group-${group}`, className: 'filter-group-head', textContent: t(`cuisine.group.${group}`) }),
+          chips(items),
+        ]);
+        section.setAttribute('aria-labelledby', `filter-group-${group}`);
+        return section;
+      }),
     );
   }
 };

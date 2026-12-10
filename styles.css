@@ -252,9 +252,12 @@
 
   /* @component filter-sheet
      @scope explore
-     @summary The parts of the filter sheet: one shows at a time, by the chip that opened it. Price is two tier-pickers (From and To); Distance and Cuisine are clusters of chips; Max price is a price field with Apply.
+     @summary The parts of the filter sheet: one shows at a time, by the chip that opened it. Price is two tier-pickers (From and To); Distance is a cluster of chips, Cuisine headed clusters by group; Max price is a price field with Apply.
      @part filter-part  One part of the sheet.
      @part filter-hint  A line of help above a field, in muted text.
+     @part filter-groups  The Cuisine part: one filter-group per group of cuisines, then the cluster of Other.
+     @part filter-group  One group: its heading over its cluster of chips.
+     @part filter-group-head  The small muted heading of a group.
      @example <div class="filter-part"><p class="filter-hint">Dishes with no price or a higher price drop out.</p><div class="input-row"><input class="input" type="text" inputmode="decimal" aria-label="Max price"><button class="button primary" type="button">Apply</button></div></div> */
   .filter-part {
     min-width: 0;
@@ -264,6 +267,19 @@
     margin: var(--space-2) 0;
     color: var(--muted);
     font-size: var(--text-s);
+  }
+
+  /* Cuisine: one headed cluster per group (My styles, Cuisines of the world, Dishes, Diets, Breakfast and treats), Other last. */
+  .filter-groups {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .filter-group-head {
+    margin: 0 0 var(--space-2);
+    color: var(--muted);
+    font-size: var(--text-s);
+    font-weight: 600;
   }
 
   /* @component place-list

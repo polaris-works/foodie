@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Al elegir la cocina de un sitio o filtrar por cocina, las opciones van en grupos: **Mis estilos**, **Cocinas del mundo**, **Platos**, **Dietas** y **Desayunos y caprichos**, con **Otra** al final.
 - Un sitio puede tener una foto: añádela desde la cámara o la galería en la ficha del sitio, y después cámbiala o quítala. Se ve en la tarjeta y en el detalle, y se sincroniza con tus sitios. **Ajustes › Cuenta** muestra la última sincronización y los cambios pendientes o que el servidor rechazó. Si inicias sesión con otra cuenta en este dispositivo, eliges sustituir los sitios o cerrar sesión. Importar con la sesión iniciada añade los sitios de la copia y no borra nada.
 - Con la sesión iniciada, tus sitios y platos se sincronizan entre tus dispositivos. Un cambio que haces sin conexión se sube cuando vuelves a tener conexión.
 - **Continuar con Google** usa un servicio de cuentas nuevo. Si tenías la sesión iniciada, vuelve a iniciarla; tus sitios siguen en este teléfono. Solo puedes iniciar sesión en `spinach.polarisworks.duckdns.org`: en otras direcciones la app funciona sin conexión.

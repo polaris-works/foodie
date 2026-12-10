@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CUISINES, GROUPS, cuisineOf, cuisineName, isCustomId, wheelIndex } from '#cuisines';
+import { CUISINES, GROUPS, cuisineOf, cuisineName, cuisineSections, isCustomId, isOrphan, wheelIndex } from '#cuisines';
 import { CATALOGS } from '#i18n';
 
 const STYLE = { id: `c-${crypto.randomUUID()}`, name: 'Arepas', emoji: '🫓' };
@@ -57,4 +57,23 @@ test('each cuisine has its text in both catalogs', () => {
   for (const lang of ['es', 'en']) {
     for (const { id } of CUISINES) assert.equal(typeof CATALOGS[lang][`cuisine.${id}`], 'string', `${lang} ${id}`);
   }
+});
+
+test('cuisineSections lists My styles first, then the groups, and other alone last', () => {
+  const style = { id: `c-${crypto.randomUUID()}`, name: 'Brunch', emoji: '🥞' };
+  const sections = cuisineSections([style]);
+  assert.deepEqual(sections.map(({ group }) => group), ['mine', 'origin', 'dish', 'diet', 'moment', 'other']);
+  assert.deepEqual(sections[0].items, [style]);
+  assert.deepEqual(sections.at(-1).items.map(({ id }) => id), ['other']);
+  assert.deepEqual(sections.slice(1).flatMap(({ items }) => items), CUISINES);
+  assert.deepEqual(cuisineSections([]).map(({ group }) => group), ['origin', 'dish', 'diet', 'moment', 'other']);
+});
+
+test('isOrphan is true only for an id that no cuisine or style resolves', () => {
+  const style = { id: `c-${crypto.randomUUID()}`, name: 'Brunch', emoji: '🥞' };
+  const orphan = `c-${crypto.randomUUID()}`;
+  assert.equal(isOrphan(orphan, [style]), true);
+  assert.equal(isOrphan(style.id, [style]), false);
+  assert.equal(isOrphan('pizza', []), false);
+  assert.equal(isOrphan('other', []), false);
 });
