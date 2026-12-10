@@ -52,10 +52,12 @@ window.addEventListener('popstate', (event) => {
   event.stopImmediatePropagation();
   top.pushed = false;
   top.close();
-  // A layer that does not close (an account screen that must stay) keeps its entry.
+  // A layer that does not close (an account screen that must stay) goes forward to its own entry
+  // again: a push inside popstate would add an entry (UX NAV-4).
   if (stack.includes(top)) {
     top.pushed = true;
-    history.pushState({ sheet: true }, '');
+    popping = true;
+    history.forward();
   }
 });
 
