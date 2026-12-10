@@ -62,7 +62,7 @@ account.
 - Bodega approves a user with `update app_access set status = 'approved' where app = 'foodie' and
   user_id = '<id>'`.
 - The Google OAuth client of bodega has the redirect URIs `https://spinach.polarisworks.duckdns.org/`
-  and `http://localhost:8080/` (`npm run serve`).
-- `npm run serve` (`scripts/serve.mjs`) serves the app on port 8080 and proxies `/v1/auth/*` to
+  and `http://localhost:4880/` (`npm run serve`).
+- `npm run serve` (`scripts/serve.mjs`) serves the app on port 4880 and proxies `/v1/auth/*` to
   `BODEGA_URL` (the `API_PORT` of bodega's `make up`; with none set it answers 503) and `/v1/*` to
   `FOODIE_API_URL` (`http://localhost:8090` by default).

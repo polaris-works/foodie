@@ -5,7 +5,7 @@ One page per section and state: `explore.html`, `explore--place.html`, `explore-
 `settings.html`, `settings--account.html`, `settings--switch.html`.
 
 ```sh
-npm run prototype     # http://localhost:8081/ - live reload on every save
+npm run prototype     # http://localhost:4881/ - live reload on every save
 ```
 
 - `css/styles.css` is a copy of `styles.css` taken on 2026-12-10. Change the design here, not in `styles.css`.

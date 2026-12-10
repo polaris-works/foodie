@@ -1,4 +1,4 @@
-// The app on http://localhost:8080 with the API on the same origin, as Caddy serves it in production:
+// The app on http://localhost:4880 with the API on the same origin, as Caddy serves it in production:
 // `/v1/auth/*` goes to bodega (`BODEGA_URL`, the `API_PORT` of bodega's `make up`), the rest of `/v1/*`
 // to the foodie API (`FOODIE_API_URL`, `http://localhost:8090` by default). Usage: npm run serve [-- port].
 import { createServer, request } from 'node:http';
@@ -7,7 +7,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const port = Number(process.argv[2] ?? 8080);
+const port = Number(process.argv[2] ?? 4880);
 const BODEGA_URL = process.env.BODEGA_URL;
 const FOODIE_API_URL = process.env.FOODIE_API_URL ?? 'http://localhost:8090';
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.md': 'text/markdown' };

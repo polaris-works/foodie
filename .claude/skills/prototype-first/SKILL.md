@@ -10,7 +10,7 @@ implementation. A change is designed in the static page, seen in a browser, appr
 down in `docs/prototype-drift.md`, and only then ported to the app.
 
 ```sh
-npm run prototype     # http://localhost:8081/ - run it in the background; it live-reloads on every save
+npm run prototype     # http://localhost:4881/ - run it in the background; it live-reloads on every save
 ```
 
 | Prototype page | App code it is the design of |
@@ -57,8 +57,8 @@ Edit the page of the screen. No app file is open in this phase. A token, a colou
 A screen or state with no page yet (a sheet open, an empty list, a result) gets one, captured from the running app:
 
 ```sh
-npm run serve      # http://localhost:8080/ - set pwa-foodie.offline and pwa-foodie.onboarded to skip sign-in
-agent-browser open http://localhost:8080/ && agent-browser wait 1500   # then drive it to the state
+npm run serve      # http://localhost:4880/ - set pwa-foodie.offline and pwa-foodie.onboarded to skip sign-in
+agent-browser open http://localhost:4880/ && agent-browser wait 1500   # then drive it to the state
 agent-browser eval '[...document.body.children].filter(e=>e.tagName!=="SCRIPT").map(e=>e.outerHTML).join("\n")' | node prototype/page.mjs <page> "<title>"
 ```
 
@@ -68,7 +68,7 @@ it, so the design diff shows only the change. Name a state page after its sectio
 
 ### 2. Validate
 
-Open `http://localhost:8081/<page>.html` with agent-browser. Check the four width classes with the mockup panel
+Open `http://localhost:4881/<page>.html` with agent-browser. Check the four width classes with the mockup panel
 (phone 390, foldable 700, tablet 900, desktop 1440), the light theme, and `es` (the source wording) besides `en`.
 Take a screenshot of each one the change affects, and read the console. Validated means: the flow works, the console
 has no errors, and the screenshots show what you intended.

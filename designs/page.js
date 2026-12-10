@@ -184,7 +184,7 @@ let sources = null;
 try {
   sources = await Promise.all([...SHEETS, '../icons.svg', '../index.html', ...UI.map((name) => `../src/ui/${name}.js`)].map(get));
 } catch (error) {
-  fail(`Could not load ${error.message}. Run npm run serve and open http://localhost:8080/designs/.`);
+  fail(`Could not load ${error.message}. Run npm run serve and open http://localhost:4880/designs/.`);
 }
 if (sources) {
   const [shared, own, sprite, html, ...views] = sources;

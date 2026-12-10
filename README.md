@@ -25,7 +25,7 @@ Stitch project "Social Food Roulette PWA"; `DESIGN.md` holds its design system.
 ## Develop
 
 ```sh
-npm run serve   # http://localhost:8080; BODEGA_URL and FOODIE_API_URL point /v1 at the local APIs
+npm run serve   # http://localhost:4880; BODEGA_URL and FOODIE_API_URL point /v1 at the local APIs
 npm test
 npm run ds      # copy the design system again from ../pwa-design-system
 ```
