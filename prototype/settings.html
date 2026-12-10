@@ -15,8 +15,8 @@
 <header class="app-header">
       <div class="app-header-text">
         <h1 id="title" class="app-header-title">Settings</h1>
-        <p id="subtitle" class="app-header-subtitle">
-</p>
+        <!-- Offline: the subtitle says where the data is. Signed in, it adds the count of changes that wait for sync (UX PWA-4). Online, it is empty. -->
+<p id="subtitle" class="app-header-subtitle offline-status">Offline · your places are on this device · 3 changes wait to sync</p>
       </div>
     </header>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden="">
@@ -409,15 +409,14 @@
         <div id="account-group">
           <h2 class="list-group-head" data-i18n="settings.account">Account</h2>
           <div class="list-group">
-            <div id="account-row" class="settings-row" hidden="">
-<span id="account-email" class="settings-row-label">
-</span>
+            <div id="account-row" class="settings-row">
+<span id="account-email" class="settings-row-label">ana@example.com</span>
 </div>
-            <button id="logout" class="settings-row" type="button" hidden="">
+            <button id="logout" class="settings-row" type="button">
 <span class="settings-row-label" data-i18n="account.logout">Log out</span>
 <span class="chevron" aria-hidden="true">›</span>
 </button>
-            <button id="account-login" class="settings-row" type="button">
+            <button id="account-login" class="settings-row" type="button" hidden="">
 <span class="settings-row-label" data-i18n="account.signIn">Sign in with Google</span>
 <span class="chevron" aria-hidden="true">›</span>
 </button>

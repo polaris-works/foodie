@@ -22,3 +22,15 @@ test('the not-found page has plain words and a way to Explore (UX NAV-8, NAV-9)'
   assert.match(body, /class="button primary"[^>]*>Go to Explore</);
   assert.doesNotMatch(body, /404|oops/i);
 });
+
+test('Explore shows the first-load toast once, with no action (UX PWA-3)', () => {
+  const html = readFileSync(new URL('explore.html', dir), 'utf8');
+  assert.match(html, /<div id="toast" class="toast" role="status" aria-live="polite">\s*<span id="toast-text" class="toast-text">Ready to work offline<\/span>/);
+  assert.match(html, /<button id="toast-action"[^>]*hidden=""/);
+});
+
+test('Settings shows the offline status and the changes that wait to sync (UX PWA-4)', () => {
+  const html = readFileSync(new URL('settings.html', dir), 'utf8');
+  assert.match(html, /<p id="subtitle" class="app-header-subtitle offline-status">Offline · your places are on this device · 3 changes wait to sync<\/p>/);
+  assert.match(html, /<div id="account-row" class="settings-row">/);
+});
