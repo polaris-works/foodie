@@ -1,11 +1,16 @@
 // The account screens (ACC-2): Sign in, with Google or offline, and Waiting for approval, over the
-// whole app; and the group Account of Settings (ACC-8). ui/sync.js syncs the places.
+// whole app; Another account (SYN-10); and the group Account of Settings with the sync state (ACC-8,
+// SYN-11). ui/sync.js syncs the places.
 import { startSignIn, finishSignIn, refresh as refreshSession, logout as logoutSession, AuthError } from '#auth';
 import { loadSession, saveSession, dropSession, routeAtStart, loadOffline, saveOffline, dropOffline } from '#session';
 import { canSignIn } from '#config';
-import { $, storage, t, showToast } from '#ui/context';
+import { emptyPlaces } from '#places';
+import { boundUser, rebindUser, syncState } from '#sync';
+import { $, storage, t, lang, commit, showToast } from '#ui/context';
 
-const SCREENS = ['login', 'waiting'];
+const SCREENS = ['login', 'waiting', 'switch'];
+// The largest unit first: the time of the last sync as "2 min ago".
+const UNITS = [['day', 86400], ['hour', 3600], ['minute', 60]];
 
 // The Google redirect keeps its state and verifier for one tab only (ACC-4).
 const pendingStorage = (() => {
@@ -36,6 +41,19 @@ export const signedIn = () => sessionNow() !== null;
 
 const isOffline = () => offlineNow || loadOffline(storage);
 
+const ago = (time) => {
+  const seconds = Math.max(0, Math.round((Date.now() - time) / 1000));
+  const format = new Intl.RelativeTimeFormat(lang, { numeric: 'auto', style: 'short' });
+  const [unit, size] = UNITS.find(([, length]) => seconds >= length) ?? ['second', 1];
+  return format.format(unit === 'second' ? 0 : -Math.floor(seconds / size), unit);
+};
+
+// A count row shows only when its count is not 0 (SYN-11).
+const showCount = (name, count, shown) => {
+  $(`sync-${name}-row`).hidden = !shown || count === 0;
+  $(`sync-${name}`).textContent = String(count);
+};
+
 export const renderAccount = () => {
   $('account-group').hidden = !client;
   const session = sessionNow();
@@ -43,7 +61,16 @@ export const renderAccount = () => {
   $('logout').hidden = !session;
   $('account-login').hidden = session !== null;
   $('account-email').textContent = session ? session.user.email : '';
+  $('switch-text').textContent = session ? t('account.switch.text', { email: session.user.email }) : '';
+  const { last, waiting, refused } = client ? syncState(storage) : { last: null, waiting: 0, refused: 0 };
+  $('sync-row').hidden = !session || last === null;
+  $('sync-last').textContent = last === null ? '' : ago(last);
+  showCount('waiting', waiting, Boolean(session));
+  showCount('refused', refused, Boolean(session));
 };
+
+// SYN-4: the device is bound to another user than the one of the session.
+const otherUser = (session) => ![null, session.user.id].includes(boundUser(storage));
 
 const show = (name) => {
   screen = name;
@@ -63,7 +90,9 @@ const showRoute = (session) => {
     dropOffline(storage);
     offlineNow = false;
   }
-  show(route === 'app' ? null : route);
+  // SYN-10: an approved session of another user asks before anything syncs.
+  if (route === 'app' && session && otherUser(session)) show('switch');
+  else show(route === 'app' ? null : route);
 };
 
 const showError = (key) => {
@@ -105,6 +134,15 @@ const logout = () => {
   dropSession(storage);
   showError(null);
   showRoute(null);
+};
+
+// SYN-10: Replace the places. ui/sync.js syncs on the same click, after this listener.
+const replacePlaces = () => {
+  const session = sessionNow();
+  if (!session) return;
+  rebindUser(storage, session.user.id);
+  commit(emptyPlaces(), { queue: false });
+  showRoute(session);
 };
 
 // ACC-10: Use offline opens the app, for this start too when the storage refuses the flag.
@@ -205,4 +243,7 @@ export const bind = () => {
   $('logout').addEventListener('click', logout);
   $('login-offline').addEventListener('click', useOffline);
   $('account-login').addEventListener('click', openLogin);
+  $('switch-replace').addEventListener('click', replacePlaces);
+  // SYN-10: Cancel and log out keeps the places of the bound user.
+  $('switch-cancel').addEventListener('click', logout);
 };

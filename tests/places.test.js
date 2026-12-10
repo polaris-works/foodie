@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { APP_SLUG } from '#config';
 import {
-  PLACES_KEY, LIMITS, emptyPlaces, normalizePlaces, findPlace, addPlace, editPlace, deletePlace, toggleFavorite,
+  PLACES_KEY, LIMITS, emptyPlaces, normalizePlaces, findPlace, addPlace, editPlace, deletePlace, toggleFavorite, mergePlaces,
 } from '#places';
 
 const NOW = new Date('2026-11-09T12:00:00Z');
@@ -137,4 +137,26 @@ test('normalizePlaces refuses a bad doc', () => {
 test('the same dish id may be in two places', () => {
   const dish = { id: 'd', name: 'D', price: null, star: false, rating: null, note: '' };
   assert.notEqual(normalizePlaces(build(place('a', { dishes: [dish] }), place('b', { dishes: [dish] }))), null);
+});
+
+test('a place keeps a photo id; addPlace and editPlace set it and editPlace clears it with null', () => {
+  const photo = 'f'.repeat(64);
+  assert.equal(add({ name: 'A', photo }).state.places[0].photo, photo);
+  assert.equal(add({ name: 'A', photo: 'not-a-hash' }).state.places[0].photo, null);
+  const state = build(place('p1', { photo }));
+  assert.equal(editPlace(state, 'p1', { name: 'B' }).state.places[0].photo, photo);
+  assert.equal(editPlace(state, 'p1', { photo: null }).state.places[0].photo, null);
+});
+
+test('mergePlaces adds and updates the places of a backup and deletes nothing', () => {
+  const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: null, star: false, rating: null, note: '', ...extra });
+  const local = build(place('p1', { dishes: [dish('d1'), dish('d2')] }), place('p2'));
+  const backup = build(place('p3'), place('p1', { name: 'New', favorite: true, dishes: [dish('d1', { price: 100 }), dish('d9')] }));
+  const { state } = mergePlaces(local, backup);
+  assert.deepEqual(state.places.map(({ id }) => id), ['p3', 'p1', 'p2']);
+  const p1 = findPlace(state, 'p1');
+  assert.equal(p1.name, 'New');
+  assert.equal(p1.favorite, true);
+  assert.deepEqual(p1.dishes.map(({ id, price }) => [id, price]), [['d1', 100], ['d2', null], ['d9', null]]);
+  assert.equal(local.places[0].name, 'Place p1');
 });

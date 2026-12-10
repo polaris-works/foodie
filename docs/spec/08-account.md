@@ -12,7 +12,7 @@ account.
   that is not approved opens **Waiting for approval**; an approved session opens the app; no
   session and the flag opens the app; no session and no flag opens **Sign in**. The route never
   reads the clock.
-- **ACC-2** **Sign in** has the app icon, the title, one line of text, **Continue with
+- **ACC-2** **Another account** (SYN-10) covers the app as these screens do. **Sign in** has the app icon, the title, one line of text, **Continue with
   Google** and **Use offline**. **Waiting for approval** has **Check again** and **Log out**. Both
   cover the whole app, the walkthrough too. **Use offline** closes **Sign in** (ACC-10); with the
   offline flag set, `Escape` closes it too. Else `Escape` does nothing while one is open. An
@@ -40,7 +40,8 @@ account.
   `POST /v1/auth/logout` and removes the local session without waiting for the answer.
 - **ACC-7** **Check again** refreshes the session as ACC-6. A session that is still not approved
   shows the toast `account.waiting.still`.
-- **ACC-8** Settings has the group **Account**: with a session, the email and **Log out**; with
+- **ACC-8** Settings has the group **Account**: with a session, the email, the sync state
+  (SYN-11) and **Log out**; with
   none, **Sign in with Google**, which opens **Sign in**. **Log out** removes the session only;
   the places and the preferences stay. It then routes as ACC-1: with the offline flag the app
   stays open, else **Sign in** shows.

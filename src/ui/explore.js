@@ -9,6 +9,7 @@ import { wheelOf, distanceText, markFavorite, flipFavorite, removePlace, openPla
 import { renderChips, refreshFix } from '#ui/filters';
 import { setView } from '#ui/nav';
 import { currentFix } from '#ui/position';
+import { photoSrc } from '#ui/photos';
 
 // The star dishes that a card names.
 const CARD_DISHES = 2;
@@ -59,13 +60,15 @@ const bindSwipe = (body, width, id) => {
   body.addEventListener('pointercancel', finish);
 };
 
-// The media band: the emoji on the wheel tint, then the distance and the area, the rating and the tier (PLC-21).
+// The media band: the photo, or the emoji on the wheel tint, then the distance and the area, the rating and the tier (PLC-21).
 const media = (place, km) => {
   const where = [...(km === null ? [] : [distanceText(km)]), ...(place.area ? [place.area] : [])].join(' · ');
   const rating = place.rating === null
     ? []
     : [el('span', { className: 'place-card-rating', title: t('place.rated', { rating: place.rating }) }, [icon('star', 'small'), el('span', { textContent: String(place.rating) })])];
+  const photo = photoSrc(place.photo);
   const band = el('span', { className: 'place-card-media' }, [
+    ...(photo ? [el('img', { className: 'place-card-photo', src: photo, alt: '' })] : []),
     el('span', { className: 'place-card-emoji', textContent: cuisineOf(place.cuisine).emoji, ariaHidden: 'true' }),
     el('span', { className: 'place-card-overlay' }, [
       where ? el('span', { className: 'place-card-where' }, [icon('pin', 'small'), el('span', { textContent: where })]) : el('span'),

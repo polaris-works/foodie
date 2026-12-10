@@ -1,4 +1,4 @@
-import { normalizePlaces } from '#places';
+import { normalizePlaces, mergePlaces } from '#places';
 import { exportJson, exportFilename, importJson, resetAll } from '#storage';
 import { LANGUAGES, LANGUAGE_NAMES } from '#i18n';
 import { switchModule } from '#modules';
@@ -27,6 +27,7 @@ import {
 import { runUpdate } from '#ui/update';
 import { renderOnboarding } from '#ui/onboarding';
 import { signedIn } from '#ui/account';
+import { dropPhotos } from '#ui/photos';
 
 // The value of a row of Preferences is the text of the option that its select has.
 const renderValues = () => {
@@ -86,12 +87,13 @@ export const bind = () => {
   // SET-2: the app starts again as a new install, with the walkthrough. With no storage the data is
   // only in memory, so the reload alone clears it. The session key goes too, so a signed-in device
   // opens Sign in.
-  $('reset').addEventListener('click', () => {
+  $('reset').addEventListener('click', async () => {
     if (!window.confirm(t(signedIn() ? 'reset.confirmLocal' : 'reset.confirm'))) return;
     if (storage && !resetAll(storage)) {
       showToast(t('error.resetFailed'));
       return;
     }
+    await dropPhotos();
     location.reload();
   });
   $('language').addEventListener('change', (event) => {
@@ -120,7 +122,9 @@ export const bind = () => {
       return;
     }
     const places = t('places.count', { count: result.state.places.length });
-    if (!window.confirm(t('import.confirm', { places }))) return;
-    apply(result, { undoText: t('toast.imported') });
+    // PLC-27: signed in, the import adds and updates and deletes nothing, so no tombstone syncs.
+    const merge = signedIn();
+    if (!window.confirm(t(merge ? 'import.confirmMerge' : 'import.confirm', { places }))) return;
+    apply(merge ? mergePlaces(state, result.state) : result, { undoText: t('toast.imported') });
   });
 };

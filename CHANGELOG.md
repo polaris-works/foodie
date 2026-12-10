@@ -4,6 +4,14 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Photos of places (PLC-21, PLC-25, PLC-27, PLC-37, SYN-6, SYN-10 to SYN-12): `src/photos.js` (photo id,
+  API path, the photos of a doc), `src/ui/photos.js` (shrink to 1280 px and 300 KB, WebP then JPEG;
+  IndexedDB `pwa-foodie-photos` with stores `photos` and `uploads`; `PUT`/`GET /v1/photos/<id>`). A place
+  change that names a photo not uploaded yet waits in the outbox. The card band and the detail tile show
+  the photo; the place sheet has the photo field. Settings › Account shows Last sync
+  (`pwa-foodie.syncedAt`), the waiting and the refused counts. A sign-in of another user on a bound device
+  opens Another account (`rebindUser` replaces the places, or log out). Import while signed in merges
+  (`mergePlaces`) and queues no tombstone. Delete all data deletes the photos too.
 - Places and dishes sync with the foodie API (SYN-4 to SYN-9): `src/sync.js` keeps an outbox of
   record changes, the pull cursor and the user the device is bound to; it pushes, pulls every page
   and joins the records, with one refresh on a 401. `commit` of `ui/context.js` queues each local

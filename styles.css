@@ -274,6 +274,7 @@
      @part place-card-open   The button that opens the detail: the media and the text.
      @part place-card-media  The photo band. With no photo: the emoji of the cuisine on a tint of its wheel colour.
      @part place-card-emoji  The emoji of the media with no photo.
+     @part place-card-photo  The photo of the place: it covers the tint and the emoji.
      @part place-card-overlay  The distance and the area at the start, the rating and the tier at the end, on the bottom of the media.
      @part place-card-where  The distance from a fresh fix and the area, in a dark capsule. Absent with neither.
      @part place-card-tier   The tier, in a dark capsule.
@@ -340,7 +341,17 @@
     width: 100%;
     aspect-ratio: 16 / 9;
     max-height: var(--media-max);
+    overflow: hidden;
     background: var(--tile-1);
+  }
+
+  .place-card-photo,
+  .place-tile-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .place-card-media[data-wheel="2"] {
@@ -484,10 +495,13 @@
      @scope explore
      @summary The emoji of the cuisine of a place on a soft tint of a wheel colour. The tile holds no text.
      @variant large  The tile of the detail head.
+     @part place-tile-photo  The photo of the place over the emoji, in the detail head; it covers the tile.
      @state data-wheel  1 to 4: the wheel colour, by the index of the cuisine (PLC-21).
      @example <span class="place-tile" data-wheel="1">🥘</span><span class="place-tile" data-wheel="2">🍣</span><span class="place-tile" data-wheel="3">🌮</span><span class="place-tile" data-wheel="4">🍝</span><span class="place-tile large" data-wheel="1">🍕</span> */
   .place-tile {
+    position: relative;
     flex: none;
+    overflow: hidden;
     display: grid;
     place-items: center;
     width: var(--tap-l);
@@ -709,6 +723,14 @@
      @part rating-star    One star, a button icon. The stars up to the rating have aria-pressed="true".
      @part place-location       The location group: the pair, Use my position and Clear, then the link and Apply.
      @part place-location-pair  The location as "lat, lng", or no location.
+     @part photo-group    The first group: the photo of the place.
+     @part photo-add      With no photo: a dashed tile, the label of the file input.
+     @part photo-add-title  The text Add a photo.
+     @part photo-add-hint   The line Camera or gallery.
+     @part photo-file     The file input, invisible inside its label: the label is the control.
+     @part photo-preview  The photo, 16:9, object-fit cover.
+     @part photo-actions  Replace (a label of a file input) and Remove, under the photo.
+     @example <fieldset class="place-group photo-group" style="width: 100%"><legend class="field-label">Photo</legend><label class="photo-add"><input class="photo-file" type="file" accept="image/jpeg,image/webp,image/*"><span class="photo-add-title">Add a photo</span><span class="photo-add-hint">Camera or gallery</span></label></fieldset>
      @example <fieldset class="place-group" style="width: 100%"><legend class="field-label">Price per person</legend><div class="segmented tier-picker"><button class="segment" type="button" aria-pressed="false">€</button><button class="segment" type="button" aria-pressed="true">€€</button><button class="segment" type="button" aria-pressed="false">€€€</button><button class="segment" type="button" aria-pressed="false">€€€€</button></div></fieldset>
      @example <div class="rating-picker"><button class="button icon rating-star" type="button" aria-pressed="true" aria-label="1 star"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg></button><button class="button icon rating-star" type="button" aria-pressed="false" aria-label="2 stars"><svg class="icon" aria-hidden="true"><use href="icons.svg#star"/></svg></button></div> */
   .place-group {
@@ -721,6 +743,59 @@
   .place-group > .field-label {
     display: block;
     padding: 0;
+  }
+
+  /* The photo of the place sheet: a dashed tile to add one, or the photo with Replace and Remove. */
+  .photo-add,
+  .photo-preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: var(--media-max);
+    margin-top: var(--space-2);
+    border-radius: var(--radius-l);
+  }
+
+  .photo-add {
+    aspect-ratio: auto;
+    min-height: calc(var(--tap-l) * 2);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+    border: 2px dashed var(--line);
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .photo-add:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .photo-add-title {
+    color: var(--text);
+    font-weight: var(--weight-strong);
+  }
+
+  .photo-add-hint {
+    font-size: var(--text-s);
+  }
+
+  .photo-preview {
+    display: block;
+    object-fit: cover;
+  }
+
+  .photo-actions {
+    margin-top: var(--space-2);
+  }
+
+  /* An input of a file inside its label: the label is the control. */
+  .photo-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
   }
 
   .tier-picker {
@@ -1094,6 +1169,7 @@
   /* @component settings
      @scope settings
      @summary The Settings section: groups of settings rows (list-group) under a list-group-head, then the about lines. One centred column from 600px. A row of Preferences holds a real select laid over it, so a tap opens the native picker.
+     @part sync-refused  The row of the changes that the server refused: its count in --danger.
      @example <section class="settings" style="width: 100%"><h2 class="list-group-head">Preferences</h2><div class="list-group"><div class="settings-row"><span class="settings-row-label">Language</span><span class="settings-row-value">English</span><span class="chevron" aria-hidden="true">›</span><select class="select" aria-label="Language"><option>English</option></select></div></div></section> */
   .settings {
     width: 100%;
@@ -1447,5 +1523,10 @@
 
   .account-page > .button.accent {
     align-self: center;
+  }
+
+  /* Settings › Account: the sync state. A count row shows only when its count is not 0. */
+  .settings-row.sync-refused .settings-row-value {
+    color: var(--danger);
   }
 }

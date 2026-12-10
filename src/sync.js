@@ -1,7 +1,7 @@
 // The sync of the places doc with the foodie API (SYN-4 to SYN-9): the outbox of local changes, the
 // pull cursor and the user that the device is bound to. `fetch` and the storage are parameters.
 import { API_BASE } from '#config';
-import { keyOf, loadDoc } from '#storage';
+import { keyOf, loadDoc, saveDoc } from '#storage';
 import { PLACES_KEY, normalizePlaces, emptyPlaces } from '#places';
 import { toRecords, fromRecords, SCHEMA_VERSION } from '#records';
 import { refresh as refreshSession } from '#auth';
@@ -10,6 +10,7 @@ export const OUTBOX_KEY = keyOf('outbox');
 export const SINCE_KEY = keyOf('since');
 export const BOUND_KEY = keyOf('bound');
 export const REJECTED_KEY = keyOf('rejected');
+export const SYNCED_KEY = keyOf('syncedAt');
 // The most changes of one push, as the foodie API accepts.
 const MAX_PUSH = 500;
 const DONE = ['applied', 'duplicate', 'rejected'];
@@ -42,7 +43,7 @@ const loadSince = (storage) => {
   return Number.isSafeInteger(value) && value >= 0 ? value : 0;
 };
 
-const loadBound = (storage) => {
+export const boundUser = (storage) => {
   try {
     return storage.getItem(BOUND_KEY);
   } catch {
@@ -76,11 +77,11 @@ export const diffChanges = (before, after) => {
 const enqueue = (storage, changes) => changes.length === 0 || write(storage, OUTBOX_KEY, [...list(storage, OUTBOX_KEY), ...changes]);
 
 // SYN-5: only a bound device queues; the first bind queues every place.
-export const queueChanges = (storage, before, after) => loadBound(storage) !== null && enqueue(storage, diffChanges(before, after));
+export const queueChanges = (storage, before, after) => boundUser(storage) !== null && enqueue(storage, diffChanges(before, after));
 
 // SYN-4: the first user of a device binds it. Another user gets `different` and nothing is queued.
 export const bindUser = (storage, userId) => {
-  const bound = loadBound(storage);
+  const bound = boundUser(storage);
   if (bound === userId) return 'same';
   if (bound !== null) return 'different';
   const doc = loadDoc(storage, { key: PLACES_KEY, normalize: normalizePlaces, empty: emptyPlaces });
@@ -89,12 +90,33 @@ export const bindUser = (storage, userId) => {
   return 'first';
 };
 
+// SYN-10: the user picked Replace the places. The places and the sync state of the former user go,
+// the device binds to `userId`, and the next sync pulls every record from the start.
+export const rebindUser = (storage, userId) => {
+  for (const key of [OUTBOX_KEY, SINCE_KEY, REJECTED_KEY, SYNCED_KEY]) storage.removeItem(key);
+  saveDoc(storage, PLACES_KEY, emptyPlaces());
+  storage.setItem(BOUND_KEY, userId);
+};
+
+// SYN-11: the sync state of Settings › Account.
+export const syncState = (storage) => {
+  const last = read(storage, SYNCED_KEY, null);
+  return {
+    last: Number.isSafeInteger(last) ? last : null,
+    waiting: list(storage, OUTBOX_KEY).length,
+    refused: list(storage, REJECTED_KEY).length,
+  };
+};
+
+// SYN-6: a place change that names a photo still in `waiting` (not uploaded) stays in the outbox.
+const held = (waiting) => ({ kind, data, deleted }) => kind === 'place' && !deleted && waiting.includes(data?.photo);
+
 // The session ended: the refresh was refused, or the fresh token was refused too.
 const ENDED = Symbol('ended');
 
 // SYN-6 to SYN-8: push the outbox, pull every page, then join the local records, the pulled ones and
 // the changes still queued. The caller saves the returned doc; the cursor moves only on success.
-export const syncOnce = async ({ fetch, storage, session, doc, refresh = refreshSession }) => {
+export const syncOnce = async ({ fetch, storage, session, doc, refresh = refreshSession, waiting = [], now = Date.now }) => {
   let current = session;
   let refreshed = false;
   const send = async (method, path, body) => {
@@ -123,7 +145,7 @@ export const syncOnce = async ({ fetch, storage, session, doc, refresh = refresh
 
   let pushed = 0;
   try {
-    const sent = list(storage, OUTBOX_KEY);
+    const sent = list(storage, OUTBOX_KEY).filter((change) => !held(waiting)(change));
     for (let start = 0; start < sent.length; start += MAX_PUSH) {
       const { results } = await send('POST', '/sync/push', { changes: sent.slice(start, start + MAX_PUSH) });
       const status = new Map(results.map((result) => [result.changeId, result]));
@@ -145,6 +167,7 @@ export const syncOnce = async ({ fetch, storage, session, doc, refresh = refresh
     }
     const joined = fromRecords([...recordsOf(doc), ...pulled, ...list(storage, OUTBOX_KEY)]);
     write(storage, SINCE_KEY, since);
+    write(storage, SYNCED_KEY, now());
     return { doc: joined, session: current, pushed, pulled: pulled.length };
   } catch (error) {
     if (error === ENDED) return { doc, session: null, pushed, pulled: 0 };

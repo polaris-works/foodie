@@ -8,21 +8,25 @@ import { icon } from '#ui/controls';
 import { collapse } from '#ui/motion';
 import { setView } from '#ui/nav';
 import { readPosition, currentFix } from '#ui/position';
+import { shrinkPhoto, storePhoto, photoSrc } from '#ui/photos';
 
 // The decimals of a location as the sheet shows it: about 1 m.
 const PAIR_DIGITS = 5;
 
-// The tier, the rating and the location that the place sheet holds until Save.
-const draft = { tier: DEFAULT_TIER, rating: null, location: null };
+// The tier, the rating, the location and the photo that the place sheet holds until Save. `photo` is
+// the stored id, `file` a picked picture that Save shrinks and stores, `preview` its blob URL.
+const draft = { tier: DEFAULT_TIER, rating: null, location: null, photo: null, file: null, preview: null };
 // The rating that the dish sheet holds until Save.
 const dishDraft = { rating: null };
 
 // The ground of a cuisine tile: the four wheel colours in turn, by the index of the cuisine (PLC-21).
 export const wheelOf = (cuisine) => String((CUISINES.indexOf(cuisineOf(cuisine)) % 4) + 1);
 
-// The emoji tile of a place: a new one, or `node` filled again.
-export const tile = (place, node = el('span', { className: 'place-tile' })) => {
-  node.textContent = cuisineOf(place.cuisine).emoji;
+// The emoji tile of a place: a new one, or `node` filled again. The detail shows the photo over it
+// (PLC-21); the roulette does not.
+export const tile = (place, node = el('span', { className: 'place-tile' }), { withPhoto = false } = {}) => {
+  const photo = withPhoto ? photoSrc(place.photo) : null;
+  node.replaceChildren(cuisineOf(place.cuisine).emoji, ...(photo ? [el('img', { className: 'place-tile-photo', src: photo, alt: '' })] : []));
   node.dataset.wheel = wheelOf(place.cuisine);
   return node;
 };
@@ -123,6 +127,12 @@ export const openPlace = (id) => {
   render();
 };
 
+const setPreview = (file) => {
+  if (draft.preview) URL.revokeObjectURL(draft.preview);
+  draft.file = file;
+  draft.preview = file ? URL.createObjectURL(file) : null;
+};
+
 export const openPlaceSheet = (id = null) => {
   const place = id === null ? null : findPlace(state, id);
   ui.sheet = 'place';
@@ -136,12 +146,14 @@ export const openPlaceSheet = (id = null) => {
   $('place-area').value = place?.area ?? '';
   $('place-note').value = place?.note ?? '';
   $('location-link').value = '';
-  Object.assign(draft, { tier: place?.tier ?? DEFAULT_TIER, rating: place?.rating ?? null, location: place?.location ?? null });
+  setPreview(null);
+  Object.assign(draft, { tier: place?.tier ?? DEFAULT_TIER, rating: place?.rating ?? null, location: place?.location ?? null, photo: place?.photo ?? null, file: null });
   render();
   $('place-name').focus();
 };
 
 export const closePlaceSheet = () => {
+  setPreview(null);
   ui.sheet = null;
   ui.editing = null;
   render();
@@ -208,6 +220,14 @@ const renderSheet = () => {
   });
   markRating('place-form', draft.rating);
   markRating('dish-form', dishDraft.rating);
+  // PLC-25: with no photo, the tile Add a photo; with one, the photo, Replace and Remove.
+  const photo = draft.preview ?? (draft.photo ? photoSrc(draft.photo) : null);
+  const hasPhoto = Boolean(draft.file || draft.photo);
+  $('place-photo-add').hidden = hasPhoto;
+  $('place-photo-preview').hidden = !hasPhoto;
+  $('place-photo-actions').hidden = !hasPhoto;
+  if (photo) $('place-photo-preview').src = photo;
+  else $('place-photo-preview').removeAttribute('src');
   $('place-location').textContent = pairText(draft.location);
   $('location-clear').disabled = !draft.location;
   $('location-apply').disabled = !$('location-link').value.trim();
@@ -265,7 +285,7 @@ export const renderPlace = () => {
   $('place-pick').hidden = Boolean(place);
   $('place-view').hidden = !place;
   if (place) {
-    tile(place, $('place-tile'));
+    tile(place, $('place-tile'), { withPhoto: true });
     $('place-title').textContent = place.name;
     $('place-meta').textContent = metaOf(place);
     $('place-facts').replaceChildren(...facts(place, kmTo(place)));
@@ -314,8 +334,38 @@ export const bind = () => {
     event.preventDefault();
     applyLink();
   });
-  $('place-form').addEventListener('submit', (event) => {
+  for (const id of ['place-photo-file', 'place-photo-replace']) {
+    $(id).addEventListener('change', (event) => {
+      const [file] = event.target.files;
+      event.target.value = '';
+      if (!file) return;
+      setPreview(file);
+      renderSheet();
+    });
+  }
+  $('place-photo-remove').addEventListener('click', () => {
+    setPreview(null);
+    draft.photo = null;
+    renderSheet();
+  });
+  $('place-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    // PLC-37: the picked picture is shrunk and stored only on Save.
+    if (draft.file) {
+      const save = $('place-form').querySelector('[type="submit"]');
+      save.disabled = true;
+      try {
+        draft.photo = await storePhoto((await shrinkPhoto(draft.file)).blob);
+        setPreview(null);
+      } catch (error) {
+        apply({ error: error?.key ? error : { key: 'error.notSaved' } });
+        return;
+      } finally {
+        save.disabled = false;
+      }
+      // The sheet may have closed during the shrink.
+      if (ui.sheet !== 'place') return;
+    }
     const fields = {
       name: $('place-name').value,
       cuisine: $('place-cuisine').value,
@@ -324,6 +374,7 @@ export const bind = () => {
       rating: draft.rating,
       location: draft.location,
       note: $('place-note').value,
+      photo: draft.photo,
     };
     const result = ui.editing ? editPlace(state, ui.editing, fields) : addPlace(state, fields);
     if (apply(result)) closePlaceSheet();

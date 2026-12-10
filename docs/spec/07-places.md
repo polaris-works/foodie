@@ -4,7 +4,7 @@ The domain of the app: restaurants, the dishes of each, and where they are, and 
 section that shows them. Its files are `src/places.js`, `src/dishes.js`, `src/cuisines.js`,
 `src/geo.js`, `src/filters.js`, the views `src/ui/explore.js` and `src/ui/place.js`, their tests,
 the `cuisine.*`, `explore.*`, `place.*`, `places.count` and `tier.*` keys and the `error.*` keys of
-the places in the catalogs, the `dish.*`, `location.*` and `filter.*` keys, the `#explore`
+the places in the catalogs, the `dish.*`, `location.*` and `filter.*` keys, `src/photos.js`, `src/ui/photos.js`, the `#explore`
 section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index.html`,
 `src/ui/position.js` and `src/ui/filters.js`.
 
@@ -30,15 +30,16 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   the time of the call. The name is trimmed. A blank name is `error.nameRequired`, and a name of
   more than 80 characters is `error.nameTooLong`. An area of more than 60 characters is
   `error.areaTooLong`. A note of more than 280 characters is `error.noteTooLong`.
-- **PLC-5** The defaults: `area` and `note` are empty, `tier` is 2, `location` and `rating` are
-  `null`. An unknown cuisine is `other`. A tier that is not an integer from 1 to 4 is 2. A rating
+- **PLC-5** The defaults: `area` and `note` are empty, `tier` is 2, `location`, `rating` and
+  `photo` are `null`. A photo that is not a photo id (PLC-2) is `null`. An unknown cuisine is `other`. A tier that is not an integer from 1 to 4 is 2. A rating
   that is not an integer from 1 to 5 is `null`. A location that is not valid is `null`.
 - **PLC-6** The cuisines are the ids of `src/cuisines.js`, in order: `spanish`, `tapas`,
   `mexican`, `japanese`, `italian`, `pizza`, `burger`, `asian`, `indian`, `peruvian`,
   `mediterranean`, `vegetarian`, `cafe`, `dessert`, `other`. Each has an emoji and the text
   `cuisine.<id>`. An unknown id is shown as `other`.
-- **PLC-7** `editPlace` changes the name, cuisine, area, tier, location, rating and note of one
-  place, with the checks of PLC-4 and PLC-5. A field that is not given is kept. The id, favorite,
+- **PLC-7** `editPlace` changes the name, cuisine, area, tier, location, rating, note and photo of
+  one place, with the checks of PLC-4 and PLC-5. A field that is not given is kept; a `photo` of
+  `null` removes the photo. The id, favorite,
   dishes and created date never change.
 - **PLC-8** `deletePlace` removes one place. The toast offers **Undo** for 5 seconds.
 - **PLC-9** `toggleFavorite` flips `favorite` of one place.
@@ -86,13 +87,16 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   the text of the search, the filters of the device (PLC-32) and the location of the fresh fix
   (`currentFix`, LOC-7), or no position when there is none.
 - **PLC-21** A card starts with a media band: the emoji of the cuisine on `--tile-<n>`, a soft
-  tint of `--wheel-<n>` (n is the index of the cuisine in `CUISINES`, modulo 4, plus 1). On the
+  tint of `--wheel-<n>` (n is the index of the cuisine in `CUISINES`, modulo 4, plus 1). A place
+  whose photo is on the device shows the photo over the tint and the emoji (`object-fit: cover`);
+  the capsules stay on top. On the
   bottom of the band, the distance of LOC-6 (when a fresh fix and a location of the place are
   known) and the area, then the own rating with a star and the tier as `tier.<n>` (`€` to
   `€€€€`). The heart is on the band. Below the band: the name, the cuisine, and up to two star
   dishes in `sortDishes` order in a tray under `explore.mustOrder`. A place with a location has
   a route button, `place.routeNamed`, that opens `routeUrl` in a new tab. The detail and the
-  roulette keep the cuisine tile, which holds no text.
+  roulette keep the cuisine tile, which holds no text; the tile of the detail shows the photo
+  over the emoji, as the band does.
 - **PLC-22** The search above the cards filters them at each key, as PLC-17 says. It is not
   stored. With no place, the search hides and Explore shows `explore.emptyTitle`,
   `explore.empty` and **Add place**. With places and no match, it shows `explore.noMatch`.
@@ -106,7 +110,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   its note on one line and its price in EUR in the language of the screen
   (`Intl.NumberFormat`, so 1450 is `14,50 €` in Spanish and `€14.50` in English). With no dish it
   shows `place.noDishes`. **Back** and Escape close it.
-- **PLC-25** The place sheet has a name (80 characters), a cuisine (a select of `CUISINES`;
+- **PLC-25** The place sheet has first a photo (PLC-37), then a name (80 characters), a cuisine (a select of `CUISINES`;
   `other` for a new place), an area (60 characters), a tier (four segments, `€` to `€€€€`; 2 for a
   new place), a rating (five stars; a tap on the current rating clears it) and a note (280
   characters), with the location of PLC-28 before the note. **Save** runs `addPlace` or
@@ -116,7 +120,11 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-26** **Delete**, in the detail or behind a card, runs `deletePlace`. A card that shows
   closes first (`collapse`). The toast `toast.placeDeleted` offers **Undo** for 5 seconds.
 - **PLC-27** Export writes the places doc. Import reads a file through `normalizePlaces` and asks
-  `import.confirm` with the count `places.count` before it replaces the doc.
+  `import.confirm` with the count `places.count` before it replaces the doc. With a session it
+  asks `import.confirmMerge` and merges (`mergePlaces`): a place of the backup that is not in the
+  doc goes first, a place of both takes the fields of the backup and keeps its own dishes that the
+  backup lacks, and nothing is deleted, so the import queues no tombstone (SYN-5). The toast
+  offers **Undo** in both cases.
 - **PLC-28** The location field of the place sheet shows the location as `location.pair` (lat and
   lng to 5 decimals) or `location.none`. **Use my position** reads the position once (LOC-7) and
   puts it in the field; an error shows in the toast. **Clear** empties the field. The link field
@@ -160,6 +168,17 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   the chips, with **Go to the roulette**,
   which opens the Roulette section with the same filters. It hides with no place and while the
   `roulette` module is off.
+- **PLC-37** The photo field of the place sheet: with no photo, a dashed tile `place.photoAdd`
+  with `place.photoHint`, the label of a file input (`accept="image/jpeg,image/webp,image/*"`,
+  with no `capture`, so Android offers the camera and the gallery). With a photo: the photo, then
+  `place.photoReplace` (the same kind of input) and `place.photoRemove`. **Save** first shrinks a
+  picked picture (`shrinkPhoto`): the longest side to `PHOTO_SIDE` (1280 px), then WebP at
+  quality 0.8, 0.7 … 0.4, then JPEG at the same qualities, until the file is at most
+  `PHOTO_LIMIT` (307200 bytes); else `error.photoTooLarge`. A file that does not decode is
+  `error.photoUnreadable`. Both keep the sheet open. `storePhoto` keeps the file in the IndexedDB
+  database `pwa-foodie-photos` (store `photos`, keyed by the id), marks it for upload (store
+  `uploads`) and gives its id, the lowercase hex SHA-256 of the bytes (`isPhotoId`). **Delete all
+  data** deletes the database too (SET-2).
 
 ## Location
 

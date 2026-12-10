@@ -113,6 +113,9 @@
           <h2 class="list-group-head" data-i18n="settings.account"></h2>
           <div class="list-group">
             <div id="account-row" class="settings-row"><span id="account-email" class="settings-row-label"></span></div>
+            <div id="sync-row" class="settings-row" hidden><span class="settings-row-label" data-i18n="sync.last"></span><span id="sync-last" class="settings-row-value"></span></div>
+            <div id="sync-waiting-row" class="settings-row" hidden><span class="settings-row-label" data-i18n="sync.waiting"></span><span id="sync-waiting" class="settings-row-value"></span></div>
+            <div id="sync-refused-row" class="settings-row sync-refused" hidden><span class="settings-row-label" data-i18n="sync.refused"></span><span id="sync-refused" class="settings-row-value"></span></div>
             <button id="logout" class="settings-row" type="button"><span class="settings-row-label" data-i18n="account.logout"></span><span class="chevron" aria-hidden="true">›</span></button>
             <button id="account-login" class="settings-row" type="button"><span class="settings-row-label" data-i18n="account.signIn"></span><span class="chevron" aria-hidden="true">›</span></button>
           </div>
@@ -198,6 +201,12 @@
         <div class="sheet-grab"></div>
         <header class="sheet-head"><h2 id="place-sheet-title" class="sheet-title main"></h2><button id="place-close" class="button tonal" type="button" data-i18n="place.close"></button></header>
         <div class="sheet-body">
+          <fieldset class="place-group photo-group">
+            <legend class="field-label" data-i18n="place.photo"></legend>
+            <label id="place-photo-add" class="photo-add"><input id="place-photo-file" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*"><span class="photo-add-title" data-i18n="place.photoAdd"></span><span class="photo-add-hint" data-i18n="place.photoHint"></span></label>
+            <img id="place-photo-preview" class="photo-preview" alt="" hidden>
+            <div id="place-photo-actions" class="cluster photo-actions" hidden><label class="button tonal"><input id="place-photo-replace" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*"><span data-i18n="place.photoReplace"></span></label><button id="place-photo-remove" class="button outline danger" type="button"><svg class="icon small" aria-hidden="true"><use href="icons.svg#trash"/></svg><span data-i18n="place.photoRemove"></span></button></div>
+          </fieldset>
           <label class="field"><input id="place-name" class="input field-input" type="text" maxlength="80" required data-i18n-attr="placeholder:place.name"><span class="field-label" data-i18n="place.name"></span></label>
           <label class="field"><select id="place-cuisine" class="select field-input"></select><span class="field-label" data-i18n="place.cuisine"></span></label>
           <label class="field"><input id="place-area" class="input field-input" type="text" maxlength="60" data-i18n-attr="placeholder:place.area"><span class="field-label" data-i18n="place.area"></span></label>
@@ -317,6 +326,13 @@
         <p id="login-error" class="input-help danger" role="alert" hidden></p>
         <button id="login-offline" class="button accent" type="button" data-i18n="account.offline"></button>
       </div>
+      <div id="switch" class="account-page" hidden>
+        <img class="account-logo" src="./icons/logo.png" alt="">
+        <h2 id="switch-title" class="account-title" tabindex="-1" data-i18n="account.switch.title"></h2>
+        <p id="switch-text" class="account-text"></p>
+        <button id="switch-replace" class="button primary wide" type="button" data-i18n="account.switch.replace"></button>
+        <button id="switch-cancel" class="button accent" type="button" data-i18n="account.switch.cancel"></button>
+      </div>
       <div id="waiting" class="account-page" hidden>
         <svg class="icon account-wait" aria-hidden="true"><use href="icons.svg#refresh"/></svg>
         <h2 id="waiting-title" class="account-title" tabindex="-1" data-i18n="account.waiting.title"></h2>
@@ -341,6 +357,7 @@
           "#places": "./src/places.js",
           "#records": "./src/records.js",
           "#sync": "./src/sync.js",
+          "#photos": "./src/photos.js",
           "#dishes": "./src/dishes.js",
           "#filters": "./src/filters.js",
           "#roulette": "./src/roulette.js",
@@ -372,7 +389,8 @@
           "#ui/whatsnew": "./src/ui/whatsnew.js",
           "#ui/update": "./src/ui/update.js",
           "#ui/account": "./src/ui/account.js",
-          "#ui/sync": "./src/ui/sync.js"
+          "#ui/sync": "./src/ui/sync.js",
+          "#ui/photos": "./src/ui/photos.js"
         }
       }
     </script>

@@ -1,8 +1,8 @@
 # Sync
 
 The records that carry the places doc between the app and the foodie API. Its files are
-`src/records.js`, which the foodie API imports too, `src/sync.js` and `src/ui/sync.js`; its tests
-`tests/records.test.js` and `tests/sync.test.js`.
+`src/records.js`, which the foodie API imports too, `src/sync.js`, `src/ui/sync.js` and
+`src/ui/photos.js`; its tests `tests/records.test.js` and `tests/sync.test.js`.
 
 ## Records
 
@@ -30,7 +30,8 @@ The records that carry the places doc between the app and the foodie API. Its fi
   queues in `pwa-foodie.outbox` one change for each record that differs, with a new `changeId`.
   A removed place or dish is a tombstone, and a removed place tombstones its dishes. A device
   that is not bound queues nothing. A doc that the sync brings queues nothing.
-- **SYN-6** A sync pushes the outbox, at most 500 changes in one request. An `applied` or
+- **SYN-6** A sync pushes the outbox, at most 500 changes in one request. A `place` change that
+  names a photo still waiting for its upload (SYN-12) is not sent and stays in the outbox. An `applied` or
   `duplicate` change leaves the outbox; a `rejected` one leaves it for `pwa-foodie.rejected`,
   with its fields. Any other change, and a change queued during the request, stays.
 - **SYN-7** A sync then pulls every page after the cursor `pwa-foodie.since`. The new doc is the
@@ -43,3 +44,20 @@ The records that carry the places doc between the app and the foodie API. Its fi
 - **SYN-9** The app syncs at the start, at the `online` event, when the app comes back in view and
   2 s after the last local change, only online with an approved session on a sync host (ACC-11).
   One sync runs at a time; a trigger during a sync runs one more sync after it.
+- **SYN-10** An approved session of another user than the bound one (SYN-4 `different`) opens
+  the page **Another account** over the app: `account.switch.title`, `account.switch.text` with
+  the email of the session, **Replace the places** (`account.switch.replace`) and **Cancel and log
+  out** (`account.switch.cancel`). Nothing syncs while it is open. **Replace the places**
+  (`rebindUser`) deletes the local doc, the outbox, the cursor, the refused changes and the time
+  of the last sync, binds the device to the new user and syncs, which pulls every record of the
+  account. **Cancel and log out** logs out as ACC-8; the places and the binding stay.
+- **SYN-11** With a session, the group Account of Settings shows, under the email, **Last sync**
+  (`sync.last`, the time of the last sync that succeeded, `pwa-foodie.syncedAt`, as a relative
+  time), **Changes waiting to sync** (`sync.waiting`, the count of the outbox) and **Changes the
+  server refused** (`sync.refused`, the count of `pwa-foodie.rejected`, in the colour of danger).
+  Last sync shows once a sync has succeeded; a count row shows only when its count is not 0.
+- **SYN-12** Before the push, a sync sends each photo of the store `uploads` with
+  `PUT /v1/photos/<id>`; an upload that succeeds, or that the API refuses (413, 415, 422), leaves
+  the store; a 401, a server or a network error keeps it for the next sync. After the pull, it
+  fetches with `GET /v1/photos/<id>` each photo that the doc names and the device lacks. A photo
+  that is missing shows the emoji (PLC-21) until it comes. A photo on the device shows offline.

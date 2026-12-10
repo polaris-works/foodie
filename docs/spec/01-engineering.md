@@ -19,9 +19,10 @@
 | `src/filters.js` | The filters of places and dishes, the search, the order and the distance chip (PLC-15 to PLC-19, LOC-9) | `cuisines`, `geo`, `dishes` |
 | `src/roulette.js` | The candidates of the wheel, the draw, the landing angle and the colour of a segment (RUL-1 to RUL-9, RUL-11) | `filters`, `cuisines` |
 | `src/geo.js` | The location check, the read of a map link, distances and the route link (LOC-1 to LOC-6) | nothing |
-| `src/places.js` | Pure place operations, the places doc and its validation (PLC-1 to PLC-10) | `config`, `cuisines`, `geo` |
+| `src/places.js` | Pure place operations, the places doc and its validation, the merge of an import (PLC-1 to PLC-10, PLC-27) | `config`, `cuisines`, `geo`, `photos` |
+| `src/photos.js` | The id of a photo, its path in the foodie API, the photos that a doc names and the size limits (PLC-37) | nothing |
 | `src/records.js` | The sync records of places and dishes: the split, the join and the record check (SYN-1 to SYN-3); the foodie API imports it too | `places` |
-| `src/sync.js` | The outbox, the bound user, the push, the pull and the join of the sync (SYN-4 to SYN-8) | `config`, `storage`, `places`, `records`, `auth` |
+| `src/sync.js` | The outbox, the bound user, the push, the pull and the join of the sync, the change of user and the sync state (SYN-4 to SYN-8, SYN-10, SYN-11) | `config`, `storage`, `places`, `records`, `auth` |
 | `src/swipe.js` | The rule that settles the slide of a row (optional) | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
@@ -31,17 +32,18 @@
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
 | `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
-| `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
+| `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position`, `ui/photos` |
 | `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position` |
-| `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position` |
+| `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos` |
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |
 | `src/ui/roulette.js` | The Roulette section: the Places and Dishes switch, the chips, the wheel and its spin, the result card and the empty state (RUL-10 to RUL-15) | `roulette`, `places`, `geo`, `ui/context`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
-| `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `places`, `storage`, `i18n`, `modules`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account` |
+| `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `places`, `storage`, `i18n`, `modules`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |
-| `src/ui/account.js` | The account screens and the group Account of Settings (ACC-1 to ACC-11) | `auth`, `session`, `config`, `ui/context` |
-| `src/ui/sync.js` | The triggers of the sync (SYN-9) | `sync`, `session`, `config`, `auth`, `ui/context`, `ui/account` |
+| `src/ui/account.js` | The account screens, Another account and the group Account of Settings with the sync state (ACC-1 to ACC-11, SYN-10, SYN-11) | `auth`, `session`, `config`, `places`, `sync`, `ui/context` |
+| `src/ui/sync.js` | The triggers of the sync and the photos of a sync (SYN-9, SYN-12) | `sync`, `photos`, `session`, `config`, `auth`, `ui/context`, `ui/account`, `ui/photos` |
+| `src/ui/photos.js` | The photos on the device: the shrink, the IndexedDB store, the upload, the download and the blob URLs (PLC-37, SYN-12) | `config`, `photos`, `ui/context` |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules
@@ -78,8 +80,9 @@
 The doc keys are in [07-places.md](07-places.md). The device preferences are `pwa-foodie.lang`,
 `pwa-foodie.hand`, `pwa-foodie.theme`, `pwa-foodie.modules`, `pwa-foodie.filters` and `pwa-foodie.onboarded`. The account keeps `pwa-foodie.session` (ACC-5) and
 `pwa-foodie.offline` (ACC-10), and `pwa-foodie.oauth` in `sessionStorage` for the time of a Google redirect (ACC-4).
-The sync keeps `pwa-foodie.bound` (SYN-4), `pwa-foodie.outbox` (SYN-5), `pwa-foodie.rejected` (SYN-6) and
-`pwa-foodie.since` (SYN-7).
+The sync keeps `pwa-foodie.bound` (SYN-4), `pwa-foodie.outbox` (SYN-5), `pwa-foodie.rejected` (SYN-6),
+`pwa-foodie.since` (SYN-7) and `pwa-foodie.syncedAt` (SYN-11). The photos are in the IndexedDB database
+`pwa-foodie-photos` (PLC-37).
 
 ## Change guide
 
@@ -106,9 +109,10 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/filters.test.js` | The filters, the search, the order and the distance chip (PLC-15 to PLC-19, LOC-9) |
 | `tests/roulette.test.js` | The candidates, the draw, the landing angle and the segment colours (RUL-1 to RUL-9, RUL-11) |
 | `tests/geo.test.js` | The location check, the map link read, distances and fixes (LOC-1 to LOC-6) |
-| `tests/places.test.js` | The place operations and the validation of the doc (PLC-1 to PLC-10) |
+| `tests/places.test.js` | The place operations, the validation of the doc and the merge of an import (PLC-1 to PLC-10, PLC-27) |
+| `tests/photos.test.js` | The photo id, its path in the API, the photos of a doc and the size limits (PLC-37) |
 | `tests/records.test.js` | The split of a place into records, the join, the record check and the round trip (SYN-1 to SYN-3) |
-| `tests/sync.test.js` | The diff of two docs, the bound user, the push, the pull, the refresh and two devices (SYN-4 to SYN-8) |
+| `tests/sync.test.js` | The diff of two docs, the bound user, the push, the pull, the refresh, two devices, a place that waits for its photo, the merge import, the change of user and the sync state (SYN-4 to SYN-8, SYN-10, SYN-11) |
 | `tests/auth.test.js` | The sign-in hosts, the Google redirect, the code exchange, refresh, logout and the error types (ACC-3, ACC-4, ACC-6, ACC-11) |
 | `tests/session.test.js` | The session, the start route, the offline flag, the pending sign-in and the return URL (ACC-1, ACC-4, ACC-5, ACC-10) |
 | `tests/storage.test.js` | Load, save, the corrupt copy, export, import and the device preferences |

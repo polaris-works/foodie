@@ -1,6 +1,7 @@
 import { APP_SLUG } from '#config';
 import { cuisineOf } from '#cuisines';
 import { isLocation } from '#geo';
+import { isPhotoId } from '#photos';
 
 // The places doc: restaurants and their dishes, newest place first.
 export const PLACES_KEY = `${APP_SLUG}.places`;
@@ -14,9 +15,6 @@ const missing = (state) => ({ state, error: { key: 'error.placeMissing' } });
 const isObject = (value) => typeof value === 'object' && value !== null;
 const isText = (value) => typeof value === 'string' && value.trim() !== '';
 const inRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
-
-// A photo is named by the lowercase hex SHA-256 of its bytes.
-const PHOTO = /^[0-9a-f]{64}$/;
 
 const cleanLocation = (value) => (isLocation(value) ? { lat: value.lat, lng: value.lng } : null);
 const cleanTier = (value) => (inRange(value, 1, 4) ? value : DEFAULT_TIER);
@@ -46,6 +44,7 @@ const checkFields = (fields) => {
       location: cleanLocation(fields.location),
       rating: cleanRating(fields.rating),
       note,
+      photo: isPhotoId(fields.photo) ? fields.photo : null,
     },
   };
 };
@@ -55,16 +54,16 @@ export const findPlace = (state, id) => state.places.find((place) => place.id ==
 export const addPlace = (state, fields, id = crypto.randomUUID(), now = new Date()) => {
   const { clean, error } = checkFields(fields ?? {});
   if (error) return { state, error };
-  const place = { id, ...clean, favorite: false, photo: null, dishes: [], created: now.toISOString() };
+  const place = { id, ...clean, favorite: false, dishes: [], created: now.toISOString() };
   return { state: { ...state, places: [place, ...state.places] } };
 };
 
-// `fields` may hold only some of name, cuisine, area, tier, location, rating, note; the rest is kept.
+// `fields` may hold only some of name, cuisine, area, tier, location, rating, note, photo; the rest is kept.
 export const editPlace = (state, id, fields) => {
   const place = findPlace(state, id);
   if (!place) return missing(state);
   const merged = { ...place };
-  for (const key of ['name', 'cuisine', 'area', 'tier', 'location', 'rating', 'note']) {
+  for (const key of ['name', 'cuisine', 'area', 'tier', 'location', 'rating', 'note', 'photo']) {
     if (fields?.[key] !== undefined) merged[key] = fields[key];
   }
   const { clean, error } = checkFields(merged);
@@ -75,6 +74,21 @@ export const editPlace = (state, id, fields) => {
 export const deletePlace = (state, id) => {
   if (!findPlace(state, id)) return missing(state);
   return { state: { ...state, places: state.places.filter((place) => place.id !== id) } };
+};
+
+// PLC-27: an import while signed in adds the places of the backup and updates the ones it has. A
+// place of both keeps its local dishes that the backup lacks; nothing is deleted. New places go first.
+export const mergePlaces = (state, backup) => {
+  const incoming = new Map(backup.places.map((place) => [place.id, place]));
+  const merged = state.places.map((place) => {
+    const other = incoming.get(place.id);
+    if (!other) return place;
+    const dishes = new Map(other.dishes.map((dish) => [dish.id, dish]));
+    const own = new Set(place.dishes.map((dish) => dish.id));
+    return { ...other, dishes: [...place.dishes.map((dish) => dishes.get(dish.id) ?? dish), ...other.dishes.filter((dish) => !own.has(dish.id))] };
+  });
+  const added = backup.places.filter((place) => !findPlace(state, place.id));
+  return { state: { ...state, places: [...added, ...merged] } };
 };
 
 export const toggleFavorite = (state, id) => {
@@ -116,7 +130,7 @@ export const cleanPlace = (place) => ({
   favorite: place.favorite === true,
   rating: cleanRating(place.rating),
   note: text(place.note),
-  photo: PHOTO.test(place.photo) ? place.photo : null,
+  photo: isPhotoId(place.photo) ? place.photo : null,
   dishes: place.dishes.map(cleanDish),
   created: typeof place.created === 'string' ? place.created : new Date(0).toISOString(),
 });

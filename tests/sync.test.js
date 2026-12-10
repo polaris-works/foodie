@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { OUTBOX_KEY, SINCE_KEY, BOUND_KEY, REJECTED_KEY, diffChanges, queueChanges, bindUser, syncOnce } from '#sync';
+import {
+  OUTBOX_KEY, SINCE_KEY, BOUND_KEY, REJECTED_KEY, SYNCED_KEY, diffChanges, queueChanges, bindUser, boundUser, rebindUser, syncOnce, syncState,
+} from '#sync';
 import { toRecords } from '#records';
-import { PLACES_KEY } from '#places';
+import { PLACES_KEY, mergePlaces } from '#places';
 import { AuthError } from '#auth';
 
 const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: 350, star: false, rating: null, note: '', ...extra });
@@ -230,4 +232,58 @@ test('two devices that each add a dish to one place both keep both dishes', asyn
   docA = (await syncOnce({ fetch: api.fetch, storage: a, session: SESSION, doc: docA })).doc;
   assert.deepEqual(docA.places[0].dishes.map(({ id }) => id).sort(), ['dA', 'dB']);
   assert.deepEqual(docB.places[0].dishes.map(({ id }) => id).sort(), ['dA', 'dB']);
+});
+
+const PHOTO = 'c'.repeat(64);
+
+test('a place change that names an unuploaded photo stays in the outbox', async () => {
+  const api = server();
+  const storage = memory({ [BOUND_KEY]: 'u1' });
+  const doc = docOf(place('p1', { photo: PHOTO, dishes: [dish('d1')] }), place('p2'));
+  queueChanges(storage, docOf(), doc);
+  const result = await syncOnce({ fetch: api.fetch, storage, session: SESSION, doc, waiting: [PHOTO] });
+  assert.deepEqual(json(storage, OUTBOX_KEY).map(({ kind, key }) => `${kind}:${key}`), ['place:p1']);
+  assert.deepEqual([...api.records.keys()].sort(), ['dish:p1/d1', 'place:p2']);
+  // The change still queued keeps the place in the joined doc.
+  assert.equal(result.doc.places.find(({ id }) => id === 'p1').photo, PHOTO);
+  const after = await syncOnce({ fetch: api.fetch, storage, session: SESSION, doc: result.doc, waiting: [] });
+  assert.equal(after.pushed, 1);
+  assert.equal(api.records.get('place:p1').data.photo, PHOTO);
+});
+
+test('import while signed in queues no tombstone', () => {
+  const storage = memory({ [BOUND_KEY]: 'u1' });
+  const local = docOf(place('p1', { dishes: [dish('d1'), dish('d2')] }), place('p2'));
+  const backup = docOf(place('p3'), place('p1', { name: 'Renamed', dishes: [dish('d1', { price: 900 })] }));
+  const { state } = mergePlaces(local, backup);
+  queueChanges(storage, local, state);
+  const changes = json(storage, OUTBOX_KEY);
+  assert.deepEqual(changes.filter(({ deleted }) => deleted), []);
+  assert.deepEqual(changes.map(({ kind, key }) => `${kind}:${key}`).sort(), ['dish:p1/d1', 'place:p1', 'place:p3']);
+});
+
+test('a sync that succeeds keeps its time; syncState counts the outbox and the refused changes', async () => {
+  const api = server();
+  const storage = memory({ [BOUND_KEY]: 'u1' });
+  assert.deepEqual(syncState(storage), { last: null, waiting: 0, refused: 0 });
+  queueChanges(storage, docOf(), docOf(place('p1')));
+  assert.deepEqual(syncState(storage), { last: null, waiting: 1, refused: 0 });
+  const failing = async () => reply(503, {});
+  await assert.rejects(syncOnce({ fetch: failing, storage, session: SESSION, doc: docOf(place('p1')), now: () => 5 }));
+  assert.equal(storage.getItem(SYNCED_KEY), null);
+  storage.setItem(REJECTED_KEY, JSON.stringify([{ changeId: 'x' }]));
+  await syncOnce({ fetch: api.fetch, storage, session: SESSION, doc: docOf(place('p1')), now: () => 1765400000000 });
+  assert.deepEqual(syncState(storage), { last: 1765400000000, waiting: 0, refused: 1 });
+});
+
+test('rebindUser drops the places and the sync state of the former user and binds the new one', async () => {
+  const storage = memory({ [BOUND_KEY]: 'u1', [PLACES_KEY]: JSON.stringify(docOf(place('p1'))), [SINCE_KEY]: '7', [SYNCED_KEY]: '5' });
+  queueChanges(storage, docOf(), docOf(place('p1')));
+  storage.setItem(REJECTED_KEY, JSON.stringify([{ changeId: 'x' }]));
+  assert.equal(boundUser(storage), 'u1');
+  rebindUser(storage, 'u2');
+  assert.equal(boundUser(storage), 'u2');
+  assert.deepEqual(json(storage, PLACES_KEY), { version: 1, places: [] });
+  for (const key of [OUTBOX_KEY, SINCE_KEY, REJECTED_KEY, SYNCED_KEY]) assert.equal(storage.getItem(key), null, key);
+  assert.equal(bindUser(storage, 'u2'), 'same');
 });
