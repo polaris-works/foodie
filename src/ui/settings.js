@@ -42,7 +42,6 @@ const renderValues = () => {
 // Writes the fixed text of the page, then the text that a render builds.
 export const applyLanguage = () => {
   document.documentElement.lang = lang;
-  document.title = t('app.title');
   // The worker answers the manifest in this language (SW-13).
   const text = { type: 'manifest', lang, name: t('app.title'), description: t('app.description') };
   navigator.serviceWorker?.ready.then((registration) => registration.active?.postMessage(text)).catch(() => {});

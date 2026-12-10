@@ -10,6 +10,7 @@
 | `src/version.js` | Version rules and the update offer rule | nothing |
 | `src/whatsnew.js` | The parse of the release notes and the versions that a user has not seen | `version` |
 | `src/i18n.js` | The language choice and the translator | `locales/*` |
+| `src/router.js` | The route of each address and the fallback of a route that cannot show (NAV-3, NAV-4) | `sections` |
 | `src/sections.js` | The order of the sections and the rule of the slide between them | nothing |
 | `src/modules.js` | The modules that Settings turns off, and the visible sections | `sections` |
 | `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `modules`, `filters` |
@@ -31,7 +32,7 @@
 | `src/ui/motion.js` | Row collapse animation: a deleted card or dish closes before it leaves | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
-| `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
+| `src/ui/nav.js` | The navigation, the routes and their history, the change and the slide of a section | `router`, `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
 | `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position`, `ui/photos` |
 | `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position` |
 | `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos` |
@@ -120,6 +121,7 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/swipe.test.js` | The settle rule of a row slide |
 | `tests/sw.test.js` | The manifest text that the worker puts in place (SW-13) |
 | `tests/sections.test.js` | The slide between sections |
+| `tests/router.test.js` | The parse, the format and the fallback of a route (NAV-3, NAV-4) |
 | `tests/modules.test.js` | The visible sections and the switch of a module |
 | `tests/particles.test.js` | The particles of a picture and their place in time |
 | `tests/onboarding.test.js` | The show rule and the page steps of the walkthrough |

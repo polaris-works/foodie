@@ -1,4 +1,4 @@
-import { $, ui, storage, t, setRender, render, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
+import { $, ui, storage, t, setRender, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav } from '#ui/nav';
 import { bind as bindExplore, renderExplore } from '#ui/explore';
 import { bind as bindPlace, renderPlace, closeSheet } from '#ui/place';
@@ -20,9 +20,13 @@ if (oauth) history.replaceState(history.state, '', clean);
 
 const renderAll = () => {
   renderNav();
-  $('title').textContent = t(`nav.${ui.view}`);
+  const heading = t(ui.view === 'not-found' ? 'notFound.title' : `nav.${ui.view}`);
+  $('title').textContent = heading;
+  $('not-found').hidden = ui.view !== 'not-found';
   renderExplore();
   renderPlace();
+  // The tab and the history list name the view, or the open place (NAV-5).
+  document.title = `${ui.placeId === null ? heading : $('place-title').textContent} - ${t('app.title')}`;
   renderFilterSheet();
   renderRoulette();
   $('settings').hidden = ui.view !== 'settings';
@@ -75,10 +79,7 @@ document.addEventListener('keydown', (event) => {
   if (ui.sheet === 'filter') closeFilterSheet();
   else if (ui.sheet === 'cuisine') closeCuisineSheet();
   else if (ui.sheet !== null) closeSheet();
-  else if (ui.placeId !== null) {
-    ui.placeId = null;
-    render();
-  }
+  else if (ui.placeId !== null) history.back();
 });
 
 $('toast-action').addEventListener('click', () => {

@@ -45,6 +45,7 @@ const SHELL = [
   './src/filters.js',
   './src/roulette.js',
   './src/install.js',
+  './src/router.js',
   './src/sections.js',
   './src/modules.js',
   './src/storage.js',

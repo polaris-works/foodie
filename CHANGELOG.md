@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Hash router (NAV-3 to NAV-5): `src/router.js` (`parseRoute`, `formatRoute`, `routeFor`); `src/ui/nav.js`
+  `go` pushes or replaces the entry, popstate renders from the hash, a deep link keeps `#/explore` under it.
+  Nav items are `<a href="#/…">`; `document.title` follows the route; focus moves to `#title` or the closed
+  place card. The `not-found` view (`notFound.*` keys).
 - Cooking styles in Settings (SET-1, SET-3): the group lists the styles inline, with the hint `cuisine.empty`
   when there is none, and Add. The style sheet (`cuisine-sheet` in `index.html`, `src/ui/settings.js`) has the name,
   a grid of 45 food emoji and a free emoji field; PLC-39 errors show under their field. Delete has Undo for 5 s.

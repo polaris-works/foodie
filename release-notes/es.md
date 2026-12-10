@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Cada sección y cada sitio tiene su propia dirección: el botón Atrás del móvil vuelve por las secciones y los sitios que abriste, y un enlace a un sitio lo abre. Una dirección desconocida muestra **Página no encontrada** con un botón a Explorar.
 - Crea tus propios estilos de cocina, como Brunch o Food trucks, en **Ajustes › Estilos de cocina**: dale a cada uno un nombre y un emoji, y después cámbialo o bórralo (con Deshacer). Tus estilos salen primero al elegir la cocina de un sitio, y en las tarjetas y la ruleta.
 - Al elegir la cocina de un sitio o filtrar por cocina, las opciones van en grupos: **Mis estilos**, **Cocinas del mundo**, **Platos**, **Dietas** y **Desayunos y caprichos**, con **Otra** al final.
 - Un sitio puede tener una foto: añádela desde la cámara o la galería en la ficha del sitio, y después cámbiala o quítala. Se ve en la tarjeta y en el detalle, y se sincroniza con tus sitios. **Ajustes › Cuenta** muestra la última sincronización y los cambios pendientes o que el servidor rechazó. Si inicias sesión con otra cuenta en este dispositivo, eliges sustituir los sitios o cerrar sesión. Importar con la sesión iniciada añade los sitios de la copia y no borra nada.

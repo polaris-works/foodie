@@ -7,17 +7,14 @@ import { CUISINES, cuisineOf, cuisineName } from '#cuisines';
 import { routeUrl } from '#geo';
 import { wheelOf, distanceText, markFavorite, flipFavorite, removePlace, openPlaceSheet } from '#ui/place';
 import { renderChips, refreshFix } from '#ui/filters';
-import { setView } from '#ui/nav';
+import { go } from '#ui/nav';
 import { currentFix } from '#ui/position';
 import { photoSrc } from '#ui/photos';
 
 // The star dishes that a card names.
 const CARD_DISHES = 2;
 
-const openDetail = (id) => {
-  ui.placeId = id;
-  render();
-};
+const openDetail = (id) => go({ view: 'explore', placeId: id });
 
 const moveBody = (body, x) => {
   body.style.transform = x ? `translateX(${x}px)` : '';
@@ -153,7 +150,7 @@ export const renderExplore = () => {
 export const bind = () => {
   $('fab').addEventListener('click', () => openPlaceSheet());
   $('explore-add').addEventListener('click', () => openPlaceSheet());
-  $('explore-spin').addEventListener('click', () => setView('roulette'));
+  $('explore-spin').addEventListener('click', () => go({ view: 'roulette', placeId: null }));
   $('explore-query').addEventListener('input', (event) => {
     ui.query = event.target.value;
     render();

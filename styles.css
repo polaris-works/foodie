@@ -1596,4 +1596,9 @@
     border-color: var(--text);
     background: color-mix(in srgb, var(--text) 8%, transparent);
   }
+
+  /* The nav items are links to their routes (NAV-3). */
+  a.nav-item {
+    text-decoration: none;
+  }
 }

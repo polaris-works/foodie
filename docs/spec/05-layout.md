@@ -20,6 +20,22 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
   a row and of a field, goes to the next section (slide left) or the previous one (slide right).
   It stops at the first and the last section. The content comes in from its side.
+- **NAV-3** Each view has its own address (`src/router.js`): `#/explore`, `#/roulette`,
+  `#/settings`, and `#/place/<id>` for the detail of a place in Explore, with the id URL-encoded.
+  An empty hash is `#/explore`. Any other address, or an id that does not decode, shows the
+  `not-found` view: the heading `notFound.title`, the text `notFound.text` and the primary button
+  `notFound.go`, which goes to Explore. No navigation item is current there. The navigation items
+  are links to their addresses.
+- **NAV-4** A change of section, and the open of a place, adds a history entry. Back and Forward
+  show the route of their entry and add none; the Back button of the detail and Escape on it are
+  the Back of the browser. An address that opens on another route keeps `#/explore` under it, so
+  that Back from it stays in the app. A section that is off goes to the first one that is on
+  (MOD-1), and a place that is not in the doc closes its detail; each replaces its entry and adds
+  none.
+- **NAV-5** The title of the document is the heading of the view, or the name of the open place,
+  then ` - ` and `app.title`. After a change of route the focus goes to the heading of the header;
+  when a detail closes it goes to the card of that place. The first view at the start moves no
+  focus.
 
 ## Modules
 

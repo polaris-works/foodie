@@ -4,7 +4,7 @@ import { routeUrl, distanceKm } from '#geo';
 import { $, el, ui, state, filters, t, render } from '#ui/context';
 import { tile, metaOf, facts, price, openPlace } from '#ui/place';
 import { renderChips, refreshFix } from '#ui/filters';
-import { setView } from '#ui/nav';
+import { go } from '#ui/nav';
 import { currentFix } from '#ui/position';
 
 // The Roulette section (RUL-10 to RUL-15): the Places and Dishes switch, the chips, the wheel, the
@@ -197,5 +197,5 @@ export const bind = () => {
   $('roulette-open').addEventListener('click', () => {
     if (result) openPlace(result.placeId);
   });
-  $('roulette-explore').addEventListener('click', () => setView('explore'));
+  $('roulette-explore').addEventListener('click', () => go({ view: 'explore', placeId: null }));
 };

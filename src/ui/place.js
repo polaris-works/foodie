@@ -6,7 +6,7 @@ import { bindSheetDrag } from '#ds/sheet';
 import { $, el, ui, state, t, lang, apply, render } from '#ui/context';
 import { icon } from '#ui/controls';
 import { collapse } from '#ui/motion';
-import { setView } from '#ui/nav';
+import { go } from '#ui/nav';
 import { readPosition, currentFix } from '#ui/position';
 import { shrinkPhoto, storePhoto, photoSrc } from '#ui/photos';
 
@@ -74,7 +74,6 @@ export const removePlace = (id) => {
   if (!place) return;
   collapse(shownRow('place-list', id), () => {
     if (!findPlace(state, id)) return;
-    if (ui.placeId === id) ui.placeId = null;
     apply(deletePlace(state, id), { undoText: t('toast.placeDeleted', { name: place.name }) });
   });
 };
@@ -121,11 +120,7 @@ const pairText = (location) =>
     : t('location.none');
 
 // Opens the detail of a place in Explore, from any section.
-export const openPlace = (id) => {
-  setView('explore');
-  ui.placeId = id;
-  render();
-};
+export const openPlace = (id) => go({ view: 'explore', placeId: id });
 
 const setPreview = (file) => {
   if (draft.preview) URL.revokeObjectURL(draft.preview);
@@ -311,10 +306,8 @@ export const bind = () => {
   $('place-veil').addEventListener('click', closePlaceSheet);
   $('place-close').addEventListener('click', closePlaceSheet);
   bindSheetDrag($('place-sheet'), { close: closePlaceSheet });
-  $('place-back').addEventListener('click', () => {
-    ui.placeId = null;
-    render();
-  });
+  // The detail has an entry of its own under Explore, so its Back is the Back of the browser (NAV-4).
+  $('place-back').addEventListener('click', () => history.back());
   $('place-fav').addEventListener('click', () => flipFavorite(ui.placeId));
   $('place-edit').addEventListener('click', () => openPlaceSheet(ui.placeId));
   $('place-delete').addEventListener('click', () => removePlace(ui.placeId));

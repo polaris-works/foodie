@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- Each section and each place has its own address: the Back button of your phone goes back through the sections and places you opened, and a link to a place opens it. An unknown address shows **Page not found** with a button to Explore.
 - Make your own cooking styles, such as Brunch or Food trucks, in **Settings › Cooking styles**: give each one a name and an emoji, then rename, change or delete it (with Undo). Your styles show first when you pick the cuisine of a place, and on the cards and the roulette.
 - When you pick the cuisine of a place or filter by cuisine, the choices are in groups: **My styles**, **Cuisines of the world**, **Dishes**, **Diets** and **Breakfast and treats**, with **Other** last.
 - A place can have a photo: add it from the camera or the gallery in the place sheet, then replace or remove it. It shows on the card and in the detail, and it syncs with your places. **Settings › Account** shows the last sync and the changes that wait or that the server refused. Signed in as another account on this device, you choose to replace the places or to log out. An import while signed in adds the places of the backup and deletes nothing.

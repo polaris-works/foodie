@@ -168,7 +168,7 @@ test('the Roulette section has an empty state that goes to Explore (RUL-13)', ()
 });
 
 test('the navigation has one item for each section, in the order of SECTIONS (NAV-1)', () => {
-  const items = [...body.matchAll(/<button class="nav-item" type="button" data-view="([^"]+)">/g)].map(([, view]) => view);
+  const items = [...body.matchAll(/<a class="nav-item" href="#\/([^"]+)" data-view="\1">/g)].map(([, view]) => view);
   assert.deepEqual(items, SECTIONS);
 });
 

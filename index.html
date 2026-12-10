@@ -15,7 +15,7 @@
   <body>
     <header class="app-header">
       <div class="app-header-text">
-        <h1 id="title" class="app-header-title"></h1>
+        <h1 id="title" class="app-header-title" tabindex="-1"></h1>
         <p id="subtitle" class="app-header-subtitle"></p>
       </div>
     </header>
@@ -169,23 +169,30 @@
           <button id="update" class="button accent" type="button" hidden><span data-i18n="settings.update"></span></button>
         </footer>
       </section>
+
+      <section id="not-found" hidden>
+        <div class="empty-state">
+          <p data-i18n="notFound.text"></p>
+          <button id="not-found-go" class="button primary" type="button" data-i18n="notFound.go"></button>
+        </div>
+      </section>
     </main>
 
     <button id="fab" class="fab" type="button" data-i18n-attr="aria-label:explore.add">+</button>
 
     <nav class="nav-bar" data-i18n-attr="aria-label:nav.label">
-      <button class="nav-item" type="button" data-view="explore">
+      <a class="nav-item" href="#/explore" data-view="explore">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#compass"/></svg>
         <span data-i18n="nav.explore"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="roulette">
+      </a>
+      <a class="nav-item" href="#/roulette" data-view="roulette">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#wheel"/></svg>
         <span data-i18n="nav.roulette"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="settings">
+      </a>
+      <a class="nav-item" href="#/settings" data-view="settings">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg>
         <span data-i18n="nav.settings"></span>
-      </button>
+      </a>
     </nav>
 
     <div id="whatsnew-sheet" class="sheet-layer" hidden>
@@ -382,6 +389,7 @@
           "#dishes": "./src/dishes.js",
           "#filters": "./src/filters.js",
           "#roulette": "./src/roulette.js",
+          "#router": "./src/router.js",
           "#install": "./src/install.js",
           "#sections": "./src/sections.js",
           "#modules": "./src/modules.js",
