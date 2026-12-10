@@ -1,15 +1,15 @@
 import { $, ui, storage, t, setRender, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav } from '#ui/nav';
 import { bind as bindExplore, renderExplore } from '#ui/explore';
-import { bind as bindPlace, renderPlace, closeSheet } from '#ui/place';
-import { bind as bindFilters, renderFilterSheet, closeFilterSheet } from '#ui/filters';
+import { bind as bindPlace, renderPlace } from '#ui/place';
+import { bind as bindFilters, renderFilterSheet } from '#ui/filters';
 import { bind as bindRoulette, renderRoulette } from '#ui/roulette';
-import { bind as bindSettings, applyLanguage, renderCuisines, closeCuisineSheet } from '#ui/settings';
+import { bind as bindSettings, applyLanguage, renderCuisines } from '#ui/settings';
 import { bind as bindInstall, renderInstall } from '#ui/install';
 import { readVersion, renderVersion, offerUpdate } from '#ui/update';
 import { bind as bindOnboarding, closeOnboarding, turnOnboarding } from '#ui/onboarding';
-import { bind as bindWhatsNew, startWhatsNew, isWhatsNewOpen, closeWhatsNew } from '#ui/whatsnew';
-import { bind as bindAccount, renderAccount, startAccount, goOnline, isAccountOpen, closeAccount } from '#ui/account';
+import { bind as bindWhatsNew, startWhatsNew } from '#ui/whatsnew';
+import { bind as bindAccount, renderAccount, startAccount, goOnline, isAccountOpen } from '#ui/account';
 import { bind as bindSync, syncNow } from '#ui/sync';
 import { readOAuthReturn } from '#session';
 
@@ -60,26 +60,15 @@ document.addEventListener(
 );
 
 document.addEventListener('keydown', (event) => {
-  // The account screens cover the app, the walkthrough too. Only Sign in over an open app closes (ACC-2).
-  if (isAccountOpen()) {
-    if (event.key === 'Escape') closeAccount();
-    return;
-  }
+  // A modal layer answers its own keys first (LYR-1). The account screens cover the walkthrough too.
+  if (isAccountOpen()) return;
   if (ui.onboarding !== null) {
     if (event.key === 'Escape') closeOnboarding();
     else if (event.key === 'ArrowRight') turnOnboarding(1);
     else if (event.key === 'ArrowLeft') turnOnboarding(-1);
     return;
   }
-  if (event.key !== 'Escape') return;
-  if (isWhatsNewOpen()) {
-    closeWhatsNew();
-    return;
-  }
-  if (ui.sheet === 'filter') closeFilterSheet();
-  else if (ui.sheet === 'cuisine') closeCuisineSheet();
-  else if (ui.sheet !== null) closeSheet();
-  else if (ui.placeId !== null) history.back();
+  if (event.key === 'Escape' && ui.placeId !== null) history.back();
 });
 
 $('toast-action').addEventListener('click', () => {

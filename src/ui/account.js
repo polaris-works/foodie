@@ -7,6 +7,7 @@ import { canSignIn } from '#config';
 import { emptyPlaces } from '#places';
 import { boundUser, rebindUser, syncState } from '#sync';
 import { $, storage, t, lang, commit, showToast } from '#ui/context';
+import { openLayer, closeLayer } from '#ui/layer';
 
 const SCREENS = ['login', 'waiting', 'switch'];
 // The largest unit first: the time of the last sync as "2 min ago".
@@ -78,8 +79,8 @@ const show = (name) => {
   for (const id of SCREENS) $(id).hidden = id !== name;
   if (name) {
     $('auth').setAttribute('aria-labelledby', `${name}-title`);
-    $(`${name}-title`).focus();
-  }
+    openLayer($('auth'), { close: closeAccount, focus: $(`${name}-title`) });
+  } else closeLayer($('auth'));
   renderAccount();
 };
 

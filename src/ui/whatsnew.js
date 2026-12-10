@@ -4,6 +4,7 @@ import { intlTag } from '#i18n';
 import { loadSeen, saveSeen } from '#storage';
 import { bindSheetDrag } from '#ds/sheet';
 import { $, el, storage, ui, t, lang } from '#ui/context';
+import { openLayer, closeLayer } from '#ui/layer';
 
 // The release notes of the language of the screen, or of English when that file cannot be read
 // (VER-19). Null when neither can.
@@ -42,17 +43,14 @@ let onClose = null;
 export const openWhatsNew = (entries, { done = null } = {}) => {
   onClose = done;
   $('whatsnew-body').replaceChildren(...entries.map(entryNode));
-  $('whatsnew-sheet').hidden = false;
-  $('whatsnew-close').focus();
+  openLayer($('whatsnew-sheet'), { close: closeWhatsNew, focus: $('whatsnew-close') });
 };
 
-export const isWhatsNewOpen = () => !$('whatsnew-sheet').hidden;
-
 export const closeWhatsNew = () => {
+  closeLayer($('whatsnew-sheet'));
   $('whatsnew-sheet').hidden = true;
   onClose?.();
   onClose = null;
-  if (ui.view === 'settings') $('show-whatsnew').focus();
 };
 
 // At a start: the notes of the versions after the seen one, once (VER-21). A storage that cannot

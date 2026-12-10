@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Modal layers (LYR-1): `src/ui/layer.js` (`openLayer`, `closeLayer`) for the place, dish, filter and style
+  sheets, What's new and the account screens. The rest of the page is `inert`, Tab wraps inside the layer, Escape
+  and Back close the top layer (an entry `{ sheet: true }` per open layer), and the focus goes back to the
+  trigger or `#title`. The sheet branches of the `keydown` of `src/app.js` are gone.
 - Hash router (NAV-3 to NAV-5): `src/router.js` (`parseRoute`, `formatRoute`, `routeFor`); `src/ui/nav.js`
   `go` pushes or replaces the entry, popstate renders from the hash, a deep link keeps `#/explore` under it.
   Nav items are `<a href="#/…">`; `document.title` follows the route; focus moves to `#title` or the closed

@@ -31,6 +31,7 @@ import { runUpdate } from '#ui/update';
 import { renderOnboarding } from '#ui/onboarding';
 import { signedIn } from '#ui/account';
 import { dropPhotos } from '#ui/photos';
+import { openLayer, closeLayer } from '#ui/layer';
 
 // The value of a row of Preferences is the text of the option that its select has.
 const renderValues = () => {
@@ -126,14 +127,15 @@ export const openCuisineSheet = (id = null) => {
   $('cuisine-emoji').value = style?.emoji ?? '';
   markEmoji();
   showStyleError(null);
+  openLayer($('cuisine-sheet'), { close: closeCuisineSheet, focus: $('cuisine-name') });
   render();
-  $('cuisine-name').focus();
 };
 
 export const closeCuisineSheet = () => {
   ui.sheet = null;
   styleId = null;
   render();
+  closeLayer($('cuisine-sheet'));
 };
 
 const saveStyle = () => {

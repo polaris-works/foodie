@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Con una ficha abierta, el botón Atrás del móvil cierra la ficha y sigues donde estabas. Con teclado, Tab se queda dentro de la ficha, y al cerrarla vuelves al botón que la abrió.
 - Cada sección y cada sitio tiene su propia dirección: el botón Atrás del móvil vuelve por las secciones y los sitios que abriste, y un enlace a un sitio lo abre. Una dirección desconocida muestra **Página no encontrada** con un botón a Explorar.
 - Crea tus propios estilos de cocina, como Brunch o Food trucks, en **Ajustes › Estilos de cocina**: dale a cada uno un nombre y un emoji, y después cámbialo o bórralo (con Deshacer). Tus estilos salen primero al elegir la cocina de un sitio, y en las tarjetas y la ruleta.
 - Al elegir la cocina de un sitio o filtrar por cocina, las opciones van en grupos: **Mis estilos**, **Cocinas del mundo**, **Platos**, **Dietas** y **Desayunos y caprichos**, con **Otra** al final.

@@ -9,6 +9,7 @@ import { collapse } from '#ui/motion';
 import { go } from '#ui/nav';
 import { readPosition, currentFix } from '#ui/position';
 import { shrinkPhoto, storePhoto, photoSrc } from '#ui/photos';
+import { openLayer, closeLayer } from '#ui/layer';
 
 // The decimals of a location as the sheet shows it: about 1 m.
 const PAIR_DIGITS = 5;
@@ -149,8 +150,9 @@ export const openPlaceSheet = (id = null) => {
   $('location-link').value = '';
   setPreview(null);
   Object.assign(draft, { tier: place?.tier ?? DEFAULT_TIER, rating: place?.rating ?? null, location: place?.location ?? null, photo: place?.photo ?? null, file: null });
+  // Before the render, which hides the add button: the open keeps it as the control to go back to.
+  openLayer($('place-sheet'), { close: closePlaceSheet, focus: $('place-name') });
   render();
-  $('place-name').focus();
 };
 
 export const closePlaceSheet = () => {
@@ -158,6 +160,8 @@ export const closePlaceSheet = () => {
   ui.sheet = null;
   ui.editing = null;
   render();
+  // After the render: the add button shows again only then.
+  closeLayer($('place-sheet'));
 };
 
 // Opens the dish sheet of the open place: a new dish, or the dish `dishId` to edit (PLC-30).
@@ -174,20 +178,15 @@ export const openDishSheet = (dishId = null) => {
   $('dish-note').value = dish?.note ?? '';
   $('dish-delete').hidden = !dish;
   dishDraft.rating = dish?.rating ?? null;
+  openLayer($('dish-sheet'), { close: closeDishSheet, focus: $('dish-name') });
   render();
-  $('dish-name').focus();
 };
 
 export const closeDishSheet = () => {
   ui.sheet = null;
   ui.dishId = null;
   render();
-};
-
-// Closes the open sheet of a place or a dish with no save: Escape.
-export const closeSheet = () => {
-  if (ui.sheet === 'dish') closeDishSheet();
-  else if (ui.sheet === 'place') closePlaceSheet();
+  closeLayer($('dish-sheet'));
 };
 
 // Deletes the dish of the sheet, with Undo in the toast (PLC-31). Its row closes first.
@@ -279,6 +278,7 @@ export const renderPlace = () => {
   if (!place && ui.sheet === 'dish') {
     ui.sheet = null;
     ui.dishId = null;
+    closeLayer($('dish-sheet'));
   }
   // The pane shows the detail alone below 840px, and beside the list from 840px (LAY-3).
   if (place) $('explore').dataset.detail = '';

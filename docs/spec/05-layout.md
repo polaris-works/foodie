@@ -37,6 +37,16 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
   when a detail closes it goes to the card of that place. The first view at the start moves no
   focus.
 
+## Modal layers
+
+- **LYR-1** The place, dish, filter and cooking style sheets, What's new and the account screens
+  are modal layers (`src/ui/layer.js`). While one is open, the skip link, the header, the content,
+  the add button, the navigation and the toast are `inert`. Tab and Shift+Tab stay inside the
+  layer, and its first field or its close button has the focus. The open adds a history entry
+  with the same address: Back closes the layer and the view stays. Escape closes the top layer.
+  An account screen that must stay keeps its entry. On close the focus goes back to the control
+  that opened the layer, or to the heading of the header when that control is gone.
+
 ## Modules
 
 - **MOD-1** `MODULES` lists the parts that Settings turns off: `roulette`, which shows the

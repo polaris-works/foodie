@@ -32,6 +32,7 @@ const SHELL = [
   './src/ui/account.js',
   './src/ui/sync.js',
   './src/ui/photos.js',
+  './src/ui/layer.js',
   './src/swipe.js',
   './src/particles.js',
   './src/onboarding.js',

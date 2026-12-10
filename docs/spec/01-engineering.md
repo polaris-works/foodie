@@ -34,17 +34,18 @@
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
 | `src/ui/nav.js` | The navigation, the routes and their history, the change and the slide of a section | `router`, `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
 | `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position`, `ui/photos` |
-| `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position` |
-| `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos` |
+| `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position`, `ui/layer` |
+| `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos`, `ui/layer` |
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |
 | `src/ui/roulette.js` | The Roulette section: the Places and Dishes switch, the chips, the wheel and its spin, the result card and the empty state (RUL-10 to RUL-15) | `roulette`, `places`, `geo`, `ui/context`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
-| `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), and the text of the page in its language | `places`, `cuisines`, `storage`, `i18n`, `modules`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos` |
+| `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), and the text of the page in its language | `places`, `cuisines`, `storage`, `i18n`, `modules`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos`, `ui/layer` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
-| `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context` |
-| `src/ui/account.js` | The account screens, Another account and the group Account of Settings with the sync state (ACC-1 to ACC-11, SYN-10, SYN-11) | `auth`, `session`, `config`, `places`, `sync`, `ui/context` |
+| `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context`, `ui/layer` |
+| `src/ui/account.js` | The account screens, Another account and the group Account of Settings with the sync state (ACC-1 to ACC-11, SYN-10, SYN-11) | `auth`, `session`, `config`, `places`, `sync`, `ui/context`, `ui/layer` |
 | `src/ui/sync.js` | The triggers of the sync and the photos of a sync (SYN-9, SYN-12) | `sync`, `photos`, `session`, `config`, `auth`, `ui/context`, `ui/account`, `ui/photos` |
 | `src/ui/photos.js` | The photos on the device: the shrink, the IndexedDB store, the upload, the download and the blob URLs (PLC-37, SYN-12) | `config`, `photos`, `ui/context` |
+| `src/ui/layer.js` | The modal layers: inert, the focus trap, Escape, Back and the return of the focus (LYR-1) | `ui/context` |
 | `src/app.js` | Wires the views, the global keys, the service worker and the update check | all of the above |
 
 ## Code rules

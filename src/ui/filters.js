@@ -6,6 +6,7 @@ import { $, el, ui, t, state, filters, setFilters, apply, render } from '#ui/con
 import { icon } from '#ui/controls';
 import { price, priceInput } from '#ui/place';
 import { readPosition, currentFix, silentFix } from '#ui/position';
+import { openLayer, closeLayer } from '#ui/layer';
 
 // The filter chips of Explore and the roulette, and the filter sheet that a chip opens (PLC-32 to
 // PLC-36). The chips of both sections share the filters of ui/context.js.
@@ -113,14 +114,15 @@ export const openFilterSheet = (name) => {
   $('filter-sheet-title').textContent = t(`filter.${name}`);
   if (name === 'maxPrice') $('filter-max-input').value = filters.maxPrice === null ? '' : priceInput(filters.maxPrice);
   render();
-  if (name === 'maxPrice') $('filter-max-input').focus();
-  else $('filter-close').focus();
+  openLayer($('filter-sheet'), { close: closeFilterSheet, focus: $(name === 'maxPrice' ? 'filter-max-input' : 'filter-close') });
 };
 
 export const closeFilterSheet = () => {
   if (ui.sheet !== 'filter') return;
   ui.sheet = null;
   ui.filter = null;
+  // Before the render: the chip that has the focus back keeps it through the render of the chips.
+  closeLayer($('filter-sheet'));
   render();
 };
 
