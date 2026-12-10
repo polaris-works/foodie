@@ -4,6 +4,8 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Skip link and 404 (NAV-6): `a.skip-link` (`app.skip`) is the first element of `body` and focuses
+  `main#main` without touching the hash. `404.html` sends an unknown path on GitHub Pages to `#/not-found`.
 - Modal layers (LYR-1): `src/ui/layer.js` (`openLayer`, `closeLayer`) for the place, dish, filter and style
   sheets, What's new and the account screens. The rest of the page is `inert`, Tab wraps inside the layer, Escape
   and Back close the top layer (an entry `{ sheet: true }` per open layer), and the focus goes back to the

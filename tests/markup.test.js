@@ -231,3 +231,8 @@ test('Settings has the Account group: the email and Log out, or Sign in with Goo
 test('Backup ends with Delete all data, a danger row with no chevron (SET-2)', () => {
   assert.match(body, /<button id="import" class="settings-row" type="button">.*?<\/button>\s*<button id="reset" class="settings-row danger" type="button"><span class="settings-row-label" data-i18n="settings.reset"><\/span><\/button>\s*<\/div>/);
 });
+
+test('a skip link to main is the first element of the body (UX NAV-13)', () => {
+  assert.match(body, /^<body>\s*<a class="skip-link" href="#main"[^>]*>/);
+  assert.match(body, /<main id="main">/);
+});

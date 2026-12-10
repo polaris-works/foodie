@@ -70,6 +70,12 @@ export const bind = () => {
     if (event.animationName === 'enter') scroller.classList.remove('enter-next', 'enter-previous');
   });
   $('not-found-go').addEventListener('click', () => go({ view: 'explore', placeId: null }));
+  // `#main` is no route: the skip link moves the focus and leaves the hash alone (UX NAV-13).
+  document.querySelector('.skip-link').addEventListener('click', (event) => {
+    event.preventDefault();
+    scroller.tabIndex = -1;
+    scroller.focus();
+  });
   // The nav items are links to their routes: the browser adds the entry, popstate shows it.
   // Back and Forward show the route of their entry and add none.
   window.addEventListener('popstate', () => {

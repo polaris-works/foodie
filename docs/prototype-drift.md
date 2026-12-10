@@ -33,13 +33,6 @@ means approved design that is not in the app yet.
 - **What changed:** the place and dish forms are `novalidate`; an empty name shows "Enter a name", a bad price "Enter a price like 12.50" and a bad map link "Paste a Google Maps link or a pair like 40.4, -3.7" under the field, with `aria-invalid` and `aria-describedby`. The search, the map link and the max price get a visible `field-label` above the input (UX FORM-2, FORM-3, FORM-4; decision D2).
 - **Also needs:** spec in `07-places.md`, locale keys for each label and error, focus on the first invalid field. Port: plan task 13 (C5).
 
-## every page · shell — skip link and not-found view
-
-- **Prototype:** 4ca5e94, `prototype/explore.html:13`, `prototype/not-found.html`
-- **Live:** `index.html`, `styles.css`, `src/ui/nav.js`, a new `404.html`
-- **What changed:** a "Skip to content" link is the first element of `body`, visible on focus only, and targets `main#main`; it is inert while a sheet is open (3ec4b73). An unknown route shows "Page not found" in the app shell with "Check the address, or go to one of the sections." and a primary "Go to Explore" (UX NAV-13, NAV-8, NAV-9).
-- **Also needs:** markup test, locale keys, the `not-found` route of the router (task 9). Port: plan task 11 (C3).
-
 ## explore, settings · header and toast — offline ready and offline status
 
 - **Prototype:** 309fb26, `prototype/explore.html:24`, `prototype/settings.html:19`

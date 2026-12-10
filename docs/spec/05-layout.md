@@ -36,6 +36,9 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
   then ` - ` and `app.title`. After a change of route the focus goes to the heading of the header;
   when a detail closes it goes to the card of that place. The first view at the start moves no
   focus.
+- **NAV-6** The first element of the page is the skip link `app.skip`, off screen until it has
+  the focus. It moves the focus to `main#main` and leaves the address as it is. On GitHub Pages an
+  unknown path gets `404.html`, which replaces it with the `#/not-found` address of the app.
 
 ## Modal layers
 

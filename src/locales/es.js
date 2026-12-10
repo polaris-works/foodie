@@ -1,6 +1,7 @@
 export default {
   'app.title': 'Food roulette - Spinach',
   'app.description': 'Guarda tus restaurantes y platos, y gira la ruleta para elegir dónde comer',
+  'app.skip': 'Saltar al contenido',
   'nav.label': 'Secciones',
   'nav.explore': 'Explorar',
   'nav.roulette': 'Ruleta',

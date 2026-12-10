@@ -1,6 +1,7 @@
 export default {
   'app.title': 'Food roulette - Spinach',
   'app.description': 'Keep your restaurants and dishes, and spin the roulette to choose where to eat',
+  'app.skip': 'Skip to content',
   'nav.label': 'Sections',
   'nav.explore': 'Explore',
   'nav.roulette': 'Roulette',
