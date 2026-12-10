@@ -33,10 +33,22 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-5** The defaults: `area` and `note` are empty, `tier` is 2, `location`, `rating` and
   `photo` are `null`. A photo that is not a photo id (PLC-2) is `null`. An unknown cuisine is `other`. A tier that is not an integer from 1 to 4 is 2. A rating
   that is not an integer from 1 to 5 is `null`. A location that is not valid is `null`.
-- **PLC-6** The cuisines are the ids of `src/cuisines.js`, in order: `spanish`, `tapas`,
-  `mexican`, `japanese`, `italian`, `pizza`, `burger`, `asian`, `indian`, `peruvian`,
-  `mediterranean`, `vegetarian`, `cafe`, `dessert`, `other`. Each has an emoji and the text
-  `cuisine.<id>`. An unknown id is shown as `other`.
+- **PLC-6** The built-in cuisines are the 45 ids of `src/cuisines.js`, ordered by group. The
+  groups, in order, are `GROUPS`:
+  - `origin`: `spanish`, `tapas`, `mexican`, `japanese`, `italian`, `asian`, `indian`,
+    `peruvian`, `mediterranean`, `american`, `chinese`, `thai`, `vietnamese`, `korean`,
+    `taiwanese`, `arabic`, `moroccan`, `greek`, `latin`, `venezuelan`, `texmex`, `grill`,
+    `gourmet`, `international`.
+  - `dish`: `pizza`, `burger`, `kebab`, `sushi`, `poke`, `ramen`, `chicken`, `sandwiches`,
+    `seafood`, `bakery`.
+  - `diet`: `vegetarian`, `healthy`, `vegan`, `glutenfree`, `halal`.
+  - `moment`: `cafe`, `dessert`, `breakfast`, `snacks`, `icecream`.
+  - `other`: `other`, always the last.
+
+  Each has an emoji and the text `cuisine.<id>`. `cuisineOf(id, custom)` looks in the
+  built-ins first, then in the custom styles; an id in neither is shown as `other`. A custom
+  id is `c-` and a uuid (`isCustomId`). The tile colour is the index of a built-in in
+  `CUISINES` mod 4 + 1, or a stable hash of a custom id mod 4 + 1 (`wheelIndex`).
 - **PLC-7** `editPlace` changes the name, cuisine, area, tier, location, rating, note and photo of
   one place, with the checks of PLC-4 and PLC-5. A field that is not given is kept; a `photo` of
   `null` removes the photo. The id, favorite,
