@@ -30,7 +30,7 @@ test('toRecords splits a place and its dishes', () => {
 test('fromRecords joins them again', () => {
   const p1 = place('p1', { dishes: [dish('d2'), dish('d1')] });
   const p2 = place('p2');
-  assert.deepEqual(fromRecords([...toRecords(p1), ...toRecords(p2)]), { version: 1, places: [p1, p2] });
+  assert.deepEqual(fromRecords([...toRecords(p1), ...toRecords(p2)]), { version: 2, places: [p1, p2], cuisines: [] });
 });
 
 test('fromRecords drops a dish whose place is missing or deleted', () => {
@@ -41,7 +41,7 @@ test('fromRecords drops a dish whose place is missing or deleted', () => {
     { kind: 'place', key: 'p2', data: withoutDishes(place('p2')) },
     { kind: 'dish', key: 'p2/d3', data: { ...dish('d3'), placeId: 'p2' }, deleted: true },
   ];
-  assert.deepEqual(fromRecords(records), { version: 1, places: [place('p2')] });
+  assert.deepEqual(fromRecords(records), { version: 2, places: [place('p2')], cuisines: [] });
 });
 
 test('validRecord rejects a place with no name and reports the field', () => {

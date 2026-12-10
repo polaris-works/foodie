@@ -19,7 +19,7 @@
 | `src/filters.js` | The filters of places and dishes, the search, the order and the distance chip (PLC-15 to PLC-19, LOC-9) | `cuisines`, `geo`, `dishes` |
 | `src/roulette.js` | The candidates of the wheel, the draw, the landing angle and the colour of a segment (RUL-1 to RUL-9, RUL-11) | `filters`, `cuisines` |
 | `src/geo.js` | The location check, the read of a map link, distances and the route link (LOC-1 to LOC-6) | nothing |
-| `src/places.js` | Pure place operations, the places doc and its validation, the merge of an import (PLC-1 to PLC-10, PLC-27) | `config`, `cuisines`, `geo`, `photos` |
+| `src/places.js` | Pure place operations, the places doc and its validation, the merge of an import (PLC-1 to PLC-10, PLC-27, PLC-38 to PLC-40) | `config`, `cuisines`, `geo`, `photos` |
 | `src/photos.js` | The id of a photo, its path in the foodie API, the photos that a doc names and the size limits (PLC-37) | nothing |
 | `src/records.js` | The sync records of places and dishes: the split, the join and the record check (SYN-1 to SYN-3); the foodie API imports it too | `places` |
 | `src/sync.js` | The outbox, the bound user, the push, the pull and the join of the sync, the change of user and the sync state (SYN-4 to SYN-8, SYN-10, SYN-11) | `config`, `storage`, `places`, `records`, `auth` |
@@ -109,7 +109,7 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/filters.test.js` | The filters, the search, the order and the distance chip (PLC-15 to PLC-19, LOC-9) |
 | `tests/roulette.test.js` | The candidates, the draw, the landing angle and the segment colours (RUL-1 to RUL-9, RUL-11) |
 | `tests/geo.test.js` | The location check, the map link read, distances and fixes (LOC-1 to LOC-6) |
-| `tests/places.test.js` | The place operations, the validation of the doc and the merge of an import (PLC-1 to PLC-10, PLC-27) |
+| `tests/places.test.js` | The place operations, the validation of the doc and the merge of an import (PLC-1 to PLC-10, PLC-27, PLC-38 to PLC-40) |
 | `tests/photos.test.js` | The photo id, its path in the API, the photos of a doc and the size limits (PLC-37) |
 | `tests/records.test.js` | The split of a place into records, the join, the record check and the round trip (SYN-1 to SYN-3) |
 | `tests/sync.test.js` | The diff of two docs, the bound user, the push, the pull, the refresh, two devices, a place that waits for its photo, the merge import, the change of user and the sync state (SYN-4 to SYN-8, SYN-10, SYN-11) |

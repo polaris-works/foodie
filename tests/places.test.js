@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { APP_SLUG } from '#config';
 import {
   PLACES_KEY, LIMITS, emptyPlaces, normalizePlaces, findPlace, addPlace, editPlace, deletePlace, toggleFavorite, mergePlaces,
+  validCuisine, cleanCuisine, addCuisine, editCuisine, deleteCuisine, cleanPlace,
 } from '#places';
 
 const NOW = new Date('2026-11-09T12:00:00Z');
@@ -10,7 +11,7 @@ const place = (id, extra = {}) => ({
   id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null,
   note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,
 });
-const build = (...places) => ({ version: 1, places });
+const build = (...places) => ({ version: 2, places, cuisines: [] });
 const add = (fields) => addPlace(emptyPlaces(), fields, 'p1', NOW);
 
 test('the key of the places has the slug', () => assert.equal(PLACES_KEY, `${APP_SLUG}.places`));
@@ -120,7 +121,7 @@ test('normalizePlaces keeps a valid doc, drops unknown fields and cleans the val
 test('normalizePlaces refuses a bad doc', () => {
   const dish = (id, extra = {}) => ({ id, name: 'D', price: null, star: false, rating: null, note: '', ...extra });
   const bad = [
-    null, 42, {}, { version: 2, places: [] }, { version: 1 }, { version: 1, places: {} },
+    null, 42, {}, { version: 3, places: [], cuisines: [] }, { version: 2, places: [] }, { version: 1 }, { version: 1, places: {} },
     build(place('a', { name: ' ' })),
     build(place('', {})),
     build(place('a'), place('a')),
@@ -159,4 +160,87 @@ test('mergePlaces adds and updates the places of a backup and deletes nothing', 
   assert.equal(p1.favorite, true);
   assert.deepEqual(p1.dishes.map(({ id, price }) => [id, price]), [['d1', 100], ['d2', null], ['d9', null]]);
   assert.equal(local.places[0].name, 'Place p1');
+});
+
+const C1 = 'c-11111111-1111-4111-8111-111111111111';
+const C2 = 'c-22222222-2222-4222-8222-222222222222';
+const style = (id, name, emoji = '🫓') => ({ id, name, emoji });
+const withStyles = (...cuisines) => ({ ...build(place('p1', { cuisine: C1 })), cuisines });
+const NAMES = ['Pizza', 'Mexicana'];
+
+test('emptyPlaces is a version 2 doc with no styles', () => {
+  assert.deepEqual(emptyPlaces(), { version: 2, places: [], cuisines: [] });
+});
+
+test('normalizePlaces migrates a version 1 doc and keeps a custom cuisine on a place', () => {
+  const doc = normalizePlaces({ version: 1, places: [place('a', { cuisine: C1 })] });
+  assert.deepEqual(doc, { version: 2, places: [place('a', { cuisine: C1 })], cuisines: [] });
+});
+
+test('a version 2 doc drops an invalid style and a duplicate style id keeps the first', () => {
+  const data = {
+    version: 2, places: [],
+    cuisines: [style(C1, ' Arepas ', ' 🫓 '), style(C1, 'Twice'), style('pizza', 'X'), style(C2, ' '), style(C2, 'A', ''),
+      style(C2, 'a'.repeat(81)), style(C2, 'A', 'x'.repeat(17)), null, { ...style(C2, 'Brunch', '🥞'), more: 1 }],
+  };
+  assert.deepEqual(normalizePlaces(data).cuisines, [style(C1, 'Arepas'), style(C2, 'Brunch', '🥞')]);
+  assert.equal(normalizePlaces({ version: 2, places: [], cuisines: 'x' }), null);
+});
+
+test('validCuisine and cleanCuisine check and trim a style', () => {
+  assert.equal(validCuisine(style(C1, 'A')), true);
+  assert.equal(validCuisine(style('c-x', 'A')), false);
+  assert.deepEqual(cleanCuisine({ ...style(C1, ' A ', ' 🍕 '), more: 1 }), style(C1, 'A', '🍕'));
+});
+
+test('cleanPlace keeps a built-in id and a custom id; any other cuisine is other', () => {
+  assert.equal(cleanPlace(place('a', { cuisine: 'pizza' })).cuisine, 'pizza');
+  assert.equal(cleanPlace(place('a', { cuisine: C1 })).cuisine, C1);
+  assert.equal(cleanPlace(place('a', { cuisine: 'nope' })).cuisine, 'other');
+  assert.equal(add({ name: 'A', cuisine: C2 }).state.places[0].cuisine, C2);
+});
+
+test('addCuisine appends a trimmed style at the end', () => {
+  const state = withStyles(style(C1, 'Arepas'));
+  const { state: next, error } = addCuisine(state, { name: ' Brunch ', emoji: ' 🥞 ' }, NAMES, C2);
+  assert.equal(error, undefined);
+  assert.deepEqual(next.cuisines, [style(C1, 'Arepas'), style(C2, 'Brunch', '🥞')]);
+  assert.equal(state.cuisines.length, 1);
+  assert.ok(addCuisine(emptyPlaces(), { name: 'A', emoji: '🍕' }, NAMES).state.cuisines[0].id.startsWith('c-'));
+});
+
+test('addCuisine refuses a bad name, an empty emoji and a name that exists', () => {
+  const state = withStyles(style(C1, 'Arepas'));
+  const refuse = (fields, key, params) => assert.deepEqual(addCuisine(state, fields, NAMES, C2), { state, error: params ? { key, params } : { key } }, key);
+  refuse({ name: ' ', emoji: '🍕' }, 'error.cuisineNameRequired');
+  refuse({ name: 'a'.repeat(81), emoji: '🍕' }, 'error.cuisineNameTooLong', { max: 80 });
+  refuse({ name: 'B', emoji: ' ' }, 'error.cuisineEmojiRequired');
+  refuse({ name: 'B', emoji: 'x'.repeat(17) }, 'error.cuisineEmojiRequired');
+  refuse({ name: 'arepas', emoji: '🍕' }, 'error.cuisineExists');
+  refuse({ name: ' pizza ', emoji: '🍕' }, 'error.cuisineExists');
+});
+
+test('editCuisine renames a style, keeps its id and may keep its own name', () => {
+  const state = withStyles(style(C1, 'Arepas'), style(C2, 'Brunch'));
+  assert.deepEqual(editCuisine(state, C1, { name: 'Arepas venezolanas' }, NAMES).state.cuisines[0], style(C1, 'Arepas venezolanas'));
+  assert.deepEqual(editCuisine(state, C1, { emoji: '🌽' }, NAMES).state.cuisines[0], style(C1, 'Arepas', '🌽'));
+  assert.equal(editCuisine(state, C1, { name: 'AREPAS' }, NAMES).error, undefined);
+  assert.equal(editCuisine(state, C1, { name: 'brunch' }, NAMES).error.key, 'error.cuisineExists');
+});
+
+test('deleteCuisine removes the style and the place keeps its id; an unknown id is error.cuisineMissing', () => {
+  const state = withStyles(style(C1, 'Arepas'));
+  const { state: next } = deleteCuisine(state, C1);
+  assert.deepEqual(next.cuisines, []);
+  assert.equal(next.places[0].cuisine, C1);
+  const missing = { state, error: { key: 'error.cuisineMissing' } };
+  assert.deepEqual(deleteCuisine(state, C2), missing);
+  assert.deepEqual(editCuisine(state, C2, { name: 'x' }, NAMES), missing);
+});
+
+test('mergePlaces adds new styles, updates the ones it has and deletes none', () => {
+  const C3 = 'c-33333333-3333-4333-8333-333333333333';
+  const local = withStyles(style(C1, 'Arepas'), style(C2, 'Brunch'));
+  const backup = { ...build(), cuisines: [style(C3, 'Food trucks'), style(C1, 'Arepas!', '🌽')] };
+  assert.deepEqual(mergePlaces(local, backup).state.cuisines, [style(C1, 'Arepas!', '🌽'), style(C2, 'Brunch'), style(C3, 'Food trucks')]);
 });

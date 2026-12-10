@@ -55,5 +55,5 @@ export const fromRecords = (records) => {
   }
   const byPlace = new Map([...places.keys()].map((key) => [key, []]));
   for (const { placeId, ...dish } of dishes.values()) byPlace.get(placeId)?.push(dish);
-  return { version: 1, places: [...places].map(([key, place]) => ({ ...place, dishes: byPlace.get(key) })) };
+  return { version: 2, places: [...places].map(([key, place]) => ({ ...place, dishes: byPlace.get(key) })), cuisines: [] };
 };

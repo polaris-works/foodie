@@ -12,7 +12,7 @@ const place = (id, extra = {}) => ({
   id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null,
   note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,
 });
-const docOf = (...places) => ({ version: 1, places });
+const docOf = (...places) => ({ version: 2, places, cuisines: [] });
 const SESSION = { accessToken: 'A1', refreshToken: 'R1', user: { id: 'u1', email: 'a@b.c', access: 'approved' } };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -283,7 +283,7 @@ test('rebindUser drops the places and the sync state of the former user and bind
   assert.equal(boundUser(storage), 'u1');
   rebindUser(storage, 'u2');
   assert.equal(boundUser(storage), 'u2');
-  assert.deepEqual(json(storage, PLACES_KEY), { version: 1, places: [] });
+  assert.deepEqual(json(storage, PLACES_KEY), { version: 2, places: [], cuisines: [] });
   for (const key of [OUTBOX_KEY, SINCE_KEY, REJECTED_KEY, SYNCED_KEY]) assert.equal(storage.getItem(key), null, key);
   assert.equal(bindUser(storage, 'u2'), 'same');
 });

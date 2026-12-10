@@ -10,7 +10,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 
 ## Doc
 
-- **PLC-1** The doc is `{ version: 1, places: [place] }`, newest place first, stored as JSON under
+- **PLC-1** The doc is `{ version: 2, places: [place], cuisines: [style] }`, newest place first and
+  oldest style first (PLC-38), stored as JSON under
   `pwa-foodie.places`. A stored doc that is not valid is kept under
   `pwa-foodie.places.corrupt`, and the app starts with no places.
 - **PLC-2** A place is `{ id, name, cuisine, area, tier, location, favorite, rating, note, photo,
@@ -18,11 +19,13 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   from 1 to 5, `photo` is `null` or the lowercase hex SHA-256 of a photo (64 characters; any
   other value is `null`), and `created` is an ISO date string. A dish is `{ id, name, price,
   star, rating, note }`, and `price` is `null` or integer cents.
-- **PLC-3** `normalizePlaces` accepts a doc of version 1 whose places have a non-empty id and a
+- **PLC-3** `normalizePlaces` accepts a doc of version 1 or 2 whose places have a non-empty id and a
   name that is not blank, and no place id two times. The dishes of a place have a non-empty id, a
   name that is not blank, a price that is `null` or a whole number of cents of 0 or more, and no
   dish id two times in the place. It trims the texts, drops unknown fields and cleans the other
-  values as PLC-5 says. A new version adds its migration here.
+  values as PLC-5 says. A doc of version 1 becomes version 2 with `cuisines: []`; the `cuisines` of
+  version 2 is an array. A style that is not valid (PLC-38) is dropped, and of two styles with the
+  same id the first is kept. A new version adds its migration here.
 
 ## Operations
 
@@ -31,7 +34,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   more than 80 characters is `error.nameTooLong`. An area of more than 60 characters is
   `error.areaTooLong`. A note of more than 280 characters is `error.noteTooLong`.
 - **PLC-5** The defaults: `area` and `note` are empty, `tier` is 2, `location`, `rating` and
-  `photo` are `null`. A photo that is not a photo id (PLC-2) is `null`. An unknown cuisine is `other`. A tier that is not an integer from 1 to 4 is 2. A rating
+  `photo` are `null`. A photo that is not a photo id (PLC-2) is `null`. A cuisine that is a built-in id or a custom id (`isCustomId`) is kept, also when the doc has no
+  style of that id; any other cuisine is `other`. A tier that is not an integer from 1 to 4 is 2. A rating
   that is not an integer from 1 to 5 is `null`. A location that is not valid is `null`.
 - **PLC-6** The built-in cuisines are the 45 ids of `src/cuisines.js`, ordered by group. The
   groups, in order, are `GROUPS`:
@@ -57,6 +61,18 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-9** `toggleFavorite` flips `favorite` of one place.
 - **PLC-10** An id that is not in the doc is `error.placeMissing`, and the state is the same
   object.
+- **PLC-38** A cooking style of the user is `{ id, name, emoji }` (`validCuisine`, `cleanCuisine`).
+  The id is `c-` and a uuid (`isCustomId`). The name is trimmed, not blank and at most 80
+  characters. The emoji is trimmed, not empty and at most 16 UTF-16 units.
+- **PLC-39** `addCuisine` puts a style last, with a new id. `editCuisine` changes the name or the
+  emoji of one style and keeps its id. A blank name is `error.cuisineNameRequired`, a name of
+  more than 80 characters is `error.cuisineNameTooLong`, and an emoji that is empty or too long
+  is `error.cuisineEmojiRequired`. A name equal, with no regard to case, to the name of another
+  style or to a built-in name in the current language (the view passes them) is
+  `error.cuisineExists`.
+- **PLC-40** `deleteCuisine` removes one style. The places keep its id and show `other` until a
+  style of that id exists again. An id that is not a style of the doc is `error.cuisineMissing`
+  for `editCuisine` and `deleteCuisine`, and the state is the same object.
 
 ## Dishes
 
@@ -135,7 +151,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   `import.confirm` with the count `places.count` before it replaces the doc. With a session it
   asks `import.confirmMerge` and merges (`mergePlaces`): a place of the backup that is not in the
   doc goes first, a place of both takes the fields of the backup and keeps its own dishes that the
-  backup lacks, and nothing is deleted, so the import queues no tombstone (SYN-5). The toast
+  backup lacks, a style of the backup that is not in the doc goes last, a style of both takes the
+  name and emoji of the backup, and nothing is deleted, so the import queues no tombstone (SYN-5). The toast
   offers **Undo** in both cases.
 - **PLC-28** The location field of the place sheet shows the location as `location.pair` (lat and
   lng to 5 decimals) or `location.none`. **Use my position** reads the position once (LOC-7) and
