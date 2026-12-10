@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.3.0 - 2026-12-11
+
 - The first time the app is ready without a connection, it says **Ready to work offline**. Offline, the top of the screen says that your places are on this device, and how many changes wait to sync when you are signed in.
 - A form error now shows under its field, and the cursor goes to that field. The search, the map link and the max price have a label above them.
 - **Undo** after a delete stays until you use it, close it with **×** or make another change. It no longer goes away after 5 seconds.

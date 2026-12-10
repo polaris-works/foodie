@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.3.0 - 2026-12-11
+
 - Toast order and Back on a layer that stays (LYR-1): `#toast` follows `main` in `index.html`, so Tab reaches
   Undo after the content. Back on an account screen that must stay calls `history.forward()` instead of
   `pushState` inside popstate, so it adds no entry.
