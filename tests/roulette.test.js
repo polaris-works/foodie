@@ -111,3 +111,13 @@ test('colourOf gives the four colours in turn, and basil to the last of a count 
     list.forEach((colour, i) => assert.notEqual(colour, list[(i + 1) % n], `${n}:${i}`));
   }
 });
+
+test('candidates give the emoji of a custom style, and `other` for an orphan id', () => {
+  const style = { id: 'c-0b9f0c1e-1d2a-4c3b-9e8f-7a6b5c4d3e2f', name: 'Arepas', emoji: '🫓' };
+  const a = place({ cuisine: style.id, dishes: [dish()] });
+  const b = place({ cuisine: 'c-11111111-2222-4333-8444-555555555555' });
+  const state = { version: 2, places: [a, b], cuisines: [style] };
+  const emojis = (mode) => Object.fromEntries(candidates(state, DEFAULT_FILTERS, mode).map((item) => [item.placeId, item.emoji]));
+  assert.deepEqual(emojis('places'), { [a.id]: '🫓', [b.id]: '🍽️' });
+  assert.deepEqual(emojis('dishes'), { [a.id]: '🫓' });
+});

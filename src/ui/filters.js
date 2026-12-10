@@ -1,8 +1,8 @@
-import { CUISINES } from '#cuisines';
-import { DISTANCES, DEFAULT_FILTERS, distanceChip } from '#filters';
+import { CUISINES, cuisineOf, cuisineName } from '#cuisines';
+import { DISTANCES, DEFAULT_FILTERS, distanceChip, knownCuisines } from '#filters';
 import { parsePrice } from '#dishes';
 import { bindSheetDrag } from '#ds/sheet';
-import { $, el, ui, t, filters, setFilters, apply, render } from '#ui/context';
+import { $, el, ui, t, state, filters, setFilters, apply, render } from '#ui/context';
 import { icon } from '#ui/controls';
 import { price, priceInput } from '#ui/place';
 import { readPosition, currentFix, silentFix } from '#ui/position';
@@ -23,11 +23,12 @@ const priceLabel = ([from, to]) => {
   return t('filter.tiers', { from: t(`tier.${from}`), to: t(`tier.${to}`) });
 };
 
+// Only the ids of the doc count: a stored id of a deleted style is ignored (PLC-34).
 const cuisineLabel = (ids) => {
   if (ids.length === 0) return t('filter.cuisine');
   if (ids.length > 1) return t('filter.cuisines', { count: ids.length });
-  const cuisine = CUISINES.find(({ id }) => id === ids[0]);
-  return t('place.cuisineOption', { emoji: cuisine.emoji, name: t(`cuisine.${cuisine.id}`) });
+  const cuisine = cuisineOf(ids[0], state.cuisines);
+  return t('place.cuisineOption', { emoji: cuisine.emoji, name: cuisineName(cuisine, t) });
 };
 
 // The distance chip: pressed exactly when the distance filters (LOC-9).
@@ -49,6 +50,7 @@ const chip = (name, { text, pressed, state = null, sheet = true, glyph = null })
 // The chips in `container`. `dishes` mode adds Max price, after Price.
 export const renderChips = (container, { mode = 'places' } = {}) => {
   const focused = container.contains(document.activeElement) ? document.activeElement.dataset.filter : null;
+  const cuisines = knownCuisines(filters.cuisines, state.cuisines);
   const chips = [
     chip('price', { text: priceLabel(filters.tiers), pressed: !sameTiers(filters.tiers) }),
     ...(mode === 'dishes'
@@ -56,7 +58,7 @@ export const renderChips = (container, { mode = 'places' } = {}) => {
       : []),
     chip('distance', { ...distanceMarks(), glyph: 'pin' }),
     chip('favorites', { text: t('filter.favorites'), pressed: filters.favorites, sheet: false, glyph: 'heart' }),
-    chip('cuisine', { text: cuisineLabel(filters.cuisines), pressed: filters.cuisines.length > 0 }),
+    chip('cuisine', { text: cuisineLabel(cuisines), pressed: cuisines.length > 0 }),
   ];
   container.replaceChildren(...chips);
   // A render must not take the focus from the chip that the user pressed.

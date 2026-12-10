@@ -94,13 +94,17 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-15** The filters are `{ tiers, km, favorites, cuisines, maxPrice }`. The defaults are
   `tiers` `[1, 4]`, `km` `null`, `favorites` off, `cuisines` empty and `maxPrice` `null`.
   `normalizeFilters` gives each bad field its default. `tiers` is two integers from 1 to 4, sorted.
-  `km` is 1, 2, 5, 10 or `null`. `cuisines` keeps the known ids. `maxPrice` is an integer number
+  `km` is 1, 2, 5, 10 or `null`. `cuisines` keeps the built-in ids in `CUISINES` order, then the
+  well-formed custom ids (`isCustomId`), also when the doc has no style of that id. `maxPrice` is an integer number
   of cents or `null`. The query is not a filter and is not stored.
 - **PLC-16** `visiblePlaces` keeps a place when its tier is inside `tiers`, it is a favourite
-  when `favorites` is on, and its cuisine is in `cuisines` when that list is not empty.
+  when `favorites` is on, and its cuisine is in `cuisines` when that list is not empty. Only the
+  ids of `cuisines` that `cuisineOf(id, state.cuisines)` finds count: a custom id with no style in
+  the doc is ignored, and a list of only such ids filters nothing. The cuisine of a place is
+  `cuisineOf(place.cuisine, state.cuisines).id`, so a place with an orphan custom id is `other`.
 - **PLC-17** The query is folded: accents removed, lower case, outer spaces trimmed. It matches
   the name, the area, the cuisine name and the dish names. `names` gives the cuisine text in the
-  current language; with no entry the cuisine id is used. A blank query matches every place.
+  current language and the name of each custom style, by id; with no entry the cuisine id is used. A blank query matches every place.
 - **PLC-18** `km` filters only when a position is given. A place with no location, or farther
   than `km`, then drops out. With no position the distance filter keeps every place. The `km` of a
   row is `null` with no position or no location.
@@ -115,7 +119,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   the text of the search, the filters of the device (PLC-32) and the location of the fresh fix
   (`currentFix`, LOC-7), or no position when there is none.
 - **PLC-21** A card starts with a media band: the emoji of the cuisine on `--tile-<n>`, a soft
-  tint of `--wheel-<n>` (n is the index of the cuisine in `CUISINES`, modulo 4, plus 1). A place
+  tint of `--wheel-<n>` (n is `wheelIndex(cuisine, state.cuisines)`: for a built-in its index in
+  `CUISINES`, modulo 4, plus 1; for a custom style a hash of its id). The card, the tile and the
+  roulette take the emoji and the name from `cuisineOf(id, state.cuisines)` and `cuisineName`. A place
   whose photo is on the device shows the photo over the tint and the emoji (`object-fit: cover`);
   the capsules stay on top. On the
   bottom of the band, the distance of LOC-6 (when a fresh fix and a location of the place are
@@ -187,7 +193,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-34** **Price** shows `filter.price` for `[1, 4]`, one `tier.<n>` for one tier, else
   `filter.tiers`. Its part has **From** and **To**, four tier segments each; a pick of one end
   moves the other end to it when they would cross. **Cuisine** shows `filter.cuisine` with none,
-  the emoji and name of one, else `filter.cuisines` with the count. Its part is one chip for each
+  the emoji and name of one, else `filter.cuisines` with the count. It counts only the ids that
+  PLC-16 applies. Its part is one chip for each
   cuisine of `CUISINES`; a tap adds or removes it.
 - **PLC-35** **Max price** shows `filter.maxPrice` or `filter.upTo` with the price in EUR. Its
   part is a price field, read by `parsePrice` on **Apply** or Enter; an empty field clears the

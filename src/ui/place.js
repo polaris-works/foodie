@@ -1,4 +1,4 @@
-import { CUISINES, cuisineOf } from '#cuisines';
+import { CUISINES, cuisineOf, cuisineName, wheelIndex } from '#cuisines';
 import { addPlace, editPlace, deletePlace, findPlace, toggleFavorite, DEFAULT_TIER } from '#places';
 import { addDish, editDish, deleteDish, sortDishes, parsePrice } from '#dishes';
 import { parseLocation, routeUrl, distanceKm, distanceLabel } from '#geo';
@@ -19,21 +19,21 @@ const draft = { tier: DEFAULT_TIER, rating: null, location: null, photo: null, f
 // The rating that the dish sheet holds until Save.
 const dishDraft = { rating: null };
 
-// The ground of a cuisine tile: the four wheel colours in turn, by the index of the cuisine (PLC-21).
-export const wheelOf = (cuisine) => String((CUISINES.indexOf(cuisineOf(cuisine)) % 4) + 1);
+// The ground of a cuisine tile: one of the four wheel colours (PLC-21).
+export const wheelOf = (cuisine, custom = []) => String(wheelIndex(cuisine, custom));
 
 // The emoji tile of a place: a new one, or `node` filled again. The detail shows the photo over it
 // (PLC-21); the roulette does not.
 export const tile = (place, node = el('span', { className: 'place-tile' }), { withPhoto = false } = {}) => {
   const photo = withPhoto ? photoSrc(place.photo) : null;
-  node.replaceChildren(cuisineOf(place.cuisine).emoji, ...(photo ? [el('img', { className: 'place-tile-photo', src: photo, alt: '' })] : []));
-  node.dataset.wheel = wheelOf(place.cuisine);
+  node.replaceChildren(cuisineOf(place.cuisine, state.cuisines).emoji, ...(photo ? [el('img', { className: 'place-tile-photo', src: photo, alt: '' })] : []));
+  node.dataset.wheel = wheelOf(place.cuisine, state.cuisines);
   return node;
 };
 
 // The cuisine name, then the area when there is one.
 export const metaOf = (place) => {
-  const cuisine = t(`cuisine.${cuisineOf(place.cuisine).id}`);
+  const cuisine = cuisineName(cuisineOf(place.cuisine, state.cuisines), t);
   return place.area ? t('place.meta', { cuisine, area: place.area }) : cuisine;
 };
 

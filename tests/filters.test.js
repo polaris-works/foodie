@@ -208,3 +208,31 @@ test('distanceChip shows No position after a failed read when nothing filters', 
 test('distanceChip stays pressed with the error mark when the old km still filters', () => {
   assert.deepEqual(distanceChip({ km: 2, fresh: true, reading: 'error' }), { key: 'filter.within', params: { km: 2 }, pressed: true, state: 'error' });
 });
+
+const STYLE = { id: 'c-0b9f0c1e-1d2a-4c3b-9e8f-7a6b5c4d3e2f', name: 'Arepas', emoji: '🫓' };
+const ORPHAN = 'c-11111111-2222-4333-8444-555555555555';
+const doc2 = (cuisines, ...places) => ({ version: 2, places, cuisines });
+
+test('normalizeFilters keeps the built-in ids, then the well-formed custom ids', () => {
+  assert.deepEqual(normalizeFilters({ cuisines: [STYLE.id, 'pizza', 'nope', 'c-x'] }).cuisines, ['pizza', STYLE.id]);
+});
+
+test('a place with an orphan custom id passes the filter `other`', () => {
+  const state = doc2([], place({ name: 'O', cuisine: ORPHAN }), place({ name: 'P', cuisine: 'pizza' }));
+  assert.deepEqual(names(visiblePlaces(state, { ...DEFAULT_FILTERS, cuisines: ['other'] })), ['O']);
+});
+
+test('a custom id with no style in the doc is ignored by the filter (Review Focus 5)', () => {
+  const state = doc2([], place({ name: 'O', cuisine: ORPHAN }), place({ name: 'P', cuisine: 'pizza' }));
+  assert.deepEqual(names(visiblePlaces(state, { ...DEFAULT_FILTERS, cuisines: [STYLE.id] })).sort(), ['O', 'P']);
+});
+
+test('a custom style filters its places', () => {
+  const state = doc2([STYLE], place({ name: 'A', cuisine: STYLE.id }), place({ name: 'P', cuisine: 'pizza' }));
+  assert.deepEqual(names(visiblePlaces(state, { ...DEFAULT_FILTERS, cuisines: [STYLE.id] })), ['A']);
+});
+
+test('the search finds a place by its custom style name through names', () => {
+  const state = doc2([STYLE], place({ name: 'A', cuisine: STYLE.id }), place({ name: 'P', cuisine: 'pizza' }));
+  assert.deepEqual(names(visiblePlaces(state, DEFAULT_FILTERS, { query: 'arepa', names: { [STYLE.id]: STYLE.name } })), ['A']);
+});

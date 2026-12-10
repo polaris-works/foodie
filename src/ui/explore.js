@@ -3,7 +3,7 @@ import { visiblePlaces } from '#filters';
 import { settle } from '#swipe';
 import { SIDE_BUTTON, DRAG_START, $, el, ui, state, filters, t, render, guardClick, isOn } from '#ui/context';
 import { icon, iconButton } from '#ui/controls';
-import { CUISINES, cuisineOf } from '#cuisines';
+import { CUISINES, cuisineOf, cuisineName } from '#cuisines';
 import { routeUrl } from '#geo';
 import { wheelOf, distanceText, markFavorite, flipFavorite, removePlace, openPlaceSheet } from '#ui/place';
 import { renderChips, refreshFix } from '#ui/filters';
@@ -69,13 +69,13 @@ const media = (place, km) => {
   const photo = photoSrc(place.photo);
   const band = el('span', { className: 'place-card-media' }, [
     ...(photo ? [el('img', { className: 'place-card-photo', src: photo, alt: '' })] : []),
-    el('span', { className: 'place-card-emoji', textContent: cuisineOf(place.cuisine).emoji, ariaHidden: 'true' }),
+    el('span', { className: 'place-card-emoji', textContent: cuisineOf(place.cuisine, state.cuisines).emoji, ariaHidden: 'true' }),
     el('span', { className: 'place-card-overlay' }, [
       where ? el('span', { className: 'place-card-where' }, [icon('pin', 'small'), el('span', { textContent: where })]) : el('span'),
       el('span', { className: 'place-card-badges' }, [...rating, el('span', { className: 'place-card-tier', textContent: t(`tier.${place.tier}`) })]),
     ]),
   ]);
-  band.dataset.wheel = wheelOf(place.cuisine);
+  band.dataset.wheel = wheelOf(place.cuisine, state.cuisines);
   return band;
 };
 
@@ -88,7 +88,7 @@ const card = ({ place, km }) => {
   const stars = sortDishes(place.dishes).filter((dish) => dish.star).slice(0, CARD_DISHES);
   const text = el('span', { className: 'place-card-text' }, [
     el('span', { className: 'place-card-head place-card-name', textContent: place.name }),
-    el('span', { className: 'place-card-meta', textContent: t(`cuisine.${cuisineOf(place.cuisine).id}`) }),
+    el('span', { className: 'place-card-meta', textContent: cuisineName(cuisineOf(place.cuisine, state.cuisines), t) }),
     ...(stars.length
       ? [el('span', { className: 'place-card-tray' }, [
         el('span', { className: 'place-card-tray-label' }, [icon('star', 'small'), el('span', { textContent: t('explore.mustOrder') })]),
@@ -119,8 +119,8 @@ const card = ({ place, km }) => {
   return node;
 };
 
-// The cuisine names in the current language, for the search (PLC-17).
-const cuisineNames = () => Object.fromEntries(CUISINES.map(({ id }) => [id, t(`cuisine.${id}`)]));
+// The cuisine names in the current language and the custom style names, for the search (PLC-17).
+const cuisineNames = () => Object.fromEntries([...CUISINES, ...state.cuisines].map((entry) => [entry.id, cuisineName(entry, t)]));
 
 // True while Explore is in view, so that its open reads the position once (LOC-8).
 let shown = false;

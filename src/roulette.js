@@ -14,14 +14,14 @@ export const candidates = (state, filters, mode, { position = null } = {}) =>
         kind: 'dish',
         placeId: place.id,
         label: `${dish.name} · ${place.name}`,
-        emoji: cuisineOf(place.cuisine).emoji,
+        emoji: cuisineOf(place.cuisine, state.cuisines).emoji,
       }))
     : visiblePlaces(state, filters, { position }).map(({ place }) => ({
         id: place.id,
         kind: 'place',
         placeId: place.id,
         label: place.name,
-        emoji: cuisineOf(place.cuisine).emoji,
+        emoji: cuisineOf(place.cuisine, state.cuisines).emoji,
       }));
 
 // A Fisher-Yates shuffle of a copy.

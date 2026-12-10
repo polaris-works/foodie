@@ -1,4 +1,4 @@
-import { CUISINES } from '#cuisines';
+import { CUISINES, cuisineOf, isCustomId } from '#cuisines';
 import { distanceKm } from '#geo';
 import { sortDishes } from '#dishes';
 
@@ -13,8 +13,14 @@ const cleanTiers = (value) =>
     ? [...value].sort((a, b) => a - b)
     : [...DEFAULT_FILTERS.tiers];
 
+// The built-in ids in CUISINES order, then the well-formed custom ids, which a doc may not have yet.
 const cleanCuisines = (value) =>
-  Array.isArray(value) ? CUISINES.map((cuisine) => cuisine.id).filter((id) => value.includes(id)) : [];
+  Array.isArray(value)
+    ? [...CUISINES.map((cuisine) => cuisine.id).filter((id) => value.includes(id)), ...new Set(value.filter(isCustomId))]
+    : [];
+
+// The filter ids that name a cuisine of the doc: a custom id with no style is ignored (PLC-16).
+export const knownCuisines = (ids, custom = []) => ids.filter((id) => cuisineOf(id, custom).id === id);
 
 // A clean filters object. Each bad field is its default.
 export const normalizeFilters = (value) => {
@@ -32,10 +38,10 @@ export const normalizeFilters = (value) => {
 export const fold = (text) =>
   String(text ?? '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim();
 
-const matchesQuery = (place, query, names) => {
+const matchesQuery = (place, cuisine, query, names) => {
   const needle = fold(query);
   if (!needle) return true;
-  const fields = [place.name, place.area, names[place.cuisine] ?? place.cuisine, ...place.dishes.map((dish) => dish.name)];
+  const fields = [place.name, place.area, names[cuisine] ?? cuisine, ...place.dishes.map((dish) => dish.name)];
   return fields.some((field) => fold(field).includes(needle));
 };
 
@@ -56,11 +62,13 @@ const byCreated = (a, b) => {
 // The places that pass the filters and the query, each with its distance in km (null when unknown).
 export const visiblePlaces = (state, filters, { query = '', position = null, names = {} } = {}) => {
   const [minTier, maxTier] = filters.tiers;
+  const cuisines = knownCuisines(filters.cuisines, state.cuisines);
+  const cuisineId = (place) => cuisineOf(place.cuisine, state.cuisines).id;
   const rows = state.places
     .filter((place) => place.tier >= minTier && place.tier <= maxTier)
     .filter((place) => !filters.favorites || place.favorite)
-    .filter((place) => filters.cuisines.length === 0 || filters.cuisines.includes(place.cuisine))
-    .filter((place) => matchesQuery(place, query, names))
+    .filter((place) => cuisines.length === 0 || cuisines.includes(cuisineId(place)))
+    .filter((place) => matchesQuery(place, cuisineId(place), query, names))
     .map((place) => ({ place, km: position && place.location ? distanceKm(position, place.location) : null }))
     .filter((row) => !position || filters.km === null || (row.km !== null && row.km <= filters.km));
   return rows.sort(position ? byDistance : byCreated);
