@@ -19,6 +19,8 @@ const PAIR_DIGITS = 5;
 const draft = { tier: DEFAULT_TIER, rating: null, location: null, photo: null, file: null, preview: null };
 // The rating that the dish sheet holds until Save.
 const dishDraft = { rating: null };
+// The data was asked to persist in this start (UX PWA-5).
+let persistAsked = false;
 
 // The ground of a cuisine tile: one of the four wheel colours (PLC-21).
 export const wheelOf = (cuisine, custom = []) => String(wheelIndex(cuisine, custom));
@@ -388,7 +390,13 @@ export const bind = () => {
       $('place-name').focus();
       return;
     }
-    if (apply(result)) closePlaceSheet();
+    if (!apply(result)) return;
+    // UX PWA-5: the first new place asks the browser to keep the data, once a start.
+    if (!ui.editing && !persistAsked) {
+      persistAsked = true;
+      navigator.storage?.persist?.().catch(() => {});
+    }
+    closePlaceSheet();
   });
   $('dish-veil').addEventListener('click', closeDishSheet);
   $('dish-close').addEventListener('click', closeDishSheet);

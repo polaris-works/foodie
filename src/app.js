@@ -12,6 +12,7 @@ import { bind as bindWhatsNew, startWhatsNew } from '#ui/whatsnew';
 import { bind as bindAccount, renderAccount, startAccount, goOnline, isAccountOpen } from '#ui/account';
 import { bind as bindSync, syncNow } from '#ui/sync';
 import { readOAuthReturn } from '#session';
+import { takeOfflineReady } from '#storage';
 
 // The return of the Google sign-in (ACC-4): `code`, `state` and `error` leave the URL at once.
 const returnUrl = new URL(location.href);
@@ -82,9 +83,22 @@ applyLanguage();
 if (ui.onboarding !== null) $('onboarding-next').focus();
 startAccount(oauth ? returnUrl : null);
 syncNow();
-window.addEventListener('online', goOnline);
+window.addEventListener('online', () => {
+  goOnline();
+  renderAll();
+});
+window.addEventListener('offline', renderAll);
+// SW-14: the first worker to take control of a profile with none says that the app works offline.
+if (navigator.serviceWorker && !navigator.serviceWorker.controller) {
+  navigator.serviceWorker.addEventListener(
+    'controllerchange',
+    () => {
+      if (storage && takeOfflineReady(storage)) showToast(t('toast.offlineReady'));
+    },
+    { once: true },
+  );
+}
 if (!storage) showToast(t('error.noStorage'));
-navigator.storage?.persist?.().catch(() => {});
 navigator.serviceWorker?.register('./sw.js').catch(() => {});
 // Read once at the start: the worker answers from the cache, then stores the file of the next deploy.
 readVersion('./version.json').then((running) => {

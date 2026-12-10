@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Offline notices (SW-14, SW-15, SW-16): the first worker to take control of a profile shows `toast.offlineReady`
+  once (`takeOfflineReady`, key `pwa-foodie.offline-ready`). Offline, `#subtitle` shows `status.offline` and,
+  signed in, `status.waiting` (`offline-status`). `navigator.storage.persist()` moves from the start to the
+  first new place saved.
 - Inline form errors (PLC-25, PLC-28, PLC-30, PLC-35): the place and dish forms are `novalidate`; a name,
   price, map link or max price error shows in `#<field>-error` under its field with `aria-invalid`
   (`fieldError` in `src/ui/context.js`), and the first invalid field takes the focus. The search, the map link

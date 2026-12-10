@@ -68,6 +68,11 @@ export const renderAccount = () => {
   $('sync-last').textContent = last === null ? '' : ago(last);
   showCount('waiting', waiting, Boolean(session));
   showCount('refused', refused, Boolean(session));
+  // SW-15: offline, the header says where the data is, and what waits for the sync when signed in.
+  const offline = !navigator.onLine;
+  const parts = offline ? [t('status.offline'), ...(session && waiting > 0 ? [t('status.waiting', { count: waiting })] : [])] : [];
+  $('subtitle').textContent = parts.join(' · ');
+  $('subtitle').classList.toggle('offline-status', offline);
 };
 
 // SYN-4: the device is bound to another user than the one of the session.

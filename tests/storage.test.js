@@ -28,6 +28,8 @@ import {
   loadOnboarded,
   saveOnboarded,
   resetAll,
+  OFFLINE_READY_KEY,
+  takeOfflineReady,
 } from '#storage';
 import { DEFAULT_FILTERS } from '#filters';
 
@@ -309,4 +311,17 @@ test('saveFilters stores a choice and removes the key for the defaults', () => {
 test('saveFilters returns false when the storage throws', () => {
   const storage = { setItem() { throw new Error('full'); }, removeItem() { throw new Error('full'); } };
   assert.equal(saveFilters(storage, { ...DEFAULT_FILTERS, km: 1 }), false);
+});
+
+test('takeOfflineReady is true at the first start only, and stores the flag', () => {
+  const storage = fakeStorage();
+  assert.equal(OFFLINE_READY_KEY, `${APP_SLUG}.offline-ready`);
+  assert.equal(takeOfflineReady(storage), true);
+  assert.equal(storage.getItem(OFFLINE_READY_KEY), '1');
+  assert.equal(takeOfflineReady(storage), false);
+});
+
+test('takeOfflineReady is false at a later start, and for a storage that throws', () => {
+  assert.equal(takeOfflineReady(fakeStorage({ [OFFLINE_READY_KEY]: '1' })), false);
+  assert.equal(takeOfflineReady(brokenStorage()), false);
 });

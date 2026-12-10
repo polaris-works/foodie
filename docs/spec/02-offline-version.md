@@ -40,6 +40,16 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 - **SW-11** After the first load with a connection, the app starts and works with no connection.
 - **SW-12** A deploy shows at the second start after it: the first start downloads the new files
   in the background. **Update**, in Settings or in the toast of VER-18, shows it at once (VER-8).
+- **SW-14** When the first worker takes control of a start that had none, the toast
+  `toast.offlineReady` shows, with no action. The flag `pwa-foodie.offline-ready`
+  (`takeOfflineReady` of `src/storage.js`) keeps it to one time for the profile; a storage that
+  fails shows nothing.
+- **SW-15** While the browser is offline (`navigator.onLine` false, the `online` and `offline`
+  events), the header subtitle `#subtitle` reads `status.offline` after a hollow dot
+  (`offline-status`). Signed in, with changes in the outbox, it adds `status.waiting` with their
+  count. Online, it is empty.
+- **SW-16** The first new place saved in a start asks the browser to keep the storage
+  (`navigator.storage.persist()`); the start itself does not ask.
 
 ## Version
 

@@ -241,3 +241,18 @@ export const saveSeen = (storage, version) => {
     return false;
   }
 };
+
+// Set when the first service worker took control: "Ready to work offline" shows once (SW-14).
+export const OFFLINE_READY_KEY = keyOf('offline-ready');
+
+// True only the first time: it stores the flag. A storage that fails says false, so the toast
+// cannot show at each start.
+export const takeOfflineReady = (storage) => {
+  try {
+    if (storage.getItem(OFFLINE_READY_KEY) === '1') return false;
+    storage.setItem(OFFLINE_READY_KEY, '1');
+    return true;
+  } catch {
+    return false;
+  }
+};

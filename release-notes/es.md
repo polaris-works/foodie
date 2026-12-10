@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- La primera vez que la app está lista sin conexión, lo dice: **Listo para usar sin conexión**. Sin conexión, la parte de arriba de la pantalla dice que tus sitios están en este dispositivo, y cuántos cambios esperan a sincronizarse si tienes la sesión iniciada.
 - Un error en un formulario se muestra ahora bajo su campo, y el cursor va a ese campo. La búsqueda, el enlace del mapa y el precio máximo tienen una etiqueta encima.
 - **Deshacer** tras borrar algo se queda hasta que lo usas, lo cierras con **×** o haces otro cambio. Ya no desaparece a los 5 segundos.
 - Con teclado, el primer Tab muestra **Saltar al contenido**, que salta la cabecera y va al contenido. Una dirección desconocida en la web también muestra **Página no encontrada**.

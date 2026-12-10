@@ -1635,4 +1635,18 @@
   .skip-link:focus {
     transform: none;
   }
+
+  /* @component offline-status
+     @summary The header subtitle while offline: a hollow dot, then where the data is (UX PWA-4).
+     @example <p class="app-header-subtitle offline-status">Offline · your places are on this device</p> */
+  .offline-status::before {
+    content: '';
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-inline-end: var(--space-2);
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    vertical-align: 0.1em;
+  }
 }

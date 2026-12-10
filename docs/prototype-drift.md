@@ -19,13 +19,6 @@ means approved design that is not in the app yet.
 
 ## Entries
 
-## explore, settings · header and toast — offline ready and offline status
-
-- **Prototype:** 309fb26, `prototype/explore.html:24`, `prototype/settings.html:19`
-- **Live:** `src/app.js`, `src/ui/update.js`, `src/ui/sync.js`, `index.html` (`#subtitle`), `styles.css` (`.offline-status`)
-- **What changed:** the first start with a service worker shows the toast "Ready to work offline" once, with no action. While offline, the header subtitle reads "Offline · your places are on this device", plus "N changes wait to sync" when signed in (UX PWA-3, PWA-4).
-- **Also needs:** spec SW-14 and VER-24, storage flag `pwa-foodie.offline-ready` with its test, locale keys. Port: plan task 14 (C6).
-
 ## every page · inputs — field contrast, size and focus ring
 
 - **Prototype:** cdb71e9 and 3ec4b73, `prototype/css/styles.css:24`
