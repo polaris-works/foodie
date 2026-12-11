@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- Sample places (ONB-4, ONB-5, ONB-6): the walkthrough gets a fourth page, `sample`, whose switch adds 8
+  sample places (`SAMPLE` in `src/onboarding.js`, ids `sample-<key>`, names from `sample.*` in each catalog)
+  when **Start** closes it on a doc with no places. Settings > Help shows **Delete the sample places** while one
+  exists, with Undo. The switch is at most `--switch-max` wide.
 - No module switches (MOD-1, MOD-2): Settings loses its Modules group, and `src/modules.js`, `src/particles.js`
   and `src/ui/dust.js` go. The navigation always shows `SECTIONS`, and the "Can't decide?" card no longer
   checks a module. The start removes `pwa-foodie.modules` (`dropModules`), so a Roulette that was off shows again.

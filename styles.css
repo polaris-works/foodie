@@ -42,6 +42,7 @@
     --on-wheel-3: light-dark(#000000, #1a1a1a); /* 6.0:1 light, 6.3:1 dark */
     --on-wheel-4: light-dark(#ffffff, #1a1a1a); /* 9.3:1 light, 5.3:1 dark */
     --wheel-size: 400px; /* the most that the wheel grows */
+    --switch-max: 384px; /* the sample switch of the walkthrough on a wide window */
     --roulette-max: 1040px; /* the Roulette from 840px: the wheel and the result side by side */
     --spin-ease: cubic-bezier(0.15, 0.85, 0.2, 1); /* the ease-out of a spin */
     /* The grounds of a cuisine tile: a soft tint of each wheel colour. The tile holds an emoji
@@ -1384,7 +1385,8 @@
   }
 
   .onboarding-switch {
-    align-self: stretch;
+    /* As wide as a phone page, so the label stays near its switch on a wide window. */
+    width: min(100%, var(--switch-max));
     border-radius: var(--radius-l);
     background: var(--surface);
   }

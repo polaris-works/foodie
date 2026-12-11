@@ -1,7 +1,7 @@
-import { PAGES, isLast, step, textParts } from '#onboarding';
+import { PAGES, isLast, step, textParts, offersSample, addSample } from '#onboarding';
 import { slideDirection } from '#sections';
 import { saveOnboarded } from '#storage';
-import { $, el, storage, ui, t, guardClick } from '#ui/context';
+import { $, el, state, storage, ui, t, apply, guardClick } from '#ui/context';
 import { icon } from '#ui/controls';
 
 // A part of a page text: plain text, or a key with an optional icon. A key with an icon and no
@@ -29,8 +29,12 @@ export const renderOnboarding = () => {
   document.querySelectorAll('#onboarding svg[data-page]').forEach((drawing) => {
     drawing.toggleAttribute('hidden', drawing.dataset.page !== page);
   });
-  $('onboarding-title').textContent = t(`onboarding.${page}.title`);
-  const parts = textParts(t(`onboarding.${page}.text`));
+  // ONB-4: with places in the doc the last page offers no sample, and the switch keeps its room.
+  const offer = page === 'sample' && offersSample(state);
+  $('onboarding-sample').classList.toggle('away', !offer);
+  const noSample = page === 'sample' && !offer ? 'NoSample' : '';
+  $('onboarding-title').textContent = t(`onboarding.${page}.title${noSample}`);
+  const parts = textParts(t(`onboarding.${page}.text${noSample}`));
   $('onboarding-text').replaceChildren(...parts.map(keyNode));
   $('onboarding-dots').replaceChildren(...PAGES.map((id) => el('span', { className: id === page ? 'onboarding-dot on' : 'onboarding-dot' })));
   $('onboarding-dots').setAttribute('aria-label', t('onboarding.page', { page: ui.onboarding + 1, total: PAGES.length }));
@@ -40,6 +44,7 @@ export const renderOnboarding = () => {
 
 const openOnboarding = () => {
   ui.onboarding = 0;
+  $('sample-switch').checked = true;
   renderOnboarding();
   $('onboarding-next').focus();
 };
@@ -73,7 +78,10 @@ export const bind = () => {
       turnOnboarding(1);
       return;
     }
+    // ONB-5: Start with the switch on adds the sample places; Skip and Escape add nothing.
+    const sample = offersSample(state) && $('sample-switch').checked;
     closeOnboarding();
+    if (sample) apply(addSample(state, t));
   });
   $('onboarding-skip').addEventListener('click', closeOnboarding);
   $('show-onboarding').addEventListener('click', openOnboarding);

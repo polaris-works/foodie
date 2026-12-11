@@ -156,6 +156,7 @@
         <h2 class="list-group-head" data-i18n="settings.help"></h2>
         <div class="list-group">
           <button id="show-onboarding" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.onboarding"></span><span class="chevron" aria-hidden="true">›</span></button>
+          <button id="delete-sample" class="settings-row" type="button" hidden><span class="settings-row-label" data-i18n="settings.deleteSample"></span></button>
           <button id="show-whatsnew" class="settings-row" type="button" hidden><span class="settings-row-label" data-i18n="settings.whatsNew"></span><span class="chevron" aria-hidden="true">›</span></button>
         </div>
         <footer class="about">
@@ -339,11 +340,22 @@
             <circle class="art-solid" cx="120" cy="86" r="14"/>
             <path class="art-solid" d="M111 10h18l-9 16z"/>
           </svg>
+          <svg data-page="sample" viewBox="0 0 240 160" aria-hidden="true">
+            <rect class="art-card" x="56" y="18" width="128" height="36" rx="10"/>
+            <rect class="art-card" x="56" y="62" width="128" height="36" rx="10"/>
+            <rect class="art-card" x="56" y="106" width="128" height="36" rx="10"/>
+            <circle class="art-soft" cx="76" cy="36" r="8"/>
+            <circle class="art-soft" cx="76" cy="80" r="8"/>
+            <circle class="art-soft" cx="76" cy="124" r="8"/>
+            <path class="art-accent" d="M94 32h56M94 76h44M94 120h64"/>
+            <path d="M94 42h32M94 86h40M94 130h28"/>
+          </svg>
         </div>
         <div aria-live="polite">
           <h2 id="onboarding-title" class="onboarding-title"></h2>
           <p id="onboarding-text" class="onboarding-text"></p>
         </div>
+        <label id="onboarding-sample" class="switch onboarding-switch away"><span data-i18n="onboarding.sample.switch"></span><input id="sample-switch" class="switch-input" type="checkbox" role="switch" checked></label>
       </div>
       <div id="onboarding-dots" class="onboarding-dots" role="img"></div>
       <div class="onboarding-actions">

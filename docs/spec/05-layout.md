@@ -60,7 +60,7 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 
 - **SET-1** Settings is a column of groups, each a `list-group-head` above a `list-group` of
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
-  (**Language**, **Hand**, **Theme**), **Cooking styles** (SET-3), **App** (INS-2) and **Help** (ONB-3),
+  (**Language**, **Hand**, **Theme**), **Cooking styles** (SET-3), **App** (INS-2) and **Help** (ONB-3, ONB-6),
   then the version lines (VER-4). A row of Preferences shows its current value and a chevron, and
   a tap on it opens the native picker of its select. A row that opens something ends with a
   chevron.
@@ -87,8 +87,23 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 - **ONB-1** The walkthrough shows at the start of a new install only: no `pwa-foodie.onboarded`
   flag and no stored doc. A storage that cannot be read counts as seen.
 - **ONB-2** It has the pages of `PAGES`, each with a drawing, a title and a text: add your
-  places and dishes (`places`), filter by price and distance (`filters`) and spin the roulette
-  (`roulette`). A text names a control as a key, such as `+`. **Next** goes forward, **Skip**
+  places and dishes (`places`), filter by price and distance (`filters`), spin the roulette
+  (`roulette`) and start with some places (`sample`). A text names a control as a key, such as `+`. **Next** goes forward, **Skip**
   and Escape close it, a slide or the arrow keys turn a page. The last page has **Start** in
   place of **Next**, and no **Skip**.
 - **ONB-3** A close stores the flag. **Show the introduction** in Settings opens it again.
+- **ONB-4** The last page has the switch **Add the examples** (`onboarding.sample.switch`), on at
+  each open of the walkthrough. It shows only while the doc has no places, so a walkthrough opened
+  again from Settings, or after a sign-in that brought places, offers nothing. With no offer the
+  page reads `onboarding.sample.titleNoSample` and `onboarding.sample.textNoSample`. On another
+  page, or with no offer, its room stays empty, so the page does not move. It is at most 384px (`--switch-max`)
+  wide.
+- **ONB-5** **Start** with the switch on adds the 8 sample places of `SAMPLE` before the places of
+  the doc, with no message: invented names, a cuisine, a price tier and two dishes each with a
+  price, the first one a star, in the language of the screen (`sample.<key>`). A sample place has
+  the id `sample-<key>`; one that the doc already has is left out. They are ordinary places: they
+  sync. **Skip**, Escape and **Start** with the switch off add nothing.
+- **ONB-6** Settings has **Delete the sample places** (`settings.deleteSample`) in **Help**, below
+  **Show the introduction**, while a place with a `sample-` id exists. It deletes every sample
+  place, with the toast `toast.sampleDeleted` and **Undo**, and puts the focus on **Show the
+  introduction**.

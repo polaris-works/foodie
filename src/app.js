@@ -4,7 +4,7 @@ import { bind as bindExplore, renderExplore } from '#ui/explore';
 import { bind as bindPlace, renderPlace } from '#ui/place';
 import { bind as bindFilters, renderFilterSheet } from '#ui/filters';
 import { bind as bindRoulette, renderRoulette } from '#ui/roulette';
-import { bind as bindSettings, applyLanguage, renderCuisines } from '#ui/settings';
+import { bind as bindSettings, applyLanguage, renderCuisines, renderHelp } from '#ui/settings';
 import { bind as bindInstall, renderInstall } from '#ui/install';
 import { readVersion, renderVersion, offerUpdate } from '#ui/update';
 import { bind as bindOnboarding, closeOnboarding, turnOnboarding } from '#ui/onboarding';
@@ -32,6 +32,7 @@ const renderAll = () => {
   renderRoulette();
   $('settings').hidden = ui.view !== 'settings';
   renderCuisines();
+  renderHelp();
   renderVersion();
   renderInstall();
   renderAccount();

@@ -1,5 +1,6 @@
 import { normalizePlaces, mergePlaces, addCuisine, editCuisine, deleteCuisine } from '#places';
 import { CUISINES } from '#cuisines';
+import { hasSample, deleteSample } from '#onboarding';
 import { bindSheetDrag } from '#ds/sheet';
 import { exportJson, exportFilename, importJson, resetAll } from '#storage';
 import { LANGUAGES, LANGUAGE_NAMES } from '#i18n';
@@ -156,7 +157,17 @@ const download = (filename, text) => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
 
+// ONB-6: the row that deletes the sample places shows while one exists.
+export const renderHelp = () => {
+  $('delete-sample').hidden = !hasSample(state);
+};
+
 export const bind = () => {
+  $('delete-sample').addEventListener('click', () => {
+    // The row goes away with the sample, and the focus must not go with it.
+    $('show-onboarding').focus();
+    apply(deleteSample(state), { undoText: t('toast.sampleDeleted') });
+  });
   $('cuisine-veil').addEventListener('click', closeCuisineSheet);
   $('cuisine-close').addEventListener('click', closeCuisineSheet);
   bindSheetDrag($('cuisine-sheet'), { close: closeCuisineSheet });

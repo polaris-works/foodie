@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- The introduction ends with a new page that can start the app with 8 sample places and their dishes, so you can try the filters and the roulette at once. Turn off **Add the examples** to start empty. **Delete the sample places** in Settings removes them.
 - Settings no longer has a switch for the Roulette. The Roulette is always in the menu, also if you had turned it off.
 
 ## 0.3.0 - 2026-12-11

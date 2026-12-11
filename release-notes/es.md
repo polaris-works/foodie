@@ -4,6 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- La introducción termina con una página nueva que puede empezar la app con 8 sitios de ejemplo y sus platos, para que pruebes los filtros y la ruleta enseguida. Desactiva **Añadir los ejemplos** para empezar vacío. **Borrar los sitios de ejemplo** en Ajustes los quita.
 - Ajustes ya no tiene un interruptor para la Ruleta. La Ruleta siempre está en el menú, también si la habías desactivado.
 
 ## 0.3.0 - 2026-12-11
