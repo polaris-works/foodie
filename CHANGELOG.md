@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.6.0 - 2026-12-11
+
 - A dish has a `photo` (PLC-2, PLC-13, PLC-41): the dish sheet has the photo field of the place
   sheet (`#dish-photo-*`; the field code of `src/ui/place.js` now serves both sheets), a dish row
   starts with a thumbnail (`dish-row-photo`), and the Dishes result of the roulette shows it in its
