@@ -139,7 +139,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-22** The search above the cards filters them at each key, as PLC-17 says. It is not
   stored. Its visible label `explore.searchLabel` stands above it. With no place, the search and its label hide and Explore shows `explore.emptyTitle`,
   `explore.empty` and **Add place**. With places and no match, it shows `explore.noMatch`.
-- **PLC-23** **+** and **Add place** open the sheet of a new place. A tap on a card opens its
+- **PLC-23** **+** and **Add place** open the sheet of a new place. **+** hides while a place
+  detail is open, at every width. A tap on a card opens its
   detail (LAY-3); from 840px the card of the open place is marked. A tap on the heart flips the
   favourite (PLC-9). A tap on the route button opens the route (PLC-21). A card slides left to
   show **Delete** (PLC-26).

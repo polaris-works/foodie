@@ -127,7 +127,9 @@ export const renderExplore = () => {
   if (visible && !shown) refreshFix();
   shown = visible;
   $('explore').hidden = !visible;
-  $('fab').hidden = !visible || ui.sheet !== null;
+  // + belongs to the list: it hides while a place detail is open (PLC-23).
+  const detail = state.places.some((place) => place.id === ui.placeId);
+  $('fab').hidden = !visible || ui.sheet !== null || detail;
   if (ui.openId && !state.places.some((place) => place.id === ui.openId)) ui.openId = null;
   // With no fresh fix a distance filter keeps every place (PLC-18).
   const rows = visiblePlaces(state, filters, { query: ui.query, position: currentFix()?.location ?? null, names: cuisineNames() });
