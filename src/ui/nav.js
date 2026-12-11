@@ -1,9 +1,7 @@
-import { direction, slideTo } from '#sections';
-import { visibleSections } from '#modules';
+import { SECTIONS, direction, slideTo } from '#sections';
 import { formatRoute, parseRoute, routeFor } from '#router';
-import { $, ui, off, state, render, scroller, guardClick } from '#ui/context';
+import { $, ui, state, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
-import { showNavButton } from '#ui/dust';
 
 // Lets the content of the new section come in from the side that it is on in the navigation.
 const enter = (way) => {
@@ -14,8 +12,8 @@ const enter = (way) => {
   scroller.classList.add(way > 0 ? 'enter-next' : 'enter-previous');
 };
 
-// The route that can show now: a section that is off or a place that left the doc falls back (NAV-4).
-const settle = (route) => routeFor(route, { sections: visibleSections(off), placeIds: state.places.map((place) => place.id) });
+// The route that can show now: an unknown section or a place that left the doc falls back (NAV-4).
+const settle = (route) => routeFor(route, { sections: SECTIONS, placeIds: state.places.map((place) => place.id) });
 
 // After a route change the focus goes to the heading of the view, or back to the card of the place
 // that closed (NAV-5).
@@ -28,7 +26,7 @@ const moveFocus = (from) => {
 const show = (route, { focus = true } = {}) => {
   const from = { view: ui.view, placeId: ui.placeId };
   const changed = route.view !== from.view;
-  const way = direction(from.view, route.view, visibleSections(off));
+  const way = direction(from.view, route.view, SECTIONS);
   Object.assign(ui, route);
   if (changed) {
     ui.openId = null;
@@ -50,15 +48,13 @@ export const go = (route, { replace = false } = {}) => {
 };
 
 export const renderNav = () => {
-  const sections = visibleSections(off);
-  // A section of a module that went off, or a place that left the doc, replaces its entry.
+  // A place that left the doc replaces its entry.
   const { route, replace } = settle({ view: ui.view, placeId: ui.placeId });
   if (replace) {
     Object.assign(ui, route);
     history.replaceState(history.state, '', formatRoute(route));
   }
   document.querySelectorAll('.nav-item').forEach((item) => {
-    showNavButton(item, sections.includes(item.dataset.view));
     if (item.dataset.view === ui.view) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   });
@@ -101,7 +97,7 @@ export const bind = () => {
   });
   document.addEventListener('pointerup', (event) => {
     if (sectionSlide?.pointerId !== event.pointerId) return;
-    const view = slideTo(ui.view, event.clientX - sectionSlide.x, event.clientY - sectionSlide.y, visibleSections(off));
+    const view = slideTo(ui.view, event.clientX - sectionSlide.x, event.clientY - sectionSlide.y, SECTIONS);
     sectionSlide = null;
     if (!view) return;
     // The click that follows a slide must not press the button below the finger.

@@ -1277,16 +1277,6 @@
     margin: 0;
   }
 
-  /* @component dust
-     @scope nav
-     @summary The canvas of the dust effect of a nav item that goes away or comes back.
-     @example <p>The dust canvas is drawn by dust.js; it has no example of its own.</p> */
-  .dust {
-    position: fixed;
-    z-index: 40;
-    pointer-events: none;
-  }
-
   /* @component onboarding
      @scope onboarding
      @summary The walkthrough of the first start, over the full app: a page, the dots, the buttons.
@@ -1497,7 +1487,7 @@
   .account {
     position: fixed;
     inset: 0;
-    /* Over the walkthrough and the dust: the sign-in of a first start comes first. */
+    /* Over the walkthrough: the sign-in of a first start comes first. */
     z-index: 50;
     display: flex;
     flex-direction: column;

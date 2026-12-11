@@ -146,7 +146,6 @@ export default {
   'settings.theme': 'Tema',
   'settings.themeLight': 'Claro',
   'settings.themeDark': 'Oscuro',
-  'settings.modules': 'Módulos',
   'settings.cuisines': 'Estilos de cocina',
   'settings.app': 'Aplicación',
   'settings.install': 'Instalar la aplicación',

@@ -4,7 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- No module switches (MOD-1, MOD-2): Settings loses its Modules group, and `src/modules.js`, `src/particles.js`
+  and `src/ui/dust.js` go. The navigation always shows `SECTIONS`, and the "Can't decide?" card no longer
+  checks a module. The start removes `pwa-foodie.modules` (`dropModules`), so a Roulette that was off shows again.
 
 ## 0.3.0 - 2026-12-11
 

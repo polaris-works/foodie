@@ -3,7 +3,6 @@ import { CUISINES } from '#cuisines';
 import { bindSheetDrag } from '#ds/sheet';
 import { exportJson, exportFilename, importJson, resetAll } from '#storage';
 import { LANGUAGES, LANGUAGE_NAMES } from '#i18n';
-import { switchModule } from '#modules';
 import {
   $,
   el,
@@ -14,8 +13,6 @@ import {
   chosen,
   hand,
   theme,
-  off,
-  isOn,
   textOf,
   showToast,
   apply,
@@ -24,8 +21,6 @@ import {
   setLanguage,
   setHand,
   setTheme,
-  setModules,
-  setNavMotion,
 } from '#ui/context';
 import { runUpdate } from '#ui/update';
 import { renderOnboarding } from '#ui/onboarding';
@@ -68,9 +63,6 @@ export const applyLanguage = () => {
     themeOption('light', 'settings.themeLight'),
     themeOption('dark', 'settings.themeDark'),
   );
-  document.querySelectorAll('[data-module]').forEach((box) => {
-    box.checked = isOn(box.dataset.module);
-  });
   renderValues();
   render();
   renderOnboarding();
@@ -204,14 +196,6 @@ export const bind = () => {
   $('hand').addEventListener('change', (event) => setHand(event.target.value));
   $('theme').addEventListener('change', (event) => setTheme(event.target.value));
   for (const id of ['hand', 'theme']) $(id).addEventListener('change', renderValues);
-  document.querySelectorAll('[data-module]').forEach((box) => {
-    box.addEventListener('change', () => {
-      setModules(switchModule(off, box.dataset.module, box.checked));
-      setNavMotion(true);
-      render();
-      setNavMotion(false);
-    });
-  });
   $('update').addEventListener('click', () => runUpdate($('update')));
   $('import-file').addEventListener('change', async (event) => {
     const [file] = event.target.files;

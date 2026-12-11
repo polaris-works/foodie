@@ -1,5 +1,4 @@
 import { APP_SLUG } from '#config';
-import { MODULES } from '#modules';
 import { DEFAULT_FILTERS, normalizeFilters } from '#filters';
 
 // Every key of this app: `<slug>.<name>`, so two apps of one origin do not share data.
@@ -149,27 +148,12 @@ export const saveTheme = (storage, theme) => {
   }
 };
 
-// The modules that the user turned off (MOD-2). A preference of the device, as the theme is.
+// The modules that an older version turned off (MOD-2). The start removes the key.
 export const MODULES_KEY = keyOf('modules');
 
-const knownModules = (ids) => MODULES.filter((id) => ids.includes(id));
-
-// The stored ids that are modules, in the order of MODULES. Anything else reads as all on.
-export const loadModules = (storage) => {
+export const dropModules = (storage) => {
   try {
-    const ids = JSON.parse(storage.getItem(MODULES_KEY));
-    return Array.isArray(ids) ? knownModules(ids) : [];
-  } catch {
-    return [];
-  }
-};
-
-// No module off is the app with no choice: it removes the key.
-export const saveModules = (storage, off) => {
-  try {
-    const ids = knownModules(off);
-    if (ids.length) storage.setItem(MODULES_KEY, JSON.stringify(ids));
-    else storage.removeItem(MODULES_KEY);
+    storage.removeItem(MODULES_KEY);
     return true;
   } catch {
     return false;

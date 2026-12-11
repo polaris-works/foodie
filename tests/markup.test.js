@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { CATALOGS } from '#i18n';
 import { PAGES } from '#onboarding';
 import { SECTIONS } from '#sections';
-import { MODULES } from '#modules';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const body = html.slice(html.indexOf('<body'), html.indexOf('<script type="importmap">'));
@@ -170,11 +169,6 @@ test('the Roulette section has an empty state that goes to Explore (RUL-13)', ()
 test('the navigation has one item for each section, in the order of SECTIONS (NAV-1)', () => {
   const items = [...body.matchAll(/<a class="nav-item" href="#\/([^"]+)" data-view="\1">/g)].map(([, view]) => view);
   assert.deepEqual(items, SECTIONS);
-});
-
-test('Modules has one switch for each module, in the order of MODULES (MOD-1)', () => {
-  const switches = [...body.matchAll(/data-module="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(switches, MODULES);
 });
 
 test('the walkthrough has one drawing for each page, in the order of the pages', () => {

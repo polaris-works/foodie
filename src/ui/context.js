@@ -8,8 +8,7 @@ import {
   saveHand,
   loadTheme,
   saveTheme,
-  loadModules,
-  saveModules,
+  dropModules,
   loadOnboarded,
   loadFilters,
   saveFilters,
@@ -64,10 +63,8 @@ document.documentElement.dataset.hand = hand;
 export let theme = storage ? loadTheme(storage) : 'system';
 document.documentElement.dataset.theme = theme;
 
-// The modules that the user turned off (MOD-2).
-export let off = storage ? loadModules(storage) : [];
-export const isOn = (id) => !off.includes(id);
-export let navMotion = false;
+// Roulette is always on: the switch-off of an older version goes (MOD-2).
+if (storage) dropModules(storage);
 
 // The text of a message of a pure module.
 export const textOf = ({ key, params }) => t(key, params);
@@ -209,11 +206,6 @@ export const setTheme = (value) => {
   document.documentElement.dataset.theme = theme;
 };
 
-export const setModules = (next) => {
-  off = next;
-  if (storage) saveModules(storage, off);
-};
-
 // The filters of Explore and the roulette, a preference of the device (PLC-15).
 export let filters = storage ? loadFilters(storage) : normalizeFilters(null);
 export const setFilters = (next) => {
@@ -225,9 +217,4 @@ export const setFilters = (next) => {
 export let fix = null;
 export const setFix = (value) => {
   fix = value;
-};
-
-// Set by a switch of Modules, so that the render that follows animates the navigation (MOD-3).
-export const setNavMotion = (on) => {
-  navMotion = on;
 };

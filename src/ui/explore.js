@@ -1,7 +1,7 @@
 import { sortDishes } from '#dishes';
 import { visiblePlaces } from '#filters';
 import { settle } from '#swipe';
-import { SIDE_BUTTON, DRAG_START, $, el, ui, state, filters, t, render, guardClick, isOn } from '#ui/context';
+import { SIDE_BUTTON, DRAG_START, $, el, ui, state, filters, t, render, guardClick } from '#ui/context';
 import { icon, iconButton } from '#ui/controls';
 import { CUISINES, cuisineOf, cuisineName } from '#cuisines';
 import { routeUrl } from '#geo';
@@ -144,7 +144,7 @@ export const renderExplore = () => {
   $('explore-query').labels[0].hidden = none;
   $('explore-filters').hidden = none;
   if (!none) renderChips($('explore-filters'), { mode: 'places' });
-  $('explore-decide').hidden = none || !isOn('roulette');
+  $('explore-decide').hidden = none;
   $('explore-none').hidden = none || rows.length > 0;
 };
 

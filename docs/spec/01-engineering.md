@@ -13,8 +13,7 @@
 | `src/router.js` | The route of each address and the fallback of a route that cannot show (NAV-3, NAV-4) | `sections` |
 | `src/toast.js` | How long a toast stays: a message 3 seconds, a toast with a button until the user acts (PLC-8) | nothing |
 | `src/sections.js` | The order of the sections and the rule of the slide between them | nothing |
-| `src/modules.js` | The modules that Settings turns off, and the visible sections | `sections` |
-| `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `modules`, `filters` |
+| `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `filters` |
 | `src/install.js` | The install offer state machine | nothing |
 | `src/cuisines.js` | The kinds of food of a place and their emoji (PLC-6) | nothing |
 | `src/dishes.js` | Pure dish operations and the price parse (PLC-11 to PLC-14) | `places` |
@@ -26,21 +25,19 @@
 | `src/records.js` | The sync records of places and dishes: the split, the join and the record check (SYN-1 to SYN-3); the foodie API imports it too | `places` |
 | `src/sync.js` | The outbox, the bound user, the push, the pull and the join of the sync, the change of user and the sync state (SYN-4 to SYN-8, SYN-10, SYN-11) | `config`, `storage`, `places`, `records`, `auth` |
 | `src/swipe.js` | The rule that settles the slide of a row (optional) | nothing |
-| `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
 | `src/ui/context.js` | The values that the views share, the filters, the toast, `render`, `commit`, which queues a local change (SYN-5), `apply` and `fieldError`, the error line under a field | `places`, `filters`, `storage`, `i18n`, `onboarding`, `sync`, `toast` |
 | `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
 | `src/ui/motion.js` | Row collapse animation: a deleted card or dish closes before it leaves | `ui/context` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `i18n`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
-| `src/ui/nav.js` | The navigation, the routes and their history, the change and the slide of a section | `router`, `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
+| `src/ui/nav.js` | The navigation, the routes and their history, the change and the slide of a section | `router`, `sections`, `ui/context`, `ui/update` |
 | `src/ui/explore.js` | The Explore section: the search, the filter chips, the "Can't decide?" card, the cards, the empty state and the add button (PLC-20 to PLC-23, PLC-32, PLC-36, LOC-10) | `cuisines`, `dishes`, `filters`, `geo`, `swipe`, `ui/context`, `ui/controls`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position`, `ui/photos` |
 | `src/ui/filters.js` | The filter chips of Explore and the roulette and the filter sheet: price, max price, distance, favourites and cuisine (PLC-32 to PLC-35, LOC-9) | `cuisines`, `filters`, `dishes`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/place`, `ui/position`, `ui/layer` |
 | `src/ui/place.js` | The detail of a place, its place sheet with the location, the dish sheet, Route, the favourite and the delete with Undo (PLC-24 to PLC-31) | `cuisines`, `places`, `dishes`, `geo`, `ds/sheet`, `ui/context`, `ui/controls`, `ui/motion`, `ui/nav`, `ui/position`, `ui/photos`, `ui/layer` |
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |
 | `src/ui/roulette.js` | The Roulette section: the Places and Dishes switch, the chips, the wheel and its spin, the result card and the empty state (RUL-10 to RUL-15) | `roulette`, `places`, `geo`, `ui/context`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
-| `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), and the text of the page in its language | `places`, `cuisines`, `storage`, `i18n`, `modules`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos`, `ui/layer` |
-| `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
+| `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), and the text of the page in its language | `places`, `cuisines`, `storage`, `i18n`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos`, `ui/layer` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context`, `ui/layer` |
 | `src/ui/account.js` | The account screens, Another account and the group Account of Settings with the sync state (ACC-1 to ACC-11, SYN-10, SYN-11) | `auth`, `session`, `config`, `places`, `sync`, `ui/context`, `ui/layer` |
@@ -81,7 +78,7 @@
 ## Storage keys
 
 The doc keys are in [07-places.md](07-places.md). The device preferences are `pwa-foodie.lang`,
-`pwa-foodie.hand`, `pwa-foodie.theme`, `pwa-foodie.modules`, `pwa-foodie.filters` and `pwa-foodie.onboarded`. The account keeps `pwa-foodie.session` (ACC-5) and
+`pwa-foodie.hand`, `pwa-foodie.theme`, `pwa-foodie.filters` and `pwa-foodie.onboarded`. The start removes `pwa-foodie.modules`, a key of an older version (MOD-2). The account keeps `pwa-foodie.session` (ACC-5) and
 `pwa-foodie.offline` (ACC-10), and `pwa-foodie.oauth` in `sessionStorage` for the time of a Google redirect (ACC-4).
 The sync keeps `pwa-foodie.bound` (SYN-4), `pwa-foodie.outbox` (SYN-5), `pwa-foodie.rejected` (SYN-6),
 `pwa-foodie.since` (SYN-7) and `pwa-foodie.syncedAt` (SYN-11). The photos are in the IndexedDB database
@@ -125,14 +122,12 @@ tests: `cd server && npm test` (Node 22 or later and Docker, for a throwaway Pos
 | `tests/sections.test.js` | The slide between sections |
 | `tests/router.test.js` | The parse, the format and the fallback of a route (NAV-3, NAV-4) |
 | `tests/toast.test.js` | How long a toast stays: 3 seconds with no button, no timer with Undo or an action (PLC-8) |
-| `tests/modules.test.js` | The visible sections and the switch of a module |
-| `tests/particles.test.js` | The particles of a picture and their place in time |
 | `tests/onboarding.test.js` | The show rule and the page steps of the walkthrough |
 | `tests/version.test.js` | Version rules and the update offer rule |
 | `tests/whatsnew.test.js` | The parse of the release notes and the unseen versions |
 | `tests/release-notes-files.test.js` | One release-notes file for each language, with the same versions (VER-19) |
 | `tests/i18n.test.js` | The language choice, the translator, the parity of the catalogs |
-| `tests/markup.test.js` | `index.html` holds no text of its own; the place sheet, the filter sheet, Explore, the Roulette section, the navigation and Modules, the walkthrough, the account markup and the skip link first in `body` |
+| `tests/markup.test.js` | `index.html` holds no text of its own; the place sheet, the filter sheet, Explore, the Roulette section, the navigation, the walkthrough, the account markup and the skip link first in `body` |
 | `tests/aliases.test.js` | The import map against `package.json`; each `#ds/` alias names a vendored module |
 | `tests/layers.test.js` | The layer rules and `SHELL` (ENG-16) |
 | `tests/design.test.js` | Each rule of `vendor/design-system/rules.js` over the two stylesheets, `index.html`, `icons.svg`, `src/ui/` and `designs/`, and the parts of `styles.css` (DSV-3) |

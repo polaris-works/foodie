@@ -1,6 +1,6 @@
 # Layout and navigation
 
-Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js`, the views `nav`, `dust` and
+Rules of `src/sections.js`, `src/onboarding.js`, the views `nav` and
 `onboarding` of `src/ui/`, and the layout of Settings.
 
 ## Size classes
@@ -15,7 +15,7 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 
 - **NAV-1** The sections are `explore`, `roulette` and `settings`, in the order of `SECTIONS`.
   The app starts on `explore`. The navigation
-  shows one item for each section that is on (MOD-1). The current one has
+  shows one item for each section (MOD-1). The current one has
   `aria-current="page"`, and its title is the title of the header.
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
   a row and of a field, goes to the next section (slide left) or the previous one (slide right).
@@ -29,9 +29,8 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 - **NAV-4** A change of section, and the open of a place, adds a history entry. Back and Forward
   show the route of their entry and add none; the Back button of the detail and Escape on it are
   the Back of the browser. An address that opens on another route keeps `#/explore` under it, so
-  that Back from it stays in the app. A section that is off goes to the first one that is on
-  (MOD-1), and a place that is not in the doc closes its detail; each replaces its entry and adds
-  none.
+  that Back from it stays in the app. A place that is not in the doc closes its detail; it replaces
+  its entry and adds none.
 - **NAV-5** The title of the document is the heading of the view, or the name of the open place,
   then ` - ` and `app.title`. After a change of route the focus goes to the heading of the header;
   when a detail closes it goes to the card of that place. The first view at the start moves no
@@ -53,24 +52,18 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
 
 ## Modules
 
-- **MOD-1** `MODULES` lists the parts that Settings turns off: `roulette`, which shows the
-  Roulette section (09-roulette) and the "Can't decide?" card of Explore (PLC-36). With a module
-  off, its sections leave the navigation, and a view of one of them goes to the first section that
-  is on.
-- **MOD-2** The modules that are off are a preference of the device under `pwa-foodie.modules`,
-  not part of the doc. No module off removes the key.
-- **MOD-3** A switch of Modules animates the item of its section: it breaks into dust and its
-  place closes, or its place opens and the dust settles (`src/ui/dust.js`). With reduced motion
-  the item goes or comes at once.
+- **MOD-1** Settings turns no section off: the Roulette section (09-roulette) and the "Can't decide?"
+  card of Explore (PLC-36) always show.
+- **MOD-2** The start removes `pwa-foodie.modules`, the sections that an older version turned off.
 
 ## Settings
 
 - **SET-1** Settings is a column of groups, each a `list-group-head` above a `list-group` of
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
-  (**Language**, **Hand**, **Theme**), **Cooking styles** (SET-3), **Modules** (MOD-1), **App** (INS-2) and **Help** (ONB-3),
+  (**Language**, **Hand**, **Theme**), **Cooking styles** (SET-3), **App** (INS-2) and **Help** (ONB-3),
   then the version lines (VER-4). A row of Preferences shows its current value and a chevron, and
   a tap on it opens the native picker of its select. A row that opens something ends with a
-  chevron. Modules keeps its switches.
+  chevron.
 - **SET-2** **Delete all data** is the last row of Backup, in the colour of danger, with no
   chevron. It asks `reset.confirm`, or `reset.confirmLocal` with a session, which also says that
   the session closes. A yes removes each `localStorage` key of the app, `<slug>.*` (`resetAll`),

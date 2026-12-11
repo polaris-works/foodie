@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- Ajustes ya no tiene un interruptor para la Ruleta. La Ruleta siempre está en el menú, también si la habías desactivado.
 
 ## 0.3.0 - 2026-12-11
 

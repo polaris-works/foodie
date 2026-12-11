@@ -19,8 +19,7 @@ import {
   loadTheme,
   saveTheme,
   MODULES_KEY,
-  loadModules,
-  saveModules,
+  dropModules,
   ONBOARDED_KEY, SEEN_VERSION_KEY, loadSeen, saveSeen,
   FILTERS_KEY,
   loadFilters,
@@ -154,7 +153,6 @@ test('a preference is not part of the stored doc', () => {
   saveLanguage(storage, 'en');
   saveHand(storage, 'left');
   saveTheme(storage, 'dark');
-  saveModules(storage, ['roulette']);
   saveOnboarded(storage);
   assert.deepEqual(loadDoc(storage, opts), empty());
   assert.equal(hasStoredDoc(storage, KEY), false);
@@ -218,30 +216,11 @@ test('the theme functions do not throw when the storage does', () => {
   assert.equal(saveTheme(brokenStorage(), 'system'), false);
 });
 
-test('loadModules returns the stored ids that are modules', () => {
-  assert.deepEqual(loadModules(fakeStorage({ [MODULES_KEY]: '["roulette"]' })), ['roulette']);
-});
-
-test('loadModules returns no module off for no value, bad JSON, a value that is not a list and unknown ids', () => {
-  assert.deepEqual(loadModules(fakeStorage()), []);
-  assert.deepEqual(loadModules(fakeStorage({ [MODULES_KEY]: '{' })), []);
-  assert.deepEqual(loadModules(fakeStorage({ [MODULES_KEY]: '"roulette"' })), []);
-  assert.deepEqual(loadModules(fakeStorage({ [MODULES_KEY]: '{"roulette":true}' })), []);
-  assert.deepEqual(loadModules(fakeStorage({ [MODULES_KEY]: '["shops",1,null]' })), []);
-});
-
-test('saveModules stores the known ids and an empty list removes the key', () => {
-  const storage = fakeStorage();
-  assert.equal(saveModules(storage, ['shops', 'roulette']), true);
-  assert.equal(storage.getItem(MODULES_KEY), '["roulette"]');
-  assert.equal(saveModules(storage, []), true);
+test('dropModules removes the key of an older version (MOD-2)', () => {
+  const storage = fakeStorage({ [MODULES_KEY]: '["roulette"]' });
+  assert.equal(dropModules(storage), true);
   assert.equal(storage.getItem(MODULES_KEY), null);
-});
-
-test('the module functions do not throw when the storage does', () => {
-  assert.deepEqual(loadModules(brokenStorage()), []);
-  assert.equal(saveModules(brokenStorage(), ['roulette']), false);
-  assert.equal(saveModules(brokenStorage(), []), false);
+  assert.equal(dropModules(brokenStorage()), false);
 });
 
 test('loadOnboarded is true only when the flag is stored', () => {

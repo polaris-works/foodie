@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- Settings no longer has a switch for the Roulette. The Roulette is always in the menu, also if you had turned it off.
 
 ## 0.3.0 - 2026-12-11
 

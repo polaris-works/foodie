@@ -216,8 +216,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   price with two decimals in the language of the screen.
 - **PLC-36** The card `explore.decideTitle`, under the kicker `explore.decideKicker`, stands under
   the chips, with **Go to the roulette**,
-  which opens the Roulette section with the same filters. It hides with no place and while the
-  `roulette` module is off.
+  which opens the Roulette section with the same filters. It hides with no place.
 - **PLC-37** The photo field of the place sheet: with no photo, a dashed tile `place.photoAdd`
   with `place.photoHint`, the label of a file input (`accept="image/jpeg,image/webp,image/*"`,
   with no `capture`, so Android offers the camera and the gallery). With a photo: the photo, then
