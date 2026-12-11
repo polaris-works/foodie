@@ -1,7 +1,7 @@
 # Prototype
 
 Static HTML design of the app, to iterate on the design without its data or its account.
-One page per section and state: `explore.html`, `explore--place.html`, `explore--sheet.html`, `explore--filters.html`, `explore--onboarding.html`, `roulette.html`,
+One page per section and state: `explore.html`, `explore--place.html`, `explore--sheet.html`, `explore--filters.html`, `explore--onboarding.html`, `roulette.html`, `roulette--dish.html`,
 `settings.html`, `settings--account.html`, `settings--switch.html`, and `not-found.html` (the view of an unknown address).
 
 ```sh
