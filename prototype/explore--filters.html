@@ -735,13 +735,13 @@
 </header>
         <div class="sheet-body">
           <div id="filter-price" class="filter-part" hidden="">
-            <div class="price-range" style="--from: 1; --to: 4">
-              <output class="price-range-value" for="filter-from filter-to">€ – €€€€</output>
-              <div class="price-range-track">
-<input id="filter-from" class="price-range-input" type="range" min="1" max="4" step="1" value="1" data-from="" data-i18n-attr="aria-label:filter.from" aria-label="From" aria-valuetext="€">
-<input id="filter-to" class="price-range-input" type="range" min="1" max="4" step="1" value="4" data-to="" data-i18n-attr="aria-label:filter.to" aria-label="To" aria-valuetext="€€€€">
+            <div class="filter-range" style="--from: 1; --to: 4">
+              <output class="filter-range-value" for="filter-from filter-to">€ – €€€€</output>
+              <div class="filter-range-track">
+<input id="filter-from" class="filter-range-input" type="range" min="1" max="4" step="1" value="1" data-from="" data-i18n-attr="aria-label:filter.from" aria-label="From" aria-valuetext="€">
+<input id="filter-to" class="filter-range-input" type="range" min="1" max="4" step="1" value="4" data-to="" data-i18n-attr="aria-label:filter.to" aria-label="To" aria-valuetext="€€€€">
 </div>
-              <div class="price-range-ticks" aria-hidden="true">
+              <div class="filter-range-ticks" aria-hidden="true">
 <span data-i18n="tier.1">€</span>
 <span data-i18n="tier.2">€€</span>
 <span data-i18n="tier.3">€€€</span>
@@ -749,8 +749,21 @@
 </div>
             </div>
           </div>
-          <div id="filter-distance" class="filter-part cluster" hidden="">
+          <div id="filter-distance" class="filter-part" hidden="">
+            <div class="filter-range" style="--stops: 5; --from: 1; --to: 5">
+              <output class="filter-range-value" for="filter-km">Any</output>
+              <div class="filter-range-track">
+<input id="filter-km" class="filter-range-input" type="range" min="1" max="5" step="1" value="5" data-i18n-attr="aria-label:filter.distance" aria-label="Distance" aria-valuetext="Any">
 </div>
+              <div class="filter-range-ticks" aria-hidden="true">
+<span>&lt; 1 km</span>
+<span>&lt; 2 km</span>
+<span>&lt; 5 km</span>
+<span>&lt; 10 km</span>
+<span data-i18n="filter.any">Any</span>
+</div>
+            </div>
+          </div>
           <div id="filter-cuisine" class="filter-part filter-groups">
 <section class="filter-group" aria-labelledby="filter-group-mine">
 <h3 id="filter-group-mine" class="filter-group-head">My styles</h3>

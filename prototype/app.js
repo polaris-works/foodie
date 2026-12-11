@@ -181,13 +181,22 @@
 
   // Price: a thumb that would pass the other one pushes it along; the fill and the value follow both.
   const TIERS = ['€', '€€', '€€€', '€€€€'];
+  const KMS = ['< 1 km', '< 2 km', '< 5 km', '< 10 km', 'Any'];
   document.addEventListener('input', (event) => {
-    if (!event.target.matches('.price-range-input')) return;
+    if (!event.target.matches('.filter-range-input')) return;
+    // Distance: one thumb, the fill runs from the first stop to it.
+    if (event.target.id === 'filter-km') {
+      const km = event.target;
+      km.closest('.filter-range').style.setProperty('--to', km.value);
+      km.setAttribute('aria-valuetext', KMS[km.value - 1]);
+      km.closest('.filter-range').querySelector('output').textContent = KMS[km.value - 1];
+      return;
+    }
     const from = $('filter-from');
     const to = $('filter-to');
     if (event.target === from && Number(from.value) > Number(to.value)) to.value = from.value;
     if (event.target === to && Number(to.value) < Number(from.value)) from.value = to.value;
-    const range = from.closest('.price-range');
+    const range = from.closest('.filter-range');
     range.style.setProperty('--from', from.value);
     range.style.setProperty('--to', to.value);
     from.setAttribute('aria-valuetext', TIERS[from.value - 1]);
