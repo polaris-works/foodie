@@ -735,24 +735,19 @@
 </header>
         <div class="sheet-body">
           <div id="filter-price" class="filter-part" hidden="">
-            <fieldset class="place-group">
-              <legend class="field-label" data-i18n="filter.from">From</legend>
-              <div class="segmented tier-picker">
-<button class="segment" type="button" data-from="1" data-i18n="tier.1">€</button>
-<button class="segment" type="button" data-from="2" data-i18n="tier.2">€€</button>
-<button class="segment" type="button" data-from="3" data-i18n="tier.3">€€€</button>
-<button class="segment" type="button" data-from="4" data-i18n="tier.4">€€€€</button>
+            <div class="price-range" style="--from: 1; --to: 4">
+              <output class="price-range-value" for="filter-from filter-to">€ – €€€€</output>
+              <div class="price-range-track">
+<input id="filter-from" class="price-range-input" type="range" min="1" max="4" step="1" value="1" data-from="" data-i18n-attr="aria-label:filter.from" aria-label="From" aria-valuetext="€">
+<input id="filter-to" class="price-range-input" type="range" min="1" max="4" step="1" value="4" data-to="" data-i18n-attr="aria-label:filter.to" aria-label="To" aria-valuetext="€€€€">
 </div>
-            </fieldset>
-            <fieldset class="place-group">
-              <legend class="field-label" data-i18n="filter.to">To</legend>
-              <div class="segmented tier-picker">
-<button class="segment" type="button" data-to="1" data-i18n="tier.1">€</button>
-<button class="segment" type="button" data-to="2" data-i18n="tier.2">€€</button>
-<button class="segment" type="button" data-to="3" data-i18n="tier.3">€€€</button>
-<button class="segment" type="button" data-to="4" data-i18n="tier.4">€€€€</button>
+              <div class="price-range-ticks" aria-hidden="true">
+<span data-i18n="tier.1">€</span>
+<span data-i18n="tier.2">€€</span>
+<span data-i18n="tier.3">€€€</span>
+<span data-i18n="tier.4">€€€€</span>
 </div>
-            </fieldset>
+            </div>
           </div>
           <div id="filter-distance" class="filter-part cluster" hidden="">
 </div>

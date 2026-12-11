@@ -18,3 +18,10 @@ means approved design that is not in the app yet.
 ```
 
 ## Entries
+
+## explore--filters · filter sheet, Price — one slider with two thumbs
+
+- **Prototype:** this commit, `prototype/explore--filters.html:737`, `prototype/css/styles.css:263`
+- **Live:** `index.html` (`#filter-price`), `styles.css`, `src/ui/filters.js`
+- **What changed:** the From and To tier rows become one track over € to €€€€. The left thumb is From, the right thumb is To, the fill marks the range, the value shows above it. A thumb that passes the other one pushes it along. Two range inputs keep native keyboard and labels.
+- **Also needs:** PLC-34 in `docs/spec/07-places.md`, the markup test of `#filter-price` in `tests/markup.test.js`, release notes. No new locale key: the thumbs use `filter.from` and `filter.to`, the value uses `tier.<n>` and `filter.tiers`.

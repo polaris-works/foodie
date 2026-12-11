@@ -112,7 +112,7 @@
     if (target.id === 'explore-spin') return go({ view: 'roulette' });
     if (target.matches('#fab, #explore-add, #place-edit')) return openSheet('place-sheet');
     if (target.matches('#dish-add, .dish-row-open')) return openSheet('dish-sheet');
-    if (target.matches('.filter-chip[aria-haspopup]')) return openSheet('filter-sheet');
+    if (target.matches('.filter-chip[aria-haspopup]')) return openFilter(target);
     if (target.matches('.filter-chip')) return target.setAttribute('aria-pressed', String(target.getAttribute('aria-pressed') !== 'true'));
     if (target.id === 'show-whatsnew') return openSheet('whatsnew-sheet');
     if (target.matches('.cuisine-row, #cuisine-add')) return openCuisine(target);
@@ -170,4 +170,28 @@
     closeSheets();
   });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeSheets(); });
+
+  // The filter sheet shows the part of the chip that opened it, under the chip's name.
+  const FILTER_PARTS = { price: 'filter-price', distance: 'filter-distance', cuisine: 'filter-cuisine', maxPrice: 'filter-max' };
+  const openFilter = (chip) => {
+    for (const [name, id] of Object.entries(FILTER_PARTS)) if ($(id)) $(id).hidden = chip.dataset.filter !== name;
+    $('filter-sheet-title').textContent = chip.querySelector('span').textContent;
+    openSheet('filter-sheet');
+  };
+
+  // Price: a thumb that would pass the other one pushes it along; the fill and the value follow both.
+  const TIERS = ['€', '€€', '€€€', '€€€€'];
+  document.addEventListener('input', (event) => {
+    if (!event.target.matches('.price-range-input')) return;
+    const from = $('filter-from');
+    const to = $('filter-to');
+    if (event.target === from && Number(from.value) > Number(to.value)) to.value = from.value;
+    if (event.target === to && Number(to.value) < Number(from.value)) from.value = to.value;
+    const range = from.closest('.price-range');
+    range.style.setProperty('--from', from.value);
+    range.style.setProperty('--to', to.value);
+    from.setAttribute('aria-valuetext', TIERS[from.value - 1]);
+    to.setAttribute('aria-valuetext', TIERS[to.value - 1]);
+    range.querySelector('output').textContent = from.value === to.value ? TIERS[from.value - 1] : `${TIERS[from.value - 1]} – ${TIERS[to.value - 1]}`;
+  });
 })();
