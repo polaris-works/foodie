@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.4.2 - 2026-12-11
+
 - When you close the introduction, with **Start** or **Skip**, the app shows **Explore**. Before, it stayed on **Settings** when you opened the introduction from there.
 
 ## 0.4.1 - 2026-12-11

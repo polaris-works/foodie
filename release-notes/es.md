@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.4.2 - 2026-12-11
+
 - Al cerrar la introducción, con **Empezar** o **Saltar**, la app muestra **Explorar**. Antes se quedaba en **Ajustes** cuando la abrías desde ahí.
 
 ## 0.4.1 - 2026-12-11
