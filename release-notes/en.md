@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.0 - 2026-12-11
+
 - The detail of a place has a new look: a large photo with the name, tiles with the price, your rating, the distance and the number of dishes, one bar with Route and the icon buttons, and the note in its own card.
 
 ## 0.6.0 - 2026-12-11

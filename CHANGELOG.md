@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.0 - 2026-12-11
+
 - The place detail is redesigned (PLC-21, PLC-24, PLC-30): a 16:9 hero band (`place-hero`) with the
   name on a scrim replaces the tile head, `place-stats` shows one tile per fact, Route and the icon
   buttons heart, Edit and Delete share `place-actions`, the note is a card (`place-note`), and Add
