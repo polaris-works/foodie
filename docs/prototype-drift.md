@@ -18,3 +18,10 @@ means approved design that is not in the app yet.
 ```
 
 ## Entries
+
+## explore · add button — an icon centered in the button
+
+- **Prototype:** this commit, `prototype/explore.html:393`, `prototype/css/styles.css:1639`, `icons.svg` (symbol `plus`)
+- **Live:** `index.html`, `styles.css`
+- **What changed:** the add button draws the `plus` icon of the sprite instead of the text `+`. A text glyph sits on the font baseline, so the `+` showed 24px from the top of the button and 15px from the bottom. The icon is a block with auto margins, 16px from each side at every width.
+- **Also needs:** nothing
