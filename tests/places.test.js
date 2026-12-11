@@ -72,7 +72,7 @@ test('an invalid location becomes null; a valid one is kept', () => {
 });
 
 test('editPlace keeps id, favorite, dishes and created', () => {
-  const dish = { id: 'd1', name: 'Taco', price: 350, star: false, rating: null, note: '' };
+  const dish = { id: 'd1', name: 'Taco', price: 350, star: false, rating: null, note: '', photo: null };
   const state = build(place('p1', { favorite: true, dishes: [dish], name: 'Old', area: 'Centro' }));
   const { state: next, error } = editPlace(state, 'p1', { name: ' New ', cuisine: 'pizza', tier: 3, favorite: false, dishes: [], id: 'zz' });
   assert.equal(error, undefined);
@@ -114,7 +114,7 @@ test('normalizePlaces keeps a valid doc, drops unknown fields and cleans the val
   const dish = { id: 'd1', name: ' Taco ', price: 350, star: true, rating: 4, note: ' n ', more: 1 };
   const doc = normalizePlaces(build({ ...place('a', { name: ' A ', cuisine: 'nope', tier: 9, rating: 8, location: { lat: 99, lng: 0 }, dishes: [dish] }), more: 1 }));
   assert.deepEqual(doc, build(place('a', {
-    name: 'A', dishes: [{ id: 'd1', name: 'Taco', price: 350, star: true, rating: 4, note: 'n' }],
+    name: 'A', dishes: [{ id: 'd1', name: 'Taco', price: 350, star: true, rating: 4, note: 'n', photo: null }],
   })));
 });
 
@@ -136,7 +136,7 @@ test('normalizePlaces refuses a bad doc', () => {
 });
 
 test('the same dish id may be in two places', () => {
-  const dish = { id: 'd', name: 'D', price: null, star: false, rating: null, note: '' };
+  const dish = { id: 'd', name: 'D', price: null, star: false, rating: null, note: '', photo: null };
   assert.notEqual(normalizePlaces(build(place('a', { dishes: [dish] }), place('b', { dishes: [dish] }))), null);
 });
 

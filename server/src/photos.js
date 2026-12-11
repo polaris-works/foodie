@@ -51,11 +51,11 @@ export const getPhoto = async ({ res, pool, userId, id }) => {
   res.end(rows[0].bytes);
 };
 
-// Deletes the photos that no live place names and that nothing named for 30 days.
+// Deletes the photos that no live place or dish names and that nothing named for 30 days.
 export const prunePhotos = async (pool, now) => {
   const { rowCount } = await pool.query(
     `DELETE FROM photos p WHERE p.last_named_at < $1::timestamptz - make_interval(days => $2)
-     AND NOT EXISTS (SELECT 1 FROM records r WHERE r.user_id = p.user_id AND r.kind = 'place'
+     AND NOT EXISTS (SELECT 1 FROM records r WHERE r.user_id = p.user_id AND r.kind IN ('place', 'dish')
        AND NOT r.deleted AND r.data->>'photo' = p.id::text)`,
     [now, UNNAMED_DAYS],
   );

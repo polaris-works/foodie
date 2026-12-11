@@ -4,7 +4,7 @@ import { RECORD_KINDS, SCHEMA_VERSION, toRecords, toCuisineRecords, fromRecords,
 import { normalizePlaces, cleanPlace } from '#places';
 
 const HASH = 'a'.repeat(64);
-const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: 350, star: false, rating: null, note: '', ...extra });
+const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: 350, star: false, rating: null, note: '', photo: null, ...extra });
 const place = (id, extra = {}) => ({
   id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null,
   note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,

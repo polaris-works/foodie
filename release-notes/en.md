@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- A dish can have a photo, as a place can: add it in the dish sheet. It shows in the list of dishes and in the roulette result when a dish wins.
 
 ## 0.5.0 - 2026-12-11
 

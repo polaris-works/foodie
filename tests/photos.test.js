@@ -16,10 +16,19 @@ test('photoKey is the path of a photo in the foodie API', () => {
   assert.equal(photoKey(ID), `/photos/${ID}`);
 });
 
-test('photoIds lists each photo that the doc names, one time', () => {
+test('photoIds lists each photo that the doc names, of places and dishes, one time', () => {
   const other = 'b'.repeat(64);
-  const doc = { version: 1, places: [{ photo: ID }, { photo: null }, { photo: ID }, { photo: other }] };
-  assert.deepEqual(photoIds(doc), [ID, other]);
+  const dish = 'c'.repeat(64);
+  const doc = {
+    version: 1,
+    places: [
+      { photo: ID, dishes: [{ photo: dish }, { photo: null }] },
+      { photo: null, dishes: [] },
+      { photo: ID, dishes: [{ photo: ID }] },
+      { photo: other, dishes: [{ photo: dish }] },
+    ],
+  };
+  assert.deepEqual(photoIds(doc), [ID, dish, other]);
   assert.deepEqual(photoIds({ version: 1, places: [] }), []);
 });
 

@@ -33,7 +33,7 @@ npm test          # node:test; starts a throwaway postgres:17-alpine with Docker
 - `PUT /v1/photos/<sha256>` raw JPEG or WebP (by magic bytes), at most 307200 bytes → 201 new,
   200 already stored; 413 `too_large`, 415 `unsupported_type`, 422 `hash_mismatch`.
 - `GET /v1/photos/<sha256>` → the bytes, `Cache-Control: private, max-age=31536000, immutable`.
-- Once a day the API deletes the photos that no live place names and that nothing named for 30 days.
+- Once a day the API deletes the photos that no live place or dish names and that nothing named for 30 days.
 - An error is `application/problem+json`: `{ type: "urn:foodie:problem:<code>", status, code }`,
   `code` one of `unauthorized`, `access_pending`, `access_revoked`, `bad_request`, `not_found`,
   `too_large`, `unsupported_type`, `hash_mismatch`.

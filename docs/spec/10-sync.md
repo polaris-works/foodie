@@ -37,7 +37,7 @@ The records that carry the places doc between the app and the foodie API. Its fi
   queues in `pwa-foodie.outbox` one change for each record that differs, with a new `changeId`.
   A removed place or dish is a tombstone, and a removed place tombstones its dishes. A device
   that is not bound queues nothing. A doc that the sync brings queues nothing.
-- **SYN-6** A sync pushes the outbox, at most 500 changes in one request. A `place` change that
+- **SYN-6** A sync pushes the outbox, at most 500 changes in one request. A `place` or `dish` change that
   names a photo still waiting for its upload (SYN-12) is not sent and stays in the outbox. An `applied` or
   `duplicate` change leaves the outbox; a `rejected` one leaves it for `pwa-foodie.rejected`,
   with its fields. Any other change, and a change queued during the request, stays.

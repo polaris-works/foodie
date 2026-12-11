@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- Un plato puede tener foto, como un sitio: añádela en la ficha del plato. Se ve en la lista de platos y en el resultado de la ruleta cuando sale un plato.
 
 ## 0.5.0 - 2026-12-11
 

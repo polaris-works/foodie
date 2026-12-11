@@ -39,13 +39,13 @@ test('addDish appends a dish to its place only, and the input is unchanged', () 
   const first = addDish(state, 'p1', { name: ' Tacos ', price: 1450, star: true, rating: 4, note: ' good ' }, 'd1');
   assert.equal(first.error, undefined);
   assert.deepEqual(dishOf(first.state, 'p1'), [
-    { id: 'd1', name: 'Tacos', price: 1450, star: true, rating: 4, note: 'good' },
+    { id: 'd1', name: 'Tacos', price: 1450, star: true, rating: 4, note: 'good', photo: null },
   ]);
   assert.deepEqual(dishOf(first.state, 'p2'), []);
   assert.deepEqual(state, snapshot);
   const second = addDish(first.state, 'p1', { name: 'Flan' }, 'd2');
   assert.deepEqual(dishOf(second.state, 'p1').map((dish) => dish.id), ['d1', 'd2']);
-  assert.deepEqual(dishOf(second.state, 'p1')[1], { id: 'd2', name: 'Flan', price: null, star: false, rating: null, note: '' });
+  assert.deepEqual(dishOf(second.state, 'p1')[1], { id: 'd2', name: 'Flan', price: null, star: false, rating: null, note: '', photo: null });
 });
 
 test('a dish without an id gets a fresh one', () => {
@@ -90,12 +90,18 @@ test('editDish and deleteDish change one dish', () => {
   const state = addDish(withDish(), 'p1', { name: 'Flan', price: 500 }, 'd2').state;
   const edited = editDish(state, 'p1', 'd1', { name: 'Tacos al pastor', star: true });
   assert.equal(edited.error, undefined);
-  assert.deepEqual(dishOf(edited.state, 'p1')[0], { id: 'd1', name: 'Tacos al pastor', price: null, star: true, rating: null, note: '' });
+  assert.deepEqual(dishOf(edited.state, 'p1')[0], { id: 'd1', name: 'Tacos al pastor', price: null, star: true, rating: null, note: '', photo: null });
   assert.deepEqual(dishOf(edited.state, 'p1')[1], dishOf(state, 'p1')[1]);
   assert.equal(dishOf(state, 'p1')[0].name, 'Tacos');
   const cleared = editDish(edited.state, 'p1', 'd1', { price: null, rating: 3 });
   assert.equal(dishOf(cleared.state, 'p1')[0].name, 'Tacos al pastor');
   assert.equal(dishOf(cleared.state, 'p1')[0].rating, 3);
+  const photo = 'a'.repeat(64);
+  const pictured = editDish(cleared.state, 'p1', 'd1', { photo });
+  assert.equal(dishOf(pictured.state, 'p1')[0].photo, photo);
+  assert.equal(dishOf(editDish(pictured.state, 'p1', 'd1', { rating: 4 }).state, 'p1')[0].photo, photo);
+  assert.equal(dishOf(editDish(pictured.state, 'p1', 'd1', { photo: null }).state, 'p1')[0].photo, null);
+  assert.equal(dishOf(addDish(base(), 'p1', { name: 'X', photo: 'not-a-hash' }, 'x').state, 'p1')[0].photo, null);
   const removed = deleteDish(state, 'p1', 'd1');
   assert.deepEqual(dishOf(removed.state, 'p1').map((dish) => dish.id), ['d2']);
   assert.equal(dishOf(state, 'p1').length, 2);

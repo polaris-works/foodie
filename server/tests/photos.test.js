@@ -83,25 +83,29 @@ test("get of another user's photo is 404", async () => {
   assert.equal(await code(response), 'not_found');
 });
 
-test('prunePhotos keeps a named photo and deletes one unnamed for 31 days', async () => {
+test('prunePhotos keeps a photo that a place or a dish names and deletes one unnamed for 31 days', async () => {
   const named = jpeg(64, 20);
   const unnamed = jpeg(64, 21);
   const fresh = jpeg(64, 22);
-  for (const bytes of [named, unnamed, fresh]) assert.equal((await put('u-prune', sha(bytes), bytes)).status, 201);
+  const dishNamed = jpeg(64, 23);
+  for (const bytes of [named, unnamed, fresh, dishNamed]) assert.equal((await put('u-prune', sha(bytes), bytes)).status, 201);
   const pushed = await fetch(`${server.base}/v1/sync/push`, {
     method: 'POST',
     headers: { authorization: 'Bearer u-prune', 'content-type': 'application/json' },
-    body: JSON.stringify({ changes: [{ changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(named) }, deleted: false, schemaVersion: 2 }] }),
+    body: JSON.stringify({ changes: [
+      { changeId: crypto.randomUUID(), kind: 'place', key: 'p1', data: { id: 'p1', name: 'Bar', photo: sha(named) }, deleted: false, schemaVersion: 2 },
+      { changeId: crypto.randomUUID(), kind: 'dish', key: 'p1/d1', data: { id: 'd1', name: 'Tacos', price: null, placeId: 'p1', photo: sha(dishNamed) }, deleted: false, schemaVersion: 2 },
+    ] }),
   });
-  assert.equal((await pushed.json()).results[0].status, 'applied');
+  assert.deepEqual((await pushed.json()).results.map((result) => result.status), ['applied', 'applied']);
   await db.ownerPool.query(
     "UPDATE photos SET last_named_at = now() - interval '31 days' WHERE user_id = 'u-prune' AND id = ANY($1)",
-    [[sha(named), sha(unnamed)]],
+    [[sha(named), sha(unnamed), sha(dishNamed)]],
   );
 
   await prunePhotos(db.appPool, new Date());
   const { rows } = await db.appPool.query("SELECT id FROM photos WHERE user_id = 'u-prune' ORDER BY id");
-  assert.deepEqual(rows.map((row) => row.id).sort(), [sha(named), sha(fresh)].sort());
+  assert.deepEqual(rows.map((row) => row.id).sort(), [sha(named), sha(fresh), sha(dishNamed)].sort());
 });
 
 test('a push of a place that names a photo marks it as named now', async () => {

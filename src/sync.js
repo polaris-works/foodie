@@ -108,8 +108,8 @@ export const syncState = (storage) => {
   };
 };
 
-// SYN-6: a place change that names a photo still in `waiting` (not uploaded) stays in the outbox.
-const held = (waiting) => ({ kind, data, deleted }) => kind === 'place' && !deleted && waiting.includes(data?.photo);
+// SYN-6: a place or dish change that names a photo still in `waiting` (not uploaded) stays in the outbox.
+const held = (waiting) => ({ data, deleted }) => !deleted && waiting.includes(data?.photo);
 
 // The session ended: the refresh was refused, or the fresh token was refused too.
 const ENDED = Symbol('ended');

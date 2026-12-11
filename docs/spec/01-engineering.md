@@ -16,7 +16,7 @@
 | `src/storage.js` | Load, save, validation hook, export, import, device preferences | `config`, `filters` |
 | `src/install.js` | The install offer state machine | nothing |
 | `src/cuisines.js` | The kinds of food of a place and their emoji (PLC-6) | nothing |
-| `src/dishes.js` | Pure dish operations and the price parse (PLC-11 to PLC-14) | `places` |
+| `src/dishes.js` | Pure dish operations and the price parse (PLC-11 to PLC-14) | `places`, `photos` |
 | `src/filters.js` | The filters of places and dishes, the search, the order and the distance chip (PLC-15 to PLC-19, LOC-9) | `cuisines`, `geo`, `dishes` |
 | `src/roulette.js` | The candidates of the wheel, the draw, the landing angle and the colour of a segment (RUL-1 to RUL-9, RUL-11) | `filters`, `cuisines` |
 | `src/geo.js` | The location check, the read of a map link, distances and the route link (LOC-1 to LOC-6) | nothing |

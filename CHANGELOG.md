@@ -4,7 +4,11 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- A dish has a `photo` (PLC-2, PLC-13, PLC-41): the dish sheet has the photo field of the place
+  sheet (`#dish-photo-*`; the field code of `src/ui/place.js` now serves both sheets), a dish row
+  starts with a thumbnail (`dish-row-photo`), and the Dishes result of the roulette shows it in its
+  tile (RUL-14). `photoIds` names dish photos, a dish change that names an unuploaded photo stays
+  in the outbox (SYN-6), and the API marks and keeps photos that dish records name.
 
 ## 0.5.0 - 2026-12-11
 

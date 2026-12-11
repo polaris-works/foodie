@@ -17,8 +17,8 @@ const PAIR_DIGITS = 5;
 // The tier, the rating, the location and the photo that the place sheet holds until Save. `photo` is
 // the stored id, `file` a picked picture that Save shrinks and stores, `preview` its blob URL.
 const draft = { tier: DEFAULT_TIER, rating: null, location: null, photo: null, file: null, preview: null };
-// The rating that the dish sheet holds until Save.
-const dishDraft = { rating: null };
+// The rating and the photo that the dish sheet holds until Save, as in `draft`.
+const dishDraft = { rating: null, photo: null, file: null, preview: null };
 // The data was asked to persist in this start (UX PWA-5).
 let persistAsked = false;
 
@@ -90,15 +90,17 @@ export const priceInput = (cents) =>
 const rated = (rating) =>
   el('span', { className: 'place-rating', title: t('place.rated', { rating }) }, [icon('star', 'small'), el('span', { textContent: String(rating) })]);
 
-// A dish: the star of a star dish, the name, the rating and the note, the price. A tap edits it.
+// A dish: its photo, the star of a star dish, the name, the rating and the note, the price. A tap edits it.
 const dishRow = (dish) => {
   const star = icon('star', 'small');
   star.removeAttribute('aria-hidden');
   star.setAttribute('role', 'img');
   star.setAttribute('aria-label', t('dish.starred'));
+  const photo = photoSrc(dish.photo);
   const meta = [...(dish.rating === null ? [] : [rated(dish.rating)]), ...(dish.note ? [el('span', { className: 'dish-row-note', textContent: dish.note })] : [])];
   const node = el('li', { className: 'dish-row' }, [
     el('button', { className: 'dish-row-open', type: 'button', onclick: () => openDishSheet(dish.id) }, [
+      ...(photo ? [el('img', { className: 'dish-row-photo', src: photo, alt: '' })] : []),
       ...(dish.star ? [star] : []),
       el('span', { className: 'dish-row-text' }, [
         el('span', { className: 'dish-row-name', textContent: dish.name }),
@@ -125,10 +127,57 @@ const pairText = (location) =>
 // Opens the detail of a place in Explore, from any section.
 export const openPlace = (id) => go({ view: 'explore', placeId: id });
 
-const setPreview = (file) => {
-  if (draft.preview) URL.revokeObjectURL(draft.preview);
-  draft.file = file;
-  draft.preview = file ? URL.createObjectURL(file) : null;
+// The photo field of a sheet (PLC-25, PLC-41): `prefix` names its elements, `held` is the draft of the sheet.
+const setPreview = (held, file) => {
+  if (held.preview) URL.revokeObjectURL(held.preview);
+  held.file = file;
+  held.preview = file ? URL.createObjectURL(file) : null;
+};
+
+// With no photo, the tile Add a photo; with one, the photo, Replace and Remove.
+const renderPhoto = (prefix, held) => {
+  const photo = held.preview ?? (held.photo ? photoSrc(held.photo) : null);
+  const hasPhoto = Boolean(held.file || held.photo);
+  $(`${prefix}-photo-add`).hidden = hasPhoto;
+  $(`${prefix}-photo-preview`).hidden = !hasPhoto;
+  $(`${prefix}-photo-actions`).hidden = !hasPhoto;
+  if (photo) $(`${prefix}-photo-preview`).src = photo;
+  else $(`${prefix}-photo-preview`).removeAttribute('src');
+};
+
+const bindPhoto = (prefix, held) => {
+  for (const id of [`${prefix}-photo-file`, `${prefix}-photo-replace`]) {
+    $(id).addEventListener('change', (event) => {
+      const [file] = event.target.files;
+      event.target.value = '';
+      if (!file) return;
+      setPreview(held, file);
+      renderSheet();
+    });
+  }
+  $(`${prefix}-photo-remove`).addEventListener('click', () => {
+    setPreview(held, null);
+    held.photo = null;
+    renderSheet();
+  });
+};
+
+// PLC-37: the picked picture is shrunk and stored only on Save. Resolves to false when the save stops:
+// the shrink failed, or the sheet `sheet` closed during it.
+const keepPhoto = async (held, form, sheet) => {
+  if (!held.file) return true;
+  const save = form.querySelector('[type="submit"]');
+  save.disabled = true;
+  try {
+    held.photo = await storePhoto((await shrinkPhoto(held.file)).blob);
+    setPreview(held, null);
+  } catch (error) {
+    apply({ error: error?.key ? error : { key: 'error.notSaved' } });
+    return false;
+  } finally {
+    save.disabled = false;
+  }
+  return ui.sheet === sheet;
 };
 
 export const openPlaceSheet = (id = null) => {
@@ -152,7 +201,7 @@ export const openPlaceSheet = (id = null) => {
   $('location-link').value = '';
   fieldError('place-name', null);
   fieldError('location-link', null);
-  setPreview(null);
+  setPreview(draft, null);
   Object.assign(draft, { tier: place?.tier ?? DEFAULT_TIER, rating: place?.rating ?? null, location: place?.location ?? null, photo: place?.photo ?? null, file: null });
   // Before the render, which hides the add button: the open keeps it as the control to go back to.
   openLayer($('place-sheet'), { close: closePlaceSheet, focus: $('place-name') });
@@ -160,7 +209,7 @@ export const openPlaceSheet = (id = null) => {
 };
 
 export const closePlaceSheet = () => {
-  setPreview(null);
+  setPreview(draft, null);
   ui.sheet = null;
   ui.editing = null;
   render();
@@ -181,7 +230,8 @@ export const openDishSheet = (dishId = null) => {
   $('dish-star').checked = dish?.star ?? false;
   $('dish-note').value = dish?.note ?? '';
   $('dish-delete').hidden = !dish;
-  dishDraft.rating = dish?.rating ?? null;
+  setPreview(dishDraft, null);
+  Object.assign(dishDraft, { rating: dish?.rating ?? null, photo: dish?.photo ?? null });
   fieldError('dish-name', null);
   fieldError('dish-price', null);
   openLayer($('dish-sheet'), { close: closeDishSheet, focus: $('dish-name') });
@@ -189,6 +239,7 @@ export const openDishSheet = (dishId = null) => {
 };
 
 export const closeDishSheet = () => {
+  setPreview(dishDraft, null);
   ui.sheet = null;
   ui.dishId = null;
   render();
@@ -226,14 +277,8 @@ const renderSheet = () => {
   });
   markRating('place-form', draft.rating);
   markRating('dish-form', dishDraft.rating);
-  // PLC-25: with no photo, the tile Add a photo; with one, the photo, Replace and Remove.
-  const photo = draft.preview ?? (draft.photo ? photoSrc(draft.photo) : null);
-  const hasPhoto = Boolean(draft.file || draft.photo);
-  $('place-photo-add').hidden = hasPhoto;
-  $('place-photo-preview').hidden = !hasPhoto;
-  $('place-photo-actions').hidden = !hasPhoto;
-  if (photo) $('place-photo-preview').src = photo;
-  else $('place-photo-preview').removeAttribute('src');
+  renderPhoto('place', draft);
+  renderPhoto('dish', dishDraft);
   $('place-location').textContent = pairText(draft.location);
   $('location-clear').disabled = !draft.location;
   $('location-apply').disabled = !$('location-link').value.trim();
@@ -340,38 +385,11 @@ export const bind = () => {
     event.preventDefault();
     applyLink();
   });
-  for (const id of ['place-photo-file', 'place-photo-replace']) {
-    $(id).addEventListener('change', (event) => {
-      const [file] = event.target.files;
-      event.target.value = '';
-      if (!file) return;
-      setPreview(file);
-      renderSheet();
-    });
-  }
-  $('place-photo-remove').addEventListener('click', () => {
-    setPreview(null);
-    draft.photo = null;
-    renderSheet();
-  });
+  bindPhoto('place', draft);
+  bindPhoto('dish', dishDraft);
   $('place-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    // PLC-37: the picked picture is shrunk and stored only on Save.
-    if (draft.file) {
-      const save = $('place-form').querySelector('[type="submit"]');
-      save.disabled = true;
-      try {
-        draft.photo = await storePhoto((await shrinkPhoto(draft.file)).blob);
-        setPreview(null);
-      } catch (error) {
-        apply({ error: error?.key ? error : { key: 'error.notSaved' } });
-        return;
-      } finally {
-        save.disabled = false;
-      }
-      // The sheet may have closed during the shrink.
-      if (ui.sheet !== 'place') return;
-    }
+    if (!(await keepPhoto(draft, $('place-form'), 'place'))) return;
     const fields = {
       name: $('place-name').value,
       cuisine: $('place-cuisine').value,
@@ -402,8 +420,9 @@ export const bind = () => {
   $('dish-close').addEventListener('click', closeDishSheet);
   bindSheetDrag($('dish-sheet'), { close: closeDishSheet });
   $('dish-delete').addEventListener('click', removeDish);
-  $('dish-form').addEventListener('submit', (event) => {
+  $('dish-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!(await keepPhoto(dishDraft, $('dish-form'), 'dish'))) return;
     const typed = parsePrice($('dish-price').value);
     const fields = {
       name: $('dish-name').value,
@@ -411,6 +430,7 @@ export const bind = () => {
       star: $('dish-star').checked,
       rating: dishDraft.rating,
       note: $('dish-note').value,
+      photo: dishDraft.photo,
     };
     const result = ui.dishId ? editDish(state, ui.placeId, ui.dishId, fields) : addDish(state, ui.placeId, fields);
     // The name and the price errors show under their fields, both at once; focus goes to the first.

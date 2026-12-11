@@ -18,7 +18,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   dishes, created }`. `location` is `null` or `{ lat, lng }`, `rating` is `null` or an integer
   from 1 to 5, `photo` is `null` or the lowercase hex SHA-256 of a photo (64 characters; any
   other value is `null`), and `created` is an ISO date string. A dish is `{ id, name, price,
-  star, rating, note }`, and `price` is `null` or integer cents.
+  star, rating, note, photo }`, `price` is `null` or integer cents, and `photo` is as for a place.
 - **PLC-3** `normalizePlaces` accepts a doc of version 1 or 2 whose places have a non-empty id and a
   name that is not blank, and no place id two times. The dishes of a place have a non-empty id, a
   name that is not blank, a price that is `null` or a whole number of cents of 0 or more, and no
@@ -87,9 +87,11 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   or a name that is not text, is `error.dishNameRequired`. A name of more than 80 characters is
   `error.dishNameTooLong`. A note of more than 280 characters is `error.noteTooLong`. A price that
   is not `null` or an integer from 0 to `MAX_PRICE` is `error.priceInvalid`.
-- **PLC-13** The defaults of a dish: `price` and `rating` are `null`, `star` is off, `note` is
-  empty. A rating that is not an integer from 1 to 5 is `null`. `star` is on only for `true`.
-  `editDish` keeps a field that is not given and checks the others as PLC-12 says. `deleteDish`
+- **PLC-13** The defaults of a dish: `price`, `rating` and `photo` are `null`, `star` is off, `note` is
+  empty. A rating that is not an integer from 1 to 5 is `null`. A photo that is not a photo id
+  (PLC-2) is `null`. `star` is on only for `true`.
+  `editDish` keeps a field that is not given and checks the others as PLC-12 says; a `photo` of
+  `null` removes the photo. `deleteDish`
   removes one dish.
 - **PLC-14** An unknown place is `error.placeMissing`, as PLC-10 says. A dish id that is not in
   its place is `error.dishMissing`. In both cases the state is the same object. `sortDishes`
@@ -143,7 +145,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   show **Delete** (PLC-26).
 - **PLC-24** The detail shows the large tile, the name, `place.meta`, the tier, the distance from a
   fresh fix (LOC-6, LOC-7) and the rating, the heart, **Route**, **Edit**, **Delete**, the note,
-  and the dishes, star dishes first (`sortDishes`). A dish shows its star, its name, its rating,
+  and the dishes, star dishes first (`sortDishes`). A dish shows its photo (PLC-41), its star, its name, its rating,
   its note on one line and its price in EUR in the language of the screen
   (`Intl.NumberFormat`, so 1450 is `14,50 €` in Spanish and `€14.50` in English). With no dish it
   shows `place.noDishes`. **Back** and Escape close it.
@@ -178,7 +180,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **PLC-29** **Route** is a link to `routeUrl` of the location, opened in a new tab with
   `rel="noopener"`. It is hidden when the place has no location.
 - **PLC-30** **Add dish**, beside the title of the dishes, opens the dish sheet of a new dish, and
-  a tap on a dish opens it to edit. The sheet has a name (80 characters), a price (a text field
+  a tap on a dish opens it to edit. The sheet has first a photo (PLC-41), then a name (80 characters), a price (a text field
   read by `parsePrice`; the field of a dish to edit shows the price with two decimals in the
   language of the screen), **Star dish** (a switch), a rating (five stars; a tap on the current
   rating clears it) and a note (280 characters). The form is `novalidate`. **Save** runs `addDish`
@@ -232,6 +234,12 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   database `pwa-foodie-photos` (store `photos`, keyed by the id), marks it for upload (store
   `uploads`) and gives its id, the lowercase hex SHA-256 of the bytes (`isPhotoId`). **Delete all
   data** deletes the database too (SET-2).
+- **PLC-41** A dish has a photo too. The dish sheet has the photo field of PLC-37, with the same
+  texts, the same shrink on **Save** and the same errors. In the detail, a dish with a photo
+  starts its row with the photo as a square thumbnail (`dish-row-photo`); a dish with no photo,
+  or whose photo is not on the device yet, has no thumbnail. `photoIds` names the photos of the
+  places and of their dishes, so the upload and the download of SYN-12 cover both, and the API
+  keeps a photo that a live dish names as it keeps one of a place.
 
 ## Location
 

@@ -7,7 +7,7 @@ import { toRecords } from '#records';
 import { PLACES_KEY, mergePlaces } from '#places';
 import { AuthError } from '#auth';
 
-const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: 350, star: false, rating: null, note: '', ...extra });
+const dish = (id, extra = {}) => ({ id, name: `Dish ${id}`, price: 350, star: false, rating: null, note: '', photo: null, ...extra });
 const place = (id, extra = {}) => ({
   id, name: `Place ${id}`, cuisine: 'other', area: '', tier: 2, location: null, favorite: false, rating: null,
   note: '', photo: null, dishes: [], created: '2026-11-09T12:00:00.000Z', ...extra,
@@ -263,6 +263,16 @@ test('a place change that names an unuploaded photo stays in the outbox', async 
   const after = await syncOnce({ fetch: api.fetch, storage, session: SESSION, doc: result.doc, waiting: [] });
   assert.equal(after.pushed, 1);
   assert.equal(api.records.get('place:p1').data.photo, PHOTO);
+});
+
+test('a dish change that names an unuploaded photo stays in the outbox', async () => {
+  const api = server();
+  const storage = memory({ [BOUND_KEY]: 'u1' });
+  const doc = docOf(place('p1', { dishes: [dish('d1', { photo: PHOTO }), dish('d2')] }));
+  queueChanges(storage, docOf(), doc);
+  await syncOnce({ fetch: api.fetch, storage, session: SESSION, doc, waiting: [PHOTO] });
+  assert.deepEqual(json(storage, OUTBOX_KEY).map(({ kind, key }) => `${kind}:${key}`), ['dish:p1/d1']);
+  assert.deepEqual([...api.records.keys()].sort(), ['dish:p1/d2', 'place:p1']);
 });
 
 test('import while signed in queues no tombstone', () => {

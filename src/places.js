@@ -120,6 +120,7 @@ export const cleanDish = (dish) => ({
   star: dish.star === true,
   rating: cleanRating(dish.rating),
   note: text(dish.note),
+  photo: isPhotoId(dish.photo) ? dish.photo : null,
 });
 
 export const validPlace = (place) =>

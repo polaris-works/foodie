@@ -1,10 +1,11 @@
 import { LIMITS, findPlace } from '#places';
+import { isPhotoId } from '#photos';
 
 // The dishes of a place. A price is integer cents or null.
 export const MAX_PRICE = 99999;
 
 const PRICE_PATTERN = /^(\d+)(?:[.,](\d{1,2}))?$/;
-const FIELDS = ['name', 'price', 'star', 'rating', 'note'];
+const FIELDS = ['name', 'price', 'star', 'rating', 'note', 'photo'];
 
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 const inRange = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
@@ -29,7 +30,8 @@ const checkFields = (fields) => {
   if (note.length > LIMITS.note) return { error: { key: 'error.noteTooLong', params: { max: LIMITS.note } } };
   if (price !== null && !inRange(price, 0, MAX_PRICE)) return invalidPrice();
   return {
-    clean: { name, price, star: fields.star === true, rating: inRange(fields.rating, 1, 5) ? fields.rating : null, note },
+    clean: { name, price, star: fields.star === true, rating: inRange(fields.rating, 1, 5) ? fields.rating : null, note,
+      photo: isPhotoId(fields.photo) ? fields.photo : null },
   };
 };
 
@@ -48,7 +50,8 @@ export const addDish = (state, placeId, fields, id = crypto.randomUUID()) => {
   return withDishes(state, placeId, [...place.dishes, { id, ...clean }]);
 };
 
-// `fields` may hold only some of name, price, star, rating, note; the rest is kept.
+// `fields` may hold only some of name, price, star, rating, note, photo; the rest is kept. A photo of
+// `null` removes it.
 export const editDish = (state, placeId, dishId, fields) => {
   const place = findPlace(state, placeId);
   if (!place) return missingPlace(state);

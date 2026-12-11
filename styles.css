@@ -723,7 +723,8 @@
      @part place-dishes-title  The title above the dishes.
      @part dish-list         The dishes. A deleted row closes before it leaves.
      @part dish-row          One dish, a rounded row on --surface.
-     @part dish-row-open     The button that edits the dish: a star for a star dish, the text and the price.
+     @part dish-row-open     The button that edits the dish: the photo, a star for a star dish, the text and the price.
+     @part dish-row-photo    The photo of a dish, a square thumbnail at the start. Absent with no photo.
      @part dish-row-text     The name, then the rating and the note.
      @part dish-row-name     The name of a dish.
      @part dish-row-meta     The rating and the note of a dish, in muted text.
@@ -821,6 +822,14 @@
     flex: none;
     color: var(--primary);
     fill: currentColor;
+  }
+
+  .dish-row-photo {
+    flex: none;
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: var(--radius-m);
+    object-fit: cover;
   }
 
   .dish-row-text {

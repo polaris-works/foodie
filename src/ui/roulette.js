@@ -70,7 +70,8 @@ const renderResult = (entry) => {
   const { place, dish } = entry;
   const fix = currentFix();
   const km = fix && place.location ? distanceKm(fix.location, place.location) : null;
-  tile(place, $('roulette-result-tile'));
+  // RUL-14: a dish shows its own photo over the emoji of the cuisine; a place shows none.
+  tile(dish ? { ...place, photo: dish.photo } : place, $('roulette-result-tile'), { withPhoto: Boolean(dish) });
   $('roulette-result-name').textContent = dish ? dish.name : place.name;
   $('roulette-result-place').hidden = !dish;
   $('roulette-result-place').textContent = dish ? t('roulette.at', { place: place.name }) : '';

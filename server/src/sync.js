@@ -52,7 +52,7 @@ const apply = async (pool, userId, change, data) => {
     );
     const revision = rows[0].revision;
     await client.query('UPDATE applied_changes SET revision = $1 WHERE change_id = $2', [revision, change.changeId]);
-    if (change.kind === 'place' && PHOTO.test(data.photo ?? '')) {
+    if (PHOTO.test(data.photo ?? '')) {
       await client.query('UPDATE photos SET last_named_at = now() WHERE user_id = $1 AND id = $2', [userId, data.photo]);
     }
     await client.query('COMMIT');

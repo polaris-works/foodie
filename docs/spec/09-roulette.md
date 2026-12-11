@@ -61,7 +61,8 @@ The wheel that picks a place or a dish from the ones that pass the filters. Its 
   `roulette.emptyDishes` by the mode, with
   **See my places**, which goes to Explore. With one candidate the wheel hides and that candidate
   is the result at once, with no **Spin again**.
-- **RUL-14** The result card shows the cuisine tile, the name (the dish name for a dish), for a
+- **RUL-14** The result card shows the cuisine tile (for a dish with a photo, the photo of the dish
+  over it, as PLC-41; a place shows no photo there), the name (the dish name for a dish), for a
   dish `roulette.at` with its place, the cuisine and the area, the tier, the distance from a fresh
   fix and the rating, and for a dish with a price that price. **Let's go** opens the route link of
   the place (LOC-4, as PLC-29) in a new tab; with no location it has no address and is disabled. **Open**
