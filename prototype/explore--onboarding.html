@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foodie prototype · Explore with the walkthrough open</title>
+<link rel="stylesheet" href="/vendor/design-system/design-system.css">
+<link rel="stylesheet" href="css/styles.css">
+<script src="mock.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<!-- Seeded from the live app (npm run serve) on 2026-12-11. This page is now the design source: edit it here. -->
+<a class="skip-link" href="#main" data-i18n="app.skip">Skip to content</a>
+<header class="app-header" inert="">
+      <div class="app-header-text">
+        <h1 id="title" class="app-header-title" tabindex="-1">Explore</h1>
+        <p id="subtitle" class="app-header-subtitle">
+</p>
+      </div>
+    </header>
+<main id="main" inert="">
+      <section id="explore" class="pane">
+        <div class="pane-list">
+          <label class="field-label explore-search-label" for="explore-query" data-i18n="explore.searchLabel" hidden="">Search</label>
+          <input id="explore-query" class="input explore-search" type="search" autocomplete="off" data-i18n-attr="placeholder:explore.search" placeholder="Search places, dishes or cuisines" hidden="">
+          <div id="explore-filters" class="cluster scroll filter-bar" role="group" data-i18n-attr="aria-label:filter.label" aria-label="Filters" hidden="">
+</div>
+          <div id="explore-decide" class="decide" role="region" aria-labelledby="explore-decide-title" hidden="">
+            <div class="decide-text">
+<p class="decide-kicker" data-i18n="explore.decideKicker">Quick decision</p>
+<h2 id="explore-decide-title" class="decide-title" data-i18n="explore.decideTitle">Can't decide?</h2>
+<p class="decide-lead" data-i18n="explore.decideText">Spin the roulette over the places of these filters.</p>
+<button id="explore-spin" class="button tonal decide-go" type="button">
+<span data-i18n="explore.decideSpin">Go to the roulette</span>
+</button>
+</div>
+            <span class="decide-badge" aria-hidden="true">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#wheel">
+</use>
+</svg>
+</span>
+          </div>
+          <ul id="place-list" class="place-list">
+</ul>
+          <p id="explore-none" class="empty-state inline" data-i18n="explore.noMatch" hidden="">No place matches the search or the filters.</p>
+          <div id="explore-empty" class="empty-state">
+            <h2 class="empty-state-title" data-i18n="explore.emptyTitle">No places yet</h2>
+            <p data-i18n="explore.empty">Add the restaurants that you like and their star dishes.</p>
+            <button id="explore-add" class="button primary" type="button" data-i18n="explore.add">Add place</button>
+          </div>
+        </div>
+        <article id="place-detail" class="pane-detail">
+          <button id="place-back" class="button quiet pane-back" type="button" data-i18n="place.back">Back</button>
+          <p id="place-pick" class="empty-state inline" data-i18n="place.pick">Pick a place.</p>
+          <div id="place-view" class="place-view" hidden="">
+            <header class="place-head">
+              <span id="place-tile" class="place-tile large">
+</span>
+              <div class="place-head-text">
+                <h2 id="place-title" class="place-title">
+</h2>
+                <p id="place-meta" class="place-meta">
+</p>
+                <p id="place-facts" class="place-facts">
+</p>
+              </div>
+              <button id="place-fav" class="button icon place-fav" type="button">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#heart">
+</use>
+</svg>
+</button>
+            </header>
+            <div class="cluster">
+              <a id="place-route" class="button tonal" target="_blank" rel="noopener" hidden="">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#route">
+</use>
+</svg>
+<span data-i18n="place.route">Route</span>
+</a>
+              <button id="place-edit" class="button outline" type="button" data-i18n="place.edit">Edit</button>
+              <button id="place-delete" class="button outline danger" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="place.delete">Delete</span>
+</button>
+            </div>
+            <p id="place-remark" class="place-remark">
+</p>
+            <div class="place-dishes-head">
+<h3 class="place-dishes-title" data-i18n="place.dishes">Dishes</h3>
+<button id="dish-add" class="button outline" type="button" data-i18n="dish.add">Add dish</button>
+</div>
+            <ul id="place-dishes" class="dish-list">
+</ul>
+            <p id="place-no-dishes" class="empty-state inline" data-i18n="place.noDishes">No dishes yet.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="roulette" class="roulette" hidden="">
+        <div id="roulette-mode" class="segmented roulette-mode" role="group" data-i18n-attr="aria-label:roulette.mode" aria-label="What to spin">
+<button class="segment" type="button" data-mode="places" data-i18n="roulette.places">Places</button>
+<button class="segment" type="button" data-mode="dishes" data-i18n="roulette.dishes">Dishes</button>
+</div>
+        <div id="roulette-filters" class="cluster scroll filter-bar" role="group" data-i18n-attr="aria-label:filter.label" aria-label="Filters">
+</div>
+        <div id="roulette-stage" class="roulette-stage">
+          <div id="roulette-board" class="roulette-board">
+            <h2 id="roulette-title" class="roulette-title">
+</h2>
+            <p id="roulette-count" class="roulette-count" hidden="">
+</p>
+            <div id="wheel" class="wheel">
+              <span class="wheel-pointer">
+</span>
+              <div id="wheel-disc" class="wheel-disc" role="img">
+</div>
+              <button id="roulette-spin" class="button wheel-hub" type="button">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#wheel">
+</use>
+</svg>
+<span data-i18n="roulette.spin">Spin</span>
+</button>
+            </div>
+            <p class="roulette-hint" data-i18n="roulette.hint">Tap the centre to decide</p>
+          </div>
+          <article id="roulette-result" class="roulette-result" aria-labelledby="roulette-result-name" hidden="">
+            <p class="roulette-result-kicker" data-i18n="roulette.winner">Decided!</p>
+            <div class="roulette-result-head">
+              <span id="roulette-result-tile" class="place-tile large">
+</span>
+              <div class="roulette-result-text">
+                <h3 id="roulette-result-name" class="roulette-result-name" tabindex="-1">
+</h3>
+                <p id="roulette-result-place" class="roulette-result-place" hidden="">
+</p>
+                <p id="roulette-result-meta" class="roulette-result-meta">
+</p>
+                <p id="roulette-result-facts" class="place-facts">
+</p>
+              </div>
+              <span id="roulette-result-price" class="roulette-result-price" hidden="">
+</span>
+            </div>
+            <a id="roulette-go" class="button primary wide" target="_blank" rel="noopener">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#route">
+</use>
+</svg>
+<span data-i18n="roulette.go">Let's go</span>
+</a>
+            <div class="roulette-result-more">
+              <button id="roulette-open" class="button tonal" type="button" data-i18n="roulette.open">Open</button>
+              <button id="roulette-again" class="button tonal" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#refresh">
+</use>
+</svg>
+<span data-i18n="roulette.again">Spin again</span>
+</button>
+            </div>
+          </article>
+        </div>
+        <div id="roulette-empty" class="empty-state" hidden="">
+          <h2 class="empty-state-title" data-i18n="roulette.emptyTitle">Nothing to spin</h2>
+          <p id="roulette-empty-text">
+</p>
+          <button id="roulette-explore" class="button primary" type="button" data-i18n="roulette.explore">See my places</button>
+        </div>
+      </section>
+
+      <section id="settings" class="settings" hidden="">
+        <div id="account-group">
+          <h2 class="list-group-head" data-i18n="settings.account">Account</h2>
+          <div class="list-group">
+            <div id="account-row" class="settings-row" hidden="">
+<span id="account-email" class="settings-row-label">
+</span>
+</div>
+            <div id="sync-row" class="settings-row" hidden="">
+<span class="settings-row-label" data-i18n="sync.last">Last sync</span>
+<span id="sync-last" class="settings-row-value">
+</span>
+</div>
+            <div id="sync-waiting-row" class="settings-row" hidden="">
+<span class="settings-row-label" data-i18n="sync.waiting">Changes waiting to sync</span>
+<span id="sync-waiting" class="settings-row-value">0</span>
+</div>
+            <div id="sync-refused-row" class="settings-row sync-refused" hidden="">
+<span class="settings-row-label" data-i18n="sync.refused">Changes the server refused</span>
+<span id="sync-refused" class="settings-row-value">0</span>
+</div>
+            <button id="logout" class="settings-row" type="button" hidden="">
+<span class="settings-row-label" data-i18n="account.logout">Log out</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+            <button id="account-login" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="account.signIn">Sign in with Google</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          </div>
+        </div>
+        <h2 class="list-group-head" data-i18n="settings.backup">Backup</h2>
+        <div class="list-group">
+          <button id="export" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.export">Export</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          <button id="import" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.import">Import</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          <button id="reset" class="settings-row danger" type="button">
+<span class="settings-row-label" data-i18n="settings.reset">Delete all data</span>
+</button>
+        </div>
+        <h2 class="list-group-head" data-i18n="settings.preferences">Preferences</h2>
+        <div class="list-group">
+          <div class="settings-row">
+            <span class="settings-row-label" data-i18n="settings.language">Language</span>
+            <span id="language-value" class="settings-row-value">English</span>
+            <span class="chevron" aria-hidden="true">›</span>
+            <select id="language" class="select" data-i18n-attr="aria-label:settings.language" aria-label="Language">
+<option value="">Automatic</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+</select>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label" data-i18n="settings.hand">Hand</span>
+            <span id="hand-value" class="settings-row-value">Right</span>
+            <span class="chevron" aria-hidden="true">›</span>
+            <select id="hand" class="select" data-i18n-attr="aria-label:settings.hand" aria-label="Hand">
+<option value="right">Right</option>
+<option value="left">Left</option>
+</select>
+          </div>
+          <div class="settings-row">
+            <span class="settings-row-label" data-i18n="settings.theme">Theme</span>
+            <span id="theme-value" class="settings-row-value">Automatic</span>
+            <span class="chevron" aria-hidden="true">›</span>
+            <select id="theme" class="select" data-i18n-attr="aria-label:settings.theme" aria-label="Theme">
+<option value="system">Automatic</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+          </div>
+        </div>
+        <h2 class="list-group-head" data-i18n="settings.cuisines">Cooking styles</h2>
+        <div id="cuisine-list" class="list-group">
+<p class="settings-row cuisine-empty">Make your own, such as Brunch or Food trucks. They show first when you pick a cuisine.</p>
+<button id="cuisine-add" class="settings-row" type="button">
+<span class="settings-row-label">Add a cooking style</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+</div>
+        <div id="install-group">
+          <h2 class="list-group-head" data-i18n="settings.app">App</h2>
+          <div class="list-group">
+            <button id="install" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.install">Install the app</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          </div>
+        </div>
+        <h2 class="list-group-head" data-i18n="settings.help">Help</h2>
+        <div class="list-group">
+          <button id="show-onboarding" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.onboarding">Show the introduction</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+          <button id="show-whatsnew" class="settings-row" type="button">
+<span class="settings-row-label" data-i18n="settings.whatsNew">What's new</span>
+<span class="chevron" aria-hidden="true">›</span>
+</button>
+        </div>
+        <footer class="about">
+          <p class="about-line">
+<span id="version">Version 0.3.0 · Dec 11, 12:25 AM</span>
+<span id="version-status" class="version-status" role="status" data-status="current" title="Up to date">
+<svg data-for="checking" class="icon small" aria-hidden="true">
+<use href="icons.svg#refresh">
+</use>
+</svg>
+<svg data-for="current" class="icon small" aria-hidden="true">
+<use href="icons.svg#check-circle">
+</use>
+</svg>
+<svg data-for="outdated" class="icon small" aria-hidden="true">
+<use href="icons.svg#download">
+</use>
+</svg>
+<svg data-for="unknown" class="icon small" aria-hidden="true">
+<use href="icons.svg#offline">
+</use>
+</svg>
+<span id="version-status-text" class="version-status-text">Up to date</span>
+</span>
+</p>
+          <button id="update" class="button accent" type="button" hidden="">
+<span data-i18n="settings.update">Update</span>
+</button>
+        </footer>
+      </section>
+
+      <section id="not-found" hidden="">
+        <div class="empty-state">
+          <p data-i18n="notFound.text">Check the address, or go to one of the sections.</p>
+          <button id="not-found-go" class="button primary" type="button" data-i18n="notFound.go">Go to Explore</button>
+        </div>
+      </section>
+    </main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden="">
+      <span id="toast-text" class="toast-text">
+</span>
+      <button id="toast-action" class="button strong" type="button" hidden="">
+</button>
+      <button id="toast-close" class="button icon" type="button" data-i18n-attr="aria-label:toast.dismiss" hidden="" aria-label="Dismiss">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#close">
+</use>
+</svg>
+</button>
+    </div>
+<button id="fab" class="fab" type="button" data-i18n-attr="aria-label:explore.add" aria-label="Add place" inert="">+</button>
+<nav class="nav-bar" data-i18n-attr="aria-label:nav.label" aria-label="Sections" inert="">
+      <a class="nav-item" href="#/explore" data-view="explore" aria-current="page">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#compass">
+</use>
+</svg>
+        <span data-i18n="nav.explore">Explore</span>
+      </a>
+      <a class="nav-item" href="#/roulette" data-view="roulette">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#wheel">
+</use>
+</svg>
+        <span data-i18n="nav.roulette">Roulette</span>
+      </a>
+      <a class="nav-item" href="#/settings" data-view="settings">
+        <svg class="icon" aria-hidden="true">
+<use href="icons.svg#settings">
+</use>
+</svg>
+        <span data-i18n="nav.settings">Settings</span>
+      </a>
+    </nav>
+<div id="whatsnew-sheet" class="sheet-layer" hidden="">
+      <div id="whatsnew-veil" class="sheet-veil">
+</div>
+      <section id="whatsnew" class="sheet" role="dialog" aria-modal="true" aria-labelledby="whatsnew-title">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="whatsnew-title" class="sheet-title main" data-i18n="whatsNew.title">What's new</h2>
+<button id="whatsnew-close" class="button tonal" type="button" data-i18n="whatsNew.close">Close</button>
+</header>
+        <div id="whatsnew-body" class="sheet-body whatsnew-body">
+</div>
+      </section>
+    </div>
+<div id="place-sheet" class="sheet-layer" hidden="">
+      <div id="place-veil" class="sheet-veil">
+</div>
+      <form id="place-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="place-sheet-title" autocomplete="off" novalidate="">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="place-sheet-title" class="sheet-title main">
+</h2>
+<button id="place-close" class="button tonal" type="button" data-i18n="place.close">Close</button>
+</header>
+        <div class="sheet-body">
+          <fieldset class="place-group photo-group">
+            <legend class="field-label" data-i18n="place.photo">Photo</legend>
+            <label id="place-photo-add" class="photo-add">
+<input id="place-photo-file" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span class="photo-add-title" data-i18n="place.photoAdd">Add a photo</span>
+<span class="photo-add-hint" data-i18n="place.photoHint">Camera or gallery</span>
+</label>
+            <img id="place-photo-preview" class="photo-preview" alt="" hidden="">
+            <div id="place-photo-actions" class="cluster photo-actions" hidden="">
+<label class="button tonal">
+<input id="place-photo-replace" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span data-i18n="place.photoReplace">Replace</span>
+</label>
+<button id="place-photo-remove" class="button outline danger" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="place.photoRemove">Remove</span>
+</button>
+</div>
+          </fieldset>
+          <label class="field">
+<input id="place-name" class="input field-input" type="text" maxlength="80" required="" aria-describedby="place-name-error" data-i18n-attr="placeholder:place.name" placeholder="Name">
+<span class="field-label" data-i18n="place.name">Name</span>
+</label>
+          <p id="place-name-error" class="input-help danger" hidden="">
+</p>
+          <label class="field">
+<select id="place-cuisine" class="select field-input">
+</select>
+<span class="field-label" data-i18n="place.cuisine">Cuisine</span>
+</label>
+          <label class="field">
+<input id="place-area" class="input field-input" type="text" maxlength="60" data-i18n-attr="placeholder:place.area" placeholder="Area or address">
+<span class="field-label" data-i18n="place.area">Area or address</span>
+</label>
+          <fieldset class="place-group">
+            <legend class="field-label" data-i18n="place.tier">Price per person</legend>
+            <div class="segmented tier-picker">
+<button class="segment" type="button" data-tier="1" data-i18n="tier.1" aria-pressed="false">€</button>
+<button class="segment" type="button" data-tier="2" data-i18n="tier.2" aria-pressed="true">€€</button>
+<button class="segment" type="button" data-tier="3" data-i18n="tier.3" aria-pressed="false">€€€</button>
+<button class="segment" type="button" data-tier="4" data-i18n="tier.4" aria-pressed="false">€€€€</button>
+</div>
+          </fieldset>
+          <fieldset class="place-group">
+            <legend class="field-label" data-i18n="place.rating">Your rating</legend>
+            <div class="rating-picker">
+<button class="button icon rating-star" type="button" data-rating="1" aria-pressed="false" aria-label="1 star">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="2" aria-pressed="false" aria-label="2 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="3" aria-pressed="false" aria-label="3 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="4" aria-pressed="false" aria-label="4 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="5" aria-pressed="false" aria-label="5 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+</div>
+          </fieldset>
+          <fieldset class="place-group place-location">
+            <legend class="field-label" data-i18n="location.title">Location</legend>
+            <p id="place-location" class="place-location-pair">No location</p>
+            <div class="cluster">
+<button id="location-here" class="button tonal" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#pin">
+</use>
+</svg>
+<span data-i18n="location.here">Use my position</span>
+</button>
+<button id="location-clear" class="button outline" type="button" data-i18n="location.clear" disabled="">Clear</button>
+</div>
+            <label class="field-label" for="location-link" data-i18n="location.link">Map link or coordinates</label>
+            <div class="input-row">
+<input id="location-link" class="input" type="text" inputmode="url" aria-describedby="location-link-error" data-i18n-attr="placeholder:location.paste" placeholder="Paste a Google Maps link or &quot;lat, lng&quot;">
+<button id="location-apply" class="button primary" type="button" data-i18n="location.apply" disabled="">Apply</button>
+</div>
+            <p id="location-link-error" class="input-help danger" hidden="">
+</p>
+          </fieldset>
+          <label class="field">
+<textarea id="place-note" class="input field-input" maxlength="280" rows="3" data-i18n-attr="placeholder:place.note" placeholder="Note">
+</textarea>
+<span class="field-label" data-i18n="place.note">Note</span>
+</label>
+        </div>
+        <footer class="sheet-foot">
+<button class="button primary wide" type="submit" data-i18n="place.save">Save</button>
+</footer>
+      </form>
+    </div>
+<div id="cuisine-sheet" class="sheet-layer" hidden="">
+      <div id="cuisine-veil" class="sheet-veil">
+</div>
+      <form id="cuisine-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="cuisine-sheet-title" autocomplete="off" novalidate="">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="cuisine-sheet-title" class="sheet-title main">
+</h2>
+<button id="cuisine-close" class="button tonal" type="button" data-i18n="place.close">Close</button>
+</header>
+        <div class="sheet-body">
+          <label class="field">
+<input id="cuisine-name" class="input field-input" type="text" maxlength="80" required="" aria-describedby="cuisine-name-error" data-i18n-attr="placeholder:place.name" placeholder="Name">
+<span class="field-label" data-i18n="place.name">Name</span>
+</label>
+          <p id="cuisine-name-error" class="input-help danger" hidden="">
+</p>
+          <fieldset class="place-group">
+            <legend class="field-label" data-i18n="cuisine.emoji">Emoji</legend>
+            <div id="emoji-grid" class="emoji-grid">
+<button class="emoji-pick" type="button">🍕</button>
+<button class="emoji-pick" type="button">🍔</button>
+<button class="emoji-pick" type="button">🌮</button>
+<button class="emoji-pick" type="button">🌯</button>
+<button class="emoji-pick" type="button">🥙</button>
+<button class="emoji-pick" type="button">🍣</button>
+<button class="emoji-pick" type="button">🍜</button>
+<button class="emoji-pick" type="button">🍝</button>
+<button class="emoji-pick" type="button">🥘</button>
+<button class="emoji-pick" type="button">🍲</button>
+<button class="emoji-pick" type="button">🍛</button>
+<button class="emoji-pick" type="button">🥗</button>
+<button class="emoji-pick" type="button">🥪</button>
+<button class="emoji-pick" type="button">🥖</button>
+<button class="emoji-pick" type="button">🥐</button>
+<button class="emoji-pick" type="button">🥞</button>
+<button class="emoji-pick" type="button">🧇</button>
+<button class="emoji-pick" type="button">🍳</button>
+<button class="emoji-pick" type="button">🥓</button>
+<button class="emoji-pick" type="button">🍗</button>
+<button class="emoji-pick" type="button">🥩</button>
+<button class="emoji-pick" type="button">🍤</button>
+<button class="emoji-pick" type="button">🦐</button>
+<button class="emoji-pick" type="button">🦞</button>
+<button class="emoji-pick" type="button">🐟</button>
+<button class="emoji-pick" type="button">🍱</button>
+<button class="emoji-pick" type="button">🥟</button>
+<button class="emoji-pick" type="button">🥡</button>
+<button class="emoji-pick" type="button">🍙</button>
+<button class="emoji-pick" type="button">🫕</button>
+<button class="emoji-pick" type="button">🧆</button>
+<button class="emoji-pick" type="button">🥮</button>
+<button class="emoji-pick" type="button">🍰</button>
+<button class="emoji-pick" type="button">🍩</button>
+<button class="emoji-pick" type="button">🍪</button>
+<button class="emoji-pick" type="button">🍦</button>
+<button class="emoji-pick" type="button">🧁</button>
+<button class="emoji-pick" type="button">☕</button>
+<button class="emoji-pick" type="button">🧋</button>
+<button class="emoji-pick" type="button">🍷</button>
+<button class="emoji-pick" type="button">🍺</button>
+<button class="emoji-pick" type="button">🍹</button>
+<button class="emoji-pick" type="button">🥤</button>
+<button class="emoji-pick" type="button">🚚</button>
+<button class="emoji-pick" type="button">🌿</button>
+</div>
+            <label class="field">
+<input id="cuisine-emoji" class="input field-input" type="text" maxlength="16" aria-describedby="cuisine-emoji-error" data-i18n-attr="placeholder:cuisine.emojiOther" placeholder="Or type any emoji">
+<span class="field-label" data-i18n="cuisine.emojiOther">Or type any emoji</span>
+</label>
+            <p id="cuisine-emoji-error" class="input-help danger" hidden="">
+</p>
+          </fieldset>
+        </div>
+        <footer class="sheet-foot">
+<button id="cuisine-delete" class="button outline danger" type="button" hidden="">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="place.delete">Delete</span>
+</button>
+<button class="button primary wide" type="submit" data-i18n="place.save">Save</button>
+</footer>
+      </form>
+    </div>
+<div id="dish-sheet" class="sheet-layer" hidden="">
+      <div id="dish-veil" class="sheet-veil">
+</div>
+      <form id="dish-form" class="sheet" role="dialog" aria-modal="true" aria-labelledby="dish-sheet-title" autocomplete="off" novalidate="">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="dish-sheet-title" class="sheet-title main">
+</h2>
+<button id="dish-close" class="button tonal" type="button" data-i18n="dish.close">Close</button>
+</header>
+        <div class="sheet-body">
+          <label class="field">
+<input id="dish-name" class="input field-input" type="text" maxlength="80" required="" aria-describedby="dish-name-error" data-i18n-attr="placeholder:dish.name" placeholder="Dish name">
+<span class="field-label" data-i18n="dish.name">Dish name</span>
+</label>
+          <p id="dish-name-error" class="input-help danger" hidden="">
+</p>
+          <label class="field">
+<input id="dish-price" class="input field-input" type="text" inputmode="decimal" maxlength="12" aria-describedby="dish-price-error" data-i18n-attr="placeholder:dish.priceHint" placeholder="14.50">
+<span class="field-label" data-i18n="dish.price">Price (€)</span>
+</label>
+          <p id="dish-price-error" class="input-help danger" hidden="">
+</p>
+          <label class="switch">
+<span data-i18n="dish.star">Star dish</span>
+<input id="dish-star" class="switch-input" type="checkbox" role="switch">
+</label>
+          <fieldset class="place-group">
+            <legend class="field-label" data-i18n="dish.rating">Your rating</legend>
+            <div class="rating-picker">
+<button class="button icon rating-star" type="button" data-rating="1" aria-pressed="false" aria-label="1 star">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="2" aria-pressed="false" aria-label="2 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="3" aria-pressed="false" aria-label="3 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="4" aria-pressed="false" aria-label="4 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+<button class="button icon rating-star" type="button" data-rating="5" aria-pressed="false" aria-label="5 stars">
+<svg class="icon" aria-hidden="true">
+<use href="icons.svg#star">
+</use>
+</svg>
+</button>
+</div>
+          </fieldset>
+          <label class="field">
+<textarea id="dish-note" class="input field-input" maxlength="280" rows="3" data-i18n-attr="placeholder:dish.note" placeholder="Note">
+</textarea>
+<span class="field-label" data-i18n="dish.note">Note</span>
+</label>
+        </div>
+        <footer class="sheet-foot">
+<button id="dish-delete" class="button outline danger" type="button" hidden="">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="dish.delete">Delete dish</span>
+</button>
+<button class="button primary wide" type="submit" data-i18n="dish.save">Save</button>
+</footer>
+      </form>
+    </div>
+<div id="filter-sheet" class="sheet-layer" hidden="">
+      <div id="filter-veil" class="sheet-veil">
+</div>
+      <section id="filter-dialog" class="sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
+        <div class="sheet-grab">
+</div>
+        <header class="sheet-head">
+<h2 id="filter-sheet-title" class="sheet-title main">
+</h2>
+<button id="filter-close" class="button tonal" type="button" data-i18n="filter.done">Done</button>
+</header>
+        <div class="sheet-body">
+          <div id="filter-price" class="filter-part" hidden="">
+            <fieldset class="place-group">
+              <legend class="field-label" data-i18n="filter.from">From</legend>
+              <div class="segmented tier-picker">
+<button class="segment" type="button" data-from="1" data-i18n="tier.1">€</button>
+<button class="segment" type="button" data-from="2" data-i18n="tier.2">€€</button>
+<button class="segment" type="button" data-from="3" data-i18n="tier.3">€€€</button>
+<button class="segment" type="button" data-from="4" data-i18n="tier.4">€€€€</button>
+</div>
+            </fieldset>
+            <fieldset class="place-group">
+              <legend class="field-label" data-i18n="filter.to">To</legend>
+              <div class="segmented tier-picker">
+<button class="segment" type="button" data-to="1" data-i18n="tier.1">€</button>
+<button class="segment" type="button" data-to="2" data-i18n="tier.2">€€</button>
+<button class="segment" type="button" data-to="3" data-i18n="tier.3">€€€</button>
+<button class="segment" type="button" data-to="4" data-i18n="tier.4">€€€€</button>
+</div>
+            </fieldset>
+          </div>
+          <div id="filter-distance" class="filter-part cluster" hidden="">
+</div>
+          <div id="filter-cuisine" class="filter-part filter-groups" hidden="">
+</div>
+          <form id="filter-max" class="filter-part" autocomplete="off" hidden="">
+            <label class="field-label" for="filter-max-input" data-i18n="filter.maxPrice">Max price</label>
+            <p id="filter-max-hint" class="filter-hint" data-i18n="filter.maxPriceHint">Dishes with no price or a higher price drop out.</p>
+            <div class="input-row">
+<input id="filter-max-input" class="input" type="text" inputmode="decimal" maxlength="12" aria-describedby="filter-max-hint filter-max-input-error" data-i18n-attr="placeholder:dish.priceHint" placeholder="14.50">
+<button class="button primary" type="submit" data-i18n="filter.apply">Apply</button>
+</div>
+            <p id="filter-max-input-error" class="input-help danger" hidden="">
+</p>
+          </form>
+        </div>
+        <footer class="sheet-foot">
+<button id="filter-clear" class="button outline wide" type="button" data-i18n="filter.clear">Clear filter</button>
+</footer>
+      </section>
+    </div>
+<div id="onboarding" class="onboarding" role="dialog" aria-modal="true" data-i18n-attr="aria-label:onboarding.label" aria-label="Introduction">
+      <img class="onboarding-logo" src="./icons/logo.png" alt="">
+      <div id="onboarding-page" class="onboarding-page enter-next">
+        <div class="onboarding-art">
+          <svg data-page="places" viewBox="0 0 240 160" aria-hidden="true" hidden="">
+            <rect class="art-card" x="70" y="16" width="100" height="128" rx="12">
+</rect>
+            <path class="art-accent" d="M120 64s-16-14-16-27a16 16 0 0 1 32 0c0 13-16 27-16 27z">
+</path>
+            <circle class="art-accent" cx="120" cy="37" r="5">
+</circle>
+            <path d="M90 84h60M90 104h44M90 124h36">
+</path>
+            <circle class="art-solid" cx="170" cy="130" r="18">
+</circle>
+            <path class="art-on-solid" d="M170 122v16M162 130h16">
+</path>
+          </svg>
+          <svg data-page="filters" viewBox="0 0 240 160" aria-hidden="true" hidden="">
+            <rect class="art-card" x="40" y="20" width="160" height="120" rx="12">
+</rect>
+            <rect class="art-soft" x="54" y="34" width="40" height="20" rx="10">
+</rect>
+            <rect x="100" y="34" width="46" height="20" rx="10">
+</rect>
+            <rect x="152" y="34" width="34" height="20" rx="10">
+</rect>
+            <path class="art-accent" d="M64 44h20M56 80h72">
+</path>
+            <path d="M128 80h56M56 106h96M56 124h64">
+</path>
+            <circle class="art-solid" cx="128" cy="80" r="8">
+</circle>
+          </svg>
+          <svg data-page="roulette" viewBox="0 0 240 160" aria-hidden="true">
+            <circle class="art-card" cx="120" cy="86" r="56">
+</circle>
+            <path class="art-soft" d="M120 86L92 37.5a56 56 0 0 1 56 0z">
+</path>
+            <path d="M64 86h112M92 37.5l56 97M148 37.5l-56 97">
+</path>
+            <circle class="art-solid" cx="120" cy="86" r="14">
+</circle>
+            <path class="art-solid" d="M111 10h18l-9 16z">
+</path>
+          </svg>
+        </div>
+        <div aria-live="polite">
+          <h2 id="onboarding-title" class="onboarding-title">Spin the roulette</h2>
+          <p id="onboarding-text" class="onboarding-text">In <span class="onboarding-key">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#wheel">
+</use>
+</svg>Roulette</span>, pick <span class="onboarding-key">Places</span> or <span class="onboarding-key">Dishes</span> and tap <span class="onboarding-key">Spin</span>. The roulette chooses for you.</p>
+        </div>
+      </div>
+      <div id="onboarding-dots" class="onboarding-dots" role="img" aria-label="Page 3 of 3">
+<span class="onboarding-dot">
+</span>
+<span class="onboarding-dot">
+</span>
+<span class="onboarding-dot on">
+</span>
+</div>
+      <div class="onboarding-actions">
+        <button id="onboarding-skip" class="button outline quiet" type="button" data-i18n="onboarding.skip" hidden="">Skip</button>
+        <button id="onboarding-next" class="button primary" type="button">Start</button>
+      </div>
+    </div>
+<section id="auth" class="account" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden="">
+      <div id="login" class="account-page" hidden="">
+        <img class="account-logo" src="./icons/logo.png" alt="">
+        <h2 id="login-title" class="account-title" tabindex="-1" data-i18n="account.login.title">Sign in</h2>
+        <p class="account-text" data-i18n="account.login.text">The administrator approves each new account. Offline, your places stay on this device.</p>
+        <button id="login-google" class="button tonal wide" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#google">
+</use>
+</svg>
+<span data-i18n="account.google">Continue with Google</span>
+</button>
+        <p id="login-error" class="input-help danger" role="alert" hidden="">
+</p>
+        <button id="login-offline" class="button accent" type="button" data-i18n="account.offline">Use offline</button>
+      </div>
+      <div id="switch" class="account-page" hidden="">
+        <img class="account-logo" src="./icons/logo.png" alt="">
+        <h2 id="switch-title" class="account-title" tabindex="-1" data-i18n="account.switch.title">Another account</h2>
+        <p id="switch-text" class="account-text">
+</p>
+        <button id="switch-replace" class="button primary wide" type="button" data-i18n="account.switch.replace">Replace the places</button>
+        <button id="switch-cancel" class="button accent" type="button" data-i18n="account.switch.cancel">Cancel and log out</button>
+      </div>
+      <div id="waiting" class="account-page" hidden="">
+        <svg class="icon account-wait" aria-hidden="true">
+<use href="icons.svg#refresh">
+</use>
+</svg>
+        <h2 id="waiting-title" class="account-title" tabindex="-1" data-i18n="account.waiting.title">Waiting for approval</h2>
+        <p class="account-text" data-i18n="account.waiting.text">The administrator gets an email now. You get one when your account is approved.</p>
+        <button id="waiting-check" class="button tonal wide" type="button" data-i18n="account.waiting.check">Check again</button>
+        <button id="waiting-logout" class="button accent" type="button" data-i18n="account.logout">Log out</button>
+      </div>
+    </section>
+<input id="import-file" type="file" accept="application/json,.json" hidden="">
+</body>
+</html>
