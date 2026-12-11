@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- La ficha de un sitio tiene un aspecto nuevo: una foto grande con el nombre, fichas con el precio, tu valoración, la distancia y el número de platos, una barra con Ruta y los botones de icono, y la nota en su propia tarjeta.
 
 ## 0.6.0 - 2026-12-11
 

@@ -44,22 +44,23 @@
           <button id="place-back" class="button quiet pane-back" type="button" data-i18n="place.back"></button>
           <p id="place-pick" class="empty-state inline" data-i18n="place.pick"></p>
           <div id="place-view" class="place-view" hidden>
-            <header class="place-head">
-              <span id="place-tile" class="place-tile large"></span>
-              <div class="place-head-text">
+            <header id="place-hero" class="place-hero">
+              <span id="place-emoji" class="place-hero-emoji" aria-hidden="true"></span>
+              <img id="place-photo" class="place-hero-photo" alt="" hidden>
+              <div class="place-hero-text">
                 <h2 id="place-title" class="place-title"></h2>
                 <p id="place-meta" class="place-meta"></p>
-                <p id="place-facts" class="place-facts"></p>
               </div>
-              <button id="place-fav" class="button icon place-fav" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#heart"/></svg></button>
             </header>
-            <div class="cluster">
-              <a id="place-route" class="button tonal" target="_blank" rel="noopener" hidden><svg class="icon small" aria-hidden="true"><use href="icons.svg#route"/></svg><span data-i18n="place.route"></span></a>
-              <button id="place-edit" class="button outline" type="button" data-i18n="place.edit"></button>
-              <button id="place-delete" class="button outline danger" type="button"><svg class="icon small" aria-hidden="true"><use href="icons.svg#trash"/></svg><span data-i18n="place.delete"></span></button>
+            <dl id="place-stats" class="place-stats"></dl>
+            <div class="place-actions">
+              <a id="place-route" class="button primary place-actions-route" target="_blank" rel="noopener" hidden><svg class="icon small" aria-hidden="true"><use href="icons.svg#route"/></svg><span data-i18n="place.route"></span></a>
+              <button id="place-fav" class="button icon place-fav" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#heart"/></svg></button>
+              <button id="place-edit" class="button icon" type="button" data-i18n-attr="aria-label:place.edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#edit"/></svg></button>
+              <button id="place-delete" class="button icon danger" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#trash"/></svg></button>
             </div>
-            <p id="place-remark" class="place-remark"></p>
-            <div class="place-dishes-head"><h3 class="place-dishes-title" data-i18n="place.dishes"></h3><button id="dish-add" class="button outline" type="button" data-i18n="dish.add"></button></div>
+            <section id="place-note-card" class="place-note"><h3 class="place-note-title"><svg class="icon small" aria-hidden="true"><use href="icons.svg#note"/></svg><span data-i18n="place.note"></span></h3><p id="place-remark" class="place-remark"></p></section>
+            <div class="place-dishes-head"><h3 class="place-dishes-title" data-i18n="place.dishes"></h3><button id="dish-add" class="button icon tonal" type="button" data-i18n-attr="aria-label:dish.add"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"/></svg></button></div>
             <ul id="place-dishes" class="dish-list"></ul>
             <p id="place-no-dishes" class="empty-state inline" data-i18n="place.noDishes"></p>
           </div>

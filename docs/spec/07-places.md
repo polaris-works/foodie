@@ -133,9 +133,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   known) and the area, then the own rating with a star and the tier as `tier.<n>` (`€` to
   `€€€€`). The heart is on the band. Below the band: the name, the cuisine, and up to two star
   dishes in `sortDishes` order in a tray under `explore.mustOrder`. A place with a location has
-  a route button, `place.routeNamed`, that opens `routeUrl` in a new tab. The detail and the
-  roulette keep the cuisine tile, which holds no text; the tile of the detail shows the photo
-  over the emoji, as the band does.
+  a route button, `place.routeNamed`, that opens `routeUrl` in a new tab. The roulette keeps the
+  cuisine tile, which holds no text. The detail starts with a hero band of the same tint, emoji
+  and photo (PLC-24).
 - **PLC-22** The search above the cards filters them at each key, as PLC-17 says. It is not
   stored. Its visible label `explore.searchLabel` stands above it. With no place, the search and its label hide and Explore shows `explore.emptyTitle`,
   `explore.empty` and **Add place**. With places and no match, it shows `explore.noMatch`.
@@ -143,9 +143,15 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   detail (LAY-3); from 840px the card of the open place is marked. A tap on the heart flips the
   favourite (PLC-9). A tap on the route button opens the route (PLC-21). A card slides left to
   show **Delete** (PLC-26).
-- **PLC-24** The detail shows the large tile, the name, `place.meta`, the tier, the distance from a
-  fresh fix (LOC-6, LOC-7) and the rating, the heart, **Route**, **Edit**, **Delete**, the note,
-  and the dishes, star dishes first (`sortDishes`). A dish shows its photo (PLC-41), its star, its name, its rating,
+- **PLC-24** The detail starts with a 16:9 hero band: the emoji of the cuisine on `--tile-<n>`
+  (PLC-21), the photo over it when the place has one, and the name and `place.meta` on a dark
+  scrim at its bottom. Below the band, one stat tile for each fact the place has, its name above
+  its value: `filter.price` with the tier, `place.rating` with the rating, `filter.distance` with
+  the distance from a fresh fix (LOC-6, LOC-7), and `place.dishes` with the number of dishes.
+  Then one action bar: **Route** (PLC-29), a text button that fills the bar, then the icon
+  buttons heart, **Edit** (`place.edit`) and **Delete** (`place.deleteNamed`). Then the note,
+  in a card with an accent edge under the title `place.note`; with no note the card hides. Then
+  the dishes, star dishes first (`sortDishes`). A dish shows its photo (PLC-41), its star, its name, its rating,
   its note on one line and its price in EUR in the language of the screen
   (`Intl.NumberFormat`, so 1450 is `14,50 €` in Spanish and `€14.50` in English). With no dish it
   shows `place.noDishes`. **Back** and Escape close it.
@@ -179,7 +185,7 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   **Save**.
 - **PLC-29** **Route** is a link to `routeUrl` of the location, opened in a new tab with
   `rel="noopener"`. It is hidden when the place has no location.
-- **PLC-30** **Add dish**, beside the title of the dishes, opens the dish sheet of a new dish, and
+- **PLC-30** **Add dish**, an icon button (`dish.add`) beside the title of the dishes, opens the dish sheet of a new dish, and
   a tap on a dish opens it to edit. The sheet has first a photo (PLC-41), then a name (80 characters), a price (a text field
   read by `parsePrice`; the field of a dish to edit shows the price with two decimals in the
   language of the screen), **Star dish** (a switch), a rating (five stars; a tap on the current

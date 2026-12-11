@@ -94,8 +94,16 @@ test('the dish sheet has a head with its title and Close, a body, and Delete and
 
 test('the detail has Route, a link that opens in a new tab, and Add dish beside the dishes (PLC-29, PLC-30)', () => {
   const [view = ''] = body.match(/<div id="place-view" class="place-view" hidden>[\s\S]*?<\/article>/) ?? [];
-  assert.match(view, /<a id="place-route" class="button tonal" target="_blank" rel="noopener" hidden>[\s\S]*?<span data-i18n="place.route"><\/span><\/a>/);
-  assert.match(view, /<div class="place-dishes-head"><h3 class="place-dishes-title" data-i18n="place.dishes"><\/h3><button id="dish-add" class="button outline" type="button" data-i18n="dish.add"><\/button><\/div>/);
+  assert.match(view, /<a id="place-route" class="button primary place-actions-route" target="_blank" rel="noopener" hidden>[\s\S]*?<span data-i18n="place.route"><\/span><\/a>/);
+  assert.match(view, /<div class="place-dishes-head"><h3 class="place-dishes-title" data-i18n="place.dishes"><\/h3><button id="dish-add" class="button icon tonal" type="button" data-i18n-attr="aria-label:dish.add"><svg class="icon" aria-hidden="true"><use href="icons.svg#plus"\/><\/svg><\/button><\/div>/);
+});
+
+test('the detail has a hero, the stats, one action bar with icon buttons, and the note card (PLC-24)', () => {
+  const [view = ''] = body.match(/<div id="place-view" class="place-view" hidden>[\s\S]*?<\/article>/) ?? [];
+  assert.match(view, /<header id="place-hero" class="place-hero">\s*<span id="place-emoji" class="place-hero-emoji" aria-hidden="true"><\/span>\s*<img id="place-photo" class="place-hero-photo" alt="" hidden>/);
+  assert.match(view, /<dl id="place-stats" class="place-stats"><\/dl>/);
+  assert.match(view, /<div class="place-actions">\s*<a id="place-route"[\s\S]*?<button id="place-fav" class="button icon place-fav"[\s\S]*?<button id="place-edit" class="button icon" type="button" data-i18n-attr="aria-label:place.edit">[\s\S]*?<button id="place-delete" class="button icon danger" type="button">/);
+  assert.match(view, /<section id="place-note-card" class="place-note"><h3 class="place-note-title">[\s\S]*?<span data-i18n="place.note"><\/span><\/h3><p id="place-remark" class="place-remark"><\/p><\/section>/);
 });
 
 test('Explore is a pane: the search and the cards in the list, the place in the detail (LAY-3)', () => {

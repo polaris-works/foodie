@@ -25,8 +25,8 @@ let persistAsked = false;
 // The ground of a cuisine tile: one of the four wheel colours (PLC-21).
 export const wheelOf = (cuisine, custom = []) => String(wheelIndex(cuisine, custom));
 
-// The emoji tile of a place: a new one, or `node` filled again. The detail shows the photo over it
-// (PLC-21); the roulette does not.
+// The emoji tile of a place: a new one, or `node` filled again. The roulette shows the photo of a dish
+// over it (PLC-21).
 export const tile = (place, node = el('span', { className: 'place-tile' }), { withPhoto = false } = {}) => {
   const photo = withPhoto ? photoSrc(place.photo) : null;
   node.replaceChildren(cuisineOf(place.cuisine, state.cuisines).emoji, ...(photo ? [el('img', { className: 'place-tile-photo', src: photo, alt: '' })] : []));
@@ -55,6 +55,18 @@ export const facts = (place, km = null) => [
     ? []
     : [el('span', { className: 'place-rating', title: t('place.rated', { rating: place.rating }) }, [icon('star', 'small'), el('span', { textContent: String(place.rating) })])]),
 ];
+
+// The stat tiles of the detail (PLC-24): the tier, the rating, the distance and the number of dishes,
+// each only when the place has it.
+export const stats = (place, km = null) => {
+  const stat = (key, value) => el('div', { className: 'place-stat' }, [el('dt', { textContent: t(key) }), el('dd', {}, value)]);
+  return [
+    stat('filter.price', [t(`tier.${place.tier}`)]),
+    ...(place.rating === null ? [] : [stat('place.rating', [icon('star', 'small'), String(place.rating)])]),
+    ...(km === null ? [] : [stat('filter.distance', [distanceText(km)])]),
+    stat('place.dishes', [String(place.dishes.length)]),
+  ];
+};
 
 export const flipFavorite = (id) => apply(toggleFavorite(state, id));
 
@@ -338,13 +350,19 @@ export const renderPlace = () => {
   $('place-pick').hidden = Boolean(place);
   $('place-view').hidden = !place;
   if (place) {
-    tile(place, $('place-tile'), { withPhoto: true });
+    const photo = photoSrc(place.photo);
+    $('place-hero').dataset.wheel = wheelOf(place.cuisine, state.cuisines);
+    $('place-emoji').textContent = cuisineOf(place.cuisine, state.cuisines).emoji;
+    $('place-photo').hidden = !photo;
+    if (photo) $('place-photo').src = photo;
+    else $('place-photo').removeAttribute('src');
     $('place-title').textContent = place.name;
     $('place-meta').textContent = metaOf(place);
-    $('place-facts').replaceChildren(...facts(place, kmTo(place)));
+    $('place-stats').replaceChildren(...stats(place, kmTo(place)));
     markFavorite($('place-fav'), place);
+    $('place-delete').setAttribute('aria-label', t('place.deleteNamed', { name: place.name }));
     $('place-remark').textContent = place.note;
-    $('place-remark').hidden = !place.note;
+    $('place-note-card').hidden = !place.note;
     $('place-route').hidden = !place.location;
     if (place.location) $('place-route').href = routeUrl(place.location);
     else $('place-route').removeAttribute('href');
