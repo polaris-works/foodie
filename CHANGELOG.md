@@ -4,7 +4,8 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- The add button (`.fab`) draws the `plus` icon of `icons.svg` as a block with auto margins, in place
+  of the text `+`, which sat on the font baseline: 24px from the top, 15px from the bottom.
 
 ## 0.4.2 - 2026-12-11
 

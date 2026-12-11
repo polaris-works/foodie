@@ -1655,4 +1655,10 @@
     border-radius: 50%;
     vertical-align: 0.1em;
   }
+
+  /* The add button draws an icon, not the text +: a glyph sits on the font baseline, low in the button. */
+  .fab .icon {
+    display: block;
+    margin: auto;
+  }
 }

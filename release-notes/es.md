@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- El **+** del botón de añadir está centrado. Antes quedaba bajo en el botón.
 
 ## 0.4.2 - 2026-12-11
 

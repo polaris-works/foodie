@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- The **+** of the add button is centered. Before, it sat low in the button.
 
 ## 0.4.2 - 2026-12-11
 
