@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.4.1 - 2026-12-11
+
 - **Actualizar** vuelve a funcionar después de una versión que quita un archivo de la app. Antes mostraba «No se pudo actualizar» hasta que cerrabas y abrías la app.
 
 ## 0.4.0 - 2026-12-11
