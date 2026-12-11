@@ -170,7 +170,7 @@
 
   /* @component decide
      @scope explore
-     @summary The "Can't decide?" banner of Explore, in --primary: a kicker, a title, a line and the button that goes to the roulette, with a round wheel badge at the end. It hides while the roulette module is off.
+     @summary The "Can't decide?" banner of Explore, in --primary: a kicker, a title, a line and the button that goes to the roulette, with a round wheel badge at the end.
      @part decide-text    The kicker, the title, the line and the button.
      @part decide-kicker  A small pill above the title.
      @part decide-title   The title.
