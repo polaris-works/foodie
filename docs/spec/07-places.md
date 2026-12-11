@@ -205,7 +205,9 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   `filter.tiers`. Its part is one slider over the four tiers with two thumbs, **From** (left)
   and **To** (right), two range inputs with `aria-valuetext` `tier.<n>`; the value above it is
   one `tier.<n>` when they meet, else `filter.tiers`. A thumb that passes the other one pushes it
-  along. **Cuisine** shows `filter.cuisine` with none,
+  along. The part of **Distance** is one slider with one thumb over the stops of `DISTANCES`
+  (`filter.within`), then **Any** (`filter.any`) at the right end; the fill runs from the left end
+  to the thumb, and the value above it names the stop (LOC-9). **Cuisine** shows `filter.cuisine` with none,
   the emoji and name of one, else `filter.cuisines` with the count. It counts only the ids that
   PLC-16 applies. Its part has, for each section of `cuisineSections(state.cuisines)` but
   `other`, a muted heading `cuisine.group.<group>` over one chip for each of its cuisines, then the chip of `other`
@@ -259,7 +261,8 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
 - **LOC-8** The app never asks for the position without a tap. `silentFix` reads the position
   only when the Permissions API says `granted` for `geolocation`; any failure leaves the fix as
   it was, with no message.
-- **LOC-9** A pick of a distance in the filter sheet closes it and reads the position (LOC-7);
+- **LOC-9** A pick of a distance in the filter sheet, on the release of its thumb, reads the
+  position (LOC-7) and leaves the sheet open; during the read the thumb stays where it was let go;
   the chip shows `filter.locating` meanwhile. A read that works sets `km`. A read that fails
   shows its error in the toast and leaves `km` as it was; the answer of a read that a newer pick
   followed is ignored. **Any** sets `km` to `null` with no read. `distanceChip` of

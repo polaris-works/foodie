@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- The Distance part of the filter sheet is one slider (`#filter-km`, stops 1, 2, 5, 10 km and Any) in
+  place of its chips. The position read runs on `change`, and the sheet stays open (LOC-9). The
+  slider classes are now `filter-range`, shared with Price, with `--stops`.
 - The Price part of the filter sheet is one slider with two thumbs (`#filter-from`, `#filter-to`, two
   `type="range"` inputs over tiers 1 to 4) in place of the From and To tier-pickers. `filters.tiers`
   is unchanged (PLC-34).

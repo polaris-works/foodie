@@ -71,11 +71,10 @@ const flipFavorites = () => {
   render();
 };
 
-// A read of the position after a tap (LOC-9); its failure shows on the chip and in the toast.
+// A read of the position after a pick (LOC-9); its failure shows on the chip and in the toast.
 const pickDistance = async (km) => {
   lastPick += 1;
   const pick = lastPick;
-  closeFilterSheet();
   if (km === null) {
     reading = null;
     setFilters({ ...filters, km: null });
@@ -135,7 +134,7 @@ const option = (text, pressed, run) => {
 
 const markTiers = () => {
   const [from, to] = filters.tiers;
-  const range = document.querySelector('#filter-price .price-range');
+  const range = document.querySelector('#filter-price .filter-range');
   range.style.setProperty('--from', from);
   range.style.setProperty('--to', to);
   for (const [input, tier] of [[$('filter-from'), from], [$('filter-to'), to]]) {
@@ -143,6 +142,23 @@ const markTiers = () => {
     input.setAttribute('aria-valuetext', t(`tier.${tier}`));
   }
   range.querySelector('output').textContent = from === to ? t(`tier.${from}`) : t('filter.tiers', { from: t(`tier.${from}`), to: t(`tier.${to}`) });
+};
+
+// The stops of the distance slider: DISTANCES, then Any (null) at the right end.
+const KM_STOPS = [...DISTANCES, null];
+const kmName = (km) => (km === null ? t('filter.any') : t('filter.within', { km }));
+
+const markDistance = () => {
+  const range = document.querySelector('#filter-distance .filter-range');
+  range.querySelector('.filter-range-ticks').replaceChildren(...KM_STOPS.map((km) => el('span', { textContent: kmName(km) })));
+  // During a read the thumb stays where it was let go; a failed read renders it back to `km`.
+  if (reading === 'reading') return;
+  const stop = KM_STOPS.indexOf(filters.km) + 1;
+  const input = $('filter-km');
+  input.value = stop;
+  input.setAttribute('aria-valuetext', kmName(filters.km));
+  range.style.setProperty('--to', stop);
+  range.querySelector('output').textContent = kmName(filters.km);
 };
 
 // The part of the filter sheet of each chip that opens it.
@@ -156,12 +172,7 @@ export const renderFilterSheet = () => {
   // Distance has Any among its choices; the other parts clear in the foot.
   $('filter-clear').hidden = ui.filter === 'distance';
   if (ui.filter === 'price') markTiers();
-  if (ui.filter === 'distance') {
-    $('filter-distance').replaceChildren(
-      option(t('filter.any'), filters.km === null, () => pickDistance(null)),
-      ...DISTANCES.map((km) => option(t('filter.within', { km }), filters.km === km, () => pickDistance(km))),
-    );
-  }
+  if (ui.filter === 'distance') markDistance();
   if (ui.filter === 'cuisine') {
     const chips = (items) => el('div', { className: 'cluster' }, items.map((cuisine) =>
       option(t('place.cuisineOption', { emoji: cuisine.emoji, name: cuisineName(cuisine, t) }), filters.cuisines.includes(cuisine.id), () => {
@@ -200,6 +211,14 @@ export const bind = () => {
   $('filter-close').addEventListener('click', closeFilterSheet);
   bindSheetDrag($('filter-sheet'), { close: closeFilterSheet });
   $('filter-clear').addEventListener('click', clearFilter);
+  // Distance: the fill and the value follow the thumb; the read waits for its release (change).
+  $('filter-km').addEventListener('input', (event) => {
+    const km = KM_STOPS[event.target.value - 1];
+    event.target.setAttribute('aria-valuetext', kmName(km));
+    event.target.closest('.filter-range').style.setProperty('--to', event.target.value);
+    $('filter-distance').querySelector('output').textContent = kmName(km);
+  });
+  $('filter-km').addEventListener('change', (event) => pickDistance(KM_STOPS[event.target.value - 1]));
   // A thumb that passes the other one pushes it along.
   $('filter-from').addEventListener('input', (event) => {
     const from = Number(event.target.value);

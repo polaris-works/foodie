@@ -129,10 +129,17 @@ test('the filter sheet has a veil, a dialog with Done, the four parts and Clear 
 test('the price part of the filter sheet is one slider with a From and a To thumb over four tiers (PLC-34)', () => {
   const [part = ''] = filterSheet().match(/<div id="filter-price"[\s\S]*?<div id="filter-distance"/) ?? [];
   for (const name of ['from', 'to']) {
-    assert.match(part, new RegExp(`<input id="filter-${name}" class="price-range-input" type="range" min="1" max="4" step="1" data-${name} data-i18n-attr="aria-label:filter\\.${name}">`), name);
+    assert.match(part, new RegExp(`<input id="filter-${name}" class="filter-range-input" type="range" min="1" max="4" step="1" data-${name} data-i18n-attr="aria-label:filter\\.${name}">`), name);
   }
   assert.ok(part.indexOf('filter-from') < part.indexOf('filter-to'));
   assert.deepEqual([...part.matchAll(/<span data-i18n="tier\.(\d)"><\/span>/g)].map(([, tier]) => tier), ['1', '2', '3', '4']);
+});
+
+test('the distance part of the filter sheet is one slider with five stops, Any last (PLC-34)', () => {
+  const [part = ''] = filterSheet().match(/<div id="filter-distance"[\s\S]*?<div id="filter-cuisine"/) ?? [];
+  assert.match(part, /<div class="filter-range" style="--stops: 5; --from: 1">/);
+  assert.match(part, /<input id="filter-km" class="filter-range-input" type="range" min="1" max="5" step="1" data-i18n-attr="aria-label:filter\.distance">/);
+  assert.equal(part.match(/type="range"/g).length, 1);
 });
 
 const roulette = () => body.match(/<section id="roulette" class="roulette" hidden>[\s\S]*?<\/section>/)?.[0] ?? '';
