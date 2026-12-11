@@ -76,10 +76,21 @@ const localizeManifest = (manifest, text) => ({
   ),
 });
 
-// `reload` goes past the HTTP cache, so the shell is never a mix of two deploys.
-const fill = async () => {
+// `reload` goes past the HTTP cache, so the shell is never a mix of two deploys: every file is
+// downloaded before one is stored. A 404 is a file that the new deploy removed, so the list of an
+// old worker can still update (SW-9); any other failure stores nothing.
+const fill = async (urls = SHELL) => {
   const cache = await caches.open(CACHE);
-  await cache.addAll(SHELL.map((url) => new Request(url, { cache: 'reload' })));
+  const responses = await Promise.all(
+    urls.map(async (url) => {
+      const response = await fetch(new Request(url, { cache: 'reload' }));
+      if (!response.ok && response.status !== 404) throw new Error(`${url}: ${response.status}`);
+      return [url, response];
+    }),
+  );
+  await Promise.all(
+    responses.map(([url, response]) => (response.ok ? cache.put(url, response) : cache.delete(url))),
+  );
 };
 
 self.addEventListener('install', (event) => {

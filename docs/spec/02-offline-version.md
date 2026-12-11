@@ -25,6 +25,9 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 - **SW-8** A request with the `latest` parameter goes to the network only (VER-5).
 - **SW-9** The message `{ type: 'refresh' }` downloads the full shell again and answers `{ ok }`
   on the message port.
+  The worker downloads with its own `SHELL`, which can name files that the new deploy removed: a
+  file that answers 404 is skipped and leaves the cache. Any other failure fails the download, the
+  cache keeps the old shell and the answer is `{ ok: false }` (`fill`).
 - **SW-10** A change of the stored state that an old module cannot read needs a new cache name, so
   that the worker loads the full shell again.
 - **SW-13** At each start and change of language, `applyLanguage` of `src/ui/settings.js` sends

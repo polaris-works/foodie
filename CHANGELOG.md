@@ -4,7 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- Update survives a removed file (SW-9): `fill` in `sw.js` downloads the whole list before it stores any
+  file, skips and drops a file that answers 404, and fails on any other error. The `cache.addAll` of 0.3.0
+  failed on the three modules that 0.4.0 removed, so **Update** showed `error.updateFailed`.
 
 ## 0.4.0 - 2026-12-11
 

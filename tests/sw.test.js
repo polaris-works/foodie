@@ -57,3 +57,45 @@ test('localizeManifest does not change its input', () => {
 test('SHELL has the release notes of each language, so they show offline (VER-21)', () => {
   for (const lang of LANGUAGES) assert.ok(SHELL.includes(`./release-notes/${lang}.md`), lang);
 });
+
+
+// Runs `fill` of sw.js on three files with a stub network and cache. `status` maps a file to its
+// HTTP status (0: no network); the cache starts with an old copy of each file.
+const FILES = ['./index.html', './src/old.js', './src/app.js'];
+const runFill = async (status) => {
+  const stored = new Map(FILES.map((url) => [url, 'old']));
+  const cache = {
+    put: async (url, response) => void stored.set(url, response.body),
+    delete: async (url) => void stored.delete(url),
+  };
+  const fill = vm.runInNewContext(`${source}\n;fill`, {
+    self: { addEventListener: () => {} },
+    caches: { open: async () => cache },
+    Request: class {
+      constructor(url) {
+        this.url = url;
+      }
+    },
+    fetch: async ({ url }) => {
+      const code = status[url] ?? 200;
+      if (code === 0) throw new TypeError('offline');
+      return { ok: code < 300, status: code, body: 'new' };
+    },
+  });
+  const result = await fill(FILES).then(() => 'ok', () => 'failed');
+  return { result, stored: Object.fromEntries(stored) };
+};
+
+test('fill skips and drops a file that the deploy removed, so an old worker can update (SW-9)', async () => {
+  const { result, stored } = await runFill({ './src/old.js': 404 });
+  assert.equal(result, 'ok');
+  assert.deepEqual(stored, { './index.html': 'new', './src/app.js': 'new' });
+});
+
+test('fill writes nothing when a file fails in another way, so the shell is never a mix (SW-3)', async () => {
+  for (const code of [500, 0]) {
+    const { result, stored } = await runFill({ './src/app.js': code });
+    assert.equal(result, 'failed', String(code));
+    assert.deepEqual(stored, { './index.html': 'old', './src/old.js': 'old', './src/app.js': 'old' });
+  }
+});

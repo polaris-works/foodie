@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- **Update** works again after a version that removes a file of the app. Before, it showed "The update failed." until you closed and opened the app.
 
 ## 0.4.0 - 2026-12-11
 
