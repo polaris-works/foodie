@@ -1367,7 +1367,8 @@
   }
 
   .onboarding-switch {
-    align-self: stretch;
+    /* As wide as a phone page, so the label stays near its switch on a wide window. */
+    width: min(100%, 24rem);
     border-radius: var(--radius-l);
     background: var(--surface);
   }
