@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.7.1 - 2026-12-11
+
 - El botón **+** ya no aparece en el detalle de un sitio. Sigue en la lista.
 
 ## 0.7.0 - 2026-12-11

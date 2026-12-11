@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.1 - 2026-12-11
+
 - `#fab` hides while a place detail is open, at every width (PLC-23).
 
 ## 0.7.0 - 2026-12-11

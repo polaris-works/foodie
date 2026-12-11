@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.7.1 - 2026-12-11
+
 - The **+** button no longer shows on the detail of a place. It stays on the list.
 
 ## 0.7.0 - 2026-12-11
