@@ -19,3 +19,10 @@ means approved design that is not in the app yet.
 
 ## Entries
 
+
+## explore--place · fab — no + button on the place detail
+
+- **Prototype:** the commit that adds this entry, `prototype/explore--place.html:506`
+- **Live:** `src/ui/explore.js`
+- **What changed:** the + (Add place) button hides while a place detail is open, at every width. It belongs to the list, and on the detail it covered the dish list. The list keeps it. Back is unchanged: the design system already hides it from 840px.
+- **Also needs:** PLC-23 in `docs/spec/07-places.md`, a test, release notes
