@@ -777,6 +777,28 @@
 <button id="dish-close" class="button tonal" type="button" data-i18n="dish.close">Close</button>
 </header>
         <div class="sheet-body">
+          <fieldset class="place-group photo-group">
+            <legend class="field-label" data-i18n="place.photo">Photo</legend>
+            <label id="dish-photo-add" class="photo-add">
+<input id="dish-photo-file" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span class="photo-add-title" data-i18n="place.photoAdd">Add a photo</span>
+<span class="photo-add-hint" data-i18n="place.photoHint">Camera or gallery</span>
+</label>
+            <img id="dish-photo-preview" class="photo-preview" alt="" hidden="">
+            <div id="dish-photo-actions" class="cluster photo-actions" hidden="">
+<label class="button tonal">
+<input id="dish-photo-replace" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span data-i18n="place.photoReplace">Replace</span>
+</label>
+<button id="dish-photo-remove" class="button outline danger" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="place.photoRemove">Remove</span>
+</button>
+</div>
+          </fieldset>
           <label class="field">
 <input id="dish-name" class="input field-input" type="text" maxlength="80" required="" data-i18n-attr="placeholder:dish.name" aria-describedby="dish-name-error" placeholder="Dish name">
 <span class="field-label" data-i18n="dish.name">Dish name</span>

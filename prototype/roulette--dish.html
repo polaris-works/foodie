@@ -11,7 +11,7 @@
 </head>
 <body>
 <!-- Seeded from the live app (npm run serve) on 2026-12-11. This page is now the design source: edit it here. -->
-<a class="skip-link" href="#main" data-i18n="app.skip">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="app-header">
       <div class="app-header-text">
         <h1 id="title" class="app-header-title" tabindex="-1">Roulette</h1>
@@ -544,7 +544,7 @@
             <div id="wheel" class="wheel">
               <span class="wheel-pointer">
 </span>
-              <div id="wheel-disc" class="wheel-disc" role="img" aria-label="Wheel with 12 options" style="background-image: conic-gradient(var(--surface) 0deg 0.6deg, var(--wheel-1) 0.6deg 30deg, var(--surface) 30deg 30.6deg, var(--wheel-2) 30.6deg 60deg, var(--surface) 60deg 60.6deg, var(--wheel-3) 60.6deg 90deg, var(--surface) 90deg 90.6deg, var(--wheel-4) 90.6deg 120deg, var(--surface) 120deg 120.6deg, var(--wheel-1) 120.6deg 150deg, var(--surface) 150deg 150.6deg, var(--wheel-2) 150.6deg 180deg, var(--surface) 180deg 180.6deg, var(--wheel-3) 180.6deg 210deg, var(--surface) 210deg 210.6deg, var(--wheel-4) 210.6deg 240deg, var(--surface) 240deg 240.6deg, var(--wheel-1) 240.6deg 270deg, var(--surface) 270deg 270.6deg, var(--wheel-2) 270.6deg 300deg, var(--surface) 300deg 300.6deg, var(--wheel-3) 300.6deg 330deg, var(--surface) 330deg 330.6deg, var(--wheel-4) 330.6deg 360deg); transition-duration: 0ms; transform: rotate(1605.03deg);">
+              <div id="wheel-disc" class="wheel-disc" role="img" aria-label="Wheel with 12 options" style="background-image: conic-gradient(var(--surface) 0deg 0.6deg, var(--wheel-1) 0.6deg 30deg, var(--surface) 30deg 30.6deg, var(--wheel-2) 30.6deg 60deg, var(--surface) 60deg 60.6deg, var(--wheel-3) 60.6deg 90deg, var(--surface) 90deg 90.6deg, var(--wheel-4) 90.6deg 120deg, var(--surface) 120deg 120.6deg, var(--wheel-1) 120.6deg 150deg, var(--surface) 150deg 150.6deg, var(--wheel-2) 150.6deg 180deg, var(--surface) 180deg 180.6deg, var(--wheel-3) 180.6deg 210deg, var(--surface) 210deg 210.6deg, var(--wheel-4) 210.6deg 240deg, var(--surface) 240deg 240.6deg, var(--wheel-1) 240.6deg 270deg, var(--surface) 270deg 270.6deg, var(--wheel-2) 270.6deg 300deg, var(--surface) 300deg 300.6deg, var(--wheel-3) 300.6deg 330deg, var(--surface) 330deg 330.6deg, var(--wheel-4) 330.6deg 360deg); transition-duration: 0ms; transform: rotate(1455deg);">
 <span class="wheel-label" data-wheel="1" style="--at: 15deg;">
 <span class="wheel-label-name">Croquettes · Olive Tavern</span>
 <span class="wheel-label-emoji">🍤</span>
@@ -607,11 +607,11 @@
           <article id="roulette-result" class="roulette-result" aria-labelledby="roulette-result-name">
             <p class="roulette-result-kicker" data-i18n="roulette.winner">Decided!</p>
             <div class="roulette-result-head">
-              <span id="roulette-result-tile" class="place-tile large" data-wheel="4">🥑</span>
+              <span id="roulette-result-tile" class="place-tile large" data-wheel="3">🌮<img class="place-tile-photo" src="img/sample-tacos.svg" alt=""></span>
               <div class="roulette-result-text">
-                <h3 id="roulette-result-name" class="roulette-result-name" tabindex="-1">Quinoa bowl</h3>
-                <p id="roulette-result-place" class="roulette-result-place">At Green Bowl</p>
-                <p id="roulette-result-meta" class="roulette-result-meta">Healthy</p>
+                <h3 id="roulette-result-name" class="roulette-result-name" tabindex="-1">Tacos al pastor</h3>
+                <p id="roulette-result-place" class="roulette-result-place">At Happy Taco</p>
+                <p id="roulette-result-meta" class="roulette-result-meta">Mexican</p>
                 <p id="roulette-result-facts" class="place-facts">
 <span>€€</span>
 </p>
@@ -1067,6 +1067,28 @@
 <button id="dish-close" class="button tonal" type="button" data-i18n="dish.close">Close</button>
 </header>
         <div class="sheet-body">
+          <fieldset class="place-group photo-group">
+            <legend class="field-label" data-i18n="place.photo">Photo</legend>
+            <label id="dish-photo-add" class="photo-add">
+<input id="dish-photo-file" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span class="photo-add-title" data-i18n="place.photoAdd">Add a photo</span>
+<span class="photo-add-hint" data-i18n="place.photoHint">Camera or gallery</span>
+</label>
+            <img id="dish-photo-preview" class="photo-preview" alt="" hidden="">
+            <div id="dish-photo-actions" class="cluster photo-actions" hidden="">
+<label class="button tonal">
+<input id="dish-photo-replace" class="photo-file" type="file" accept="image/jpeg,image/webp,image/*">
+<span data-i18n="place.photoReplace">Replace</span>
+</label>
+<button id="dish-photo-remove" class="button outline danger" type="button">
+<svg class="icon small" aria-hidden="true">
+<use href="icons.svg#trash">
+</use>
+</svg>
+<span data-i18n="place.photoRemove">Remove</span>
+</button>
+</div>
+          </fieldset>
           <label class="field">
 <input id="dish-name" class="input field-input" type="text" maxlength="80" required="" aria-describedby="dish-name-error" data-i18n-attr="placeholder:dish.name" placeholder="Dish name">
 <span class="field-label" data-i18n="dish.name">Dish name</span>
