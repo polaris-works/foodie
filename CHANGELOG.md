@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.5.0 - 2026-12-11
+
 - The Distance part of the filter sheet is one slider (`#filter-km`, stops 1, 2, 5, 10 km and Any) in
   place of its chips. The position read runs on `change`, and the sheet stays open (LOC-9). The
   slider classes are now `filter-range`, shared with Price, with `--stops`.

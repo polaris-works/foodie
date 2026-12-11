@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.5.0 - 2026-12-11
+
 - El filtro de **Distancia** también es una barra: arrástrala de 1 km a Cualquiera.
 - El filtro de **Precio** es una barra con dos tiradores: arrastra el izquierdo para el precio más bajo y el derecho para el más alto.
 - El **+** del botón de añadir está centrado. Antes quedaba bajo en el botón.

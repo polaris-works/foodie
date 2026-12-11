@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.5.0 - 2026-12-11
+
 - The **Distance** filter is a slider too: drag it from 1 km to Any.
 - The **Price** filter is one slider with two handles: drag the left one for the lowest price and the right one for the highest.
 - The **+** of the add button is centered. Before, it sat low in the button.
