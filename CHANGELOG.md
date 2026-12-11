@@ -4,6 +4,10 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+No change.
+
+## 0.4.0 - 2026-12-11
+
 - Sample places (ONB-4, ONB-5, ONB-6): the walkthrough gets a fourth page, `sample`, whose switch adds 8
   sample places (`SAMPLE` in `src/onboarding.js`, ids `sample-<key>`, names from `sample.*` in each catalog)
   when **Start** closes it on a doc with no places. Settings > Help shows **Delete the sample places** while one
