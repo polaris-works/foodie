@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- La app tiene un icono nuevo: una hoja de espinaca.
 
 ## 0.7.1 - 2026-12-11
 

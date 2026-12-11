@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- The app has a new icon: a spinach leaf.
 
 ## 0.7.1 - 2026-12-11
 

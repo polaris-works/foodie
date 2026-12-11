@@ -4,7 +4,7 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- `icons/source.png` is a spinach leaf; `npm run icons` wrote `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and `logo.png` from it.
 
 ## 0.7.1 - 2026-12-11
 
