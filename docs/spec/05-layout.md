@@ -91,7 +91,8 @@ a result shows, the wheel and the result card stand side by side (RUL-10).
   (`roulette`) and start with some places (`sample`). A text names a control as a key, such as `+`. **Next** goes forward, **Skip**
   and Escape close it, a slide or the arrow keys turn a page. The last page has **Start** in
   place of **Next**, and no **Skip**.
-- **ONB-3** A close stores the flag. **Show the introduction** in Settings opens it again.
+- **ONB-3** A close stores the flag and shows Explore, with the focus on its heading, also when
+  the walkthrough opened from Settings. **Show the introduction** in Settings opens it again.
 - **ONB-4** The last page has the switch **Add the examples** (`onboarding.sample.switch`), on at
   each open of the walkthrough. It shows only while the doc has no places, so a walkthrough opened
   again from Settings, or after a sign-in that brought places, offers nothing. With no offer the

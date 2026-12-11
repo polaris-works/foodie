@@ -3,6 +3,7 @@ import { slideDirection } from '#sections';
 import { saveOnboarded } from '#storage';
 import { $, el, state, storage, ui, t, apply, guardClick } from '#ui/context';
 import { icon } from '#ui/controls';
+import { go } from '#ui/nav';
 
 // A part of a page text: plain text, or a key with an optional icon. A key with an icon and no
 // text gets the name of its control (`onboarding.icon.<name>`).
@@ -49,12 +50,15 @@ const openOnboarding = () => {
   $('onboarding-next').focus();
 };
 
-// A close marks the walkthrough as seen. With no storage it shows only from Settings.
+// ONB-3: a close marks the walkthrough as seen and shows Explore. With no storage it shows only
+// from Settings.
 export const closeOnboarding = () => {
   ui.onboarding = null;
   if (storage) saveOnboarded(storage);
   renderOnboarding();
-  if (ui.view === 'settings') $('show-onboarding').focus();
+  // `go` moves the focus to the heading; on Explore already it does nothing.
+  if (ui.view === 'explore' && ui.placeId === null) $('title').focus();
+  else go({ view: 'explore', placeId: null });
 };
 
 // Shows the next page for 1 and the previous one for -1. The page comes in from its side.

@@ -38,7 +38,7 @@
 | `src/ui/position.js` | The position of the phone: one read, the fresh fix and the read with no prompt (LOC-7, LOC-8) | `geo`, `ui/context` |
 | `src/ui/roulette.js` | The Roulette section: the Places and Dishes switch, the chips, the wheel and its spin, the result card and the empty state (RUL-10 to RUL-15) | `roulette`, `places`, `geo`, `ui/context`, `ui/place`, `ui/filters`, `ui/nav`, `ui/position` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-2), the cooking styles (SET-3), the delete of the sample places (ONB-6), and the text of the page in its language | `places`, `cuisines`, `onboarding`, `storage`, `i18n`, `ds/sheet`, `ui/context`, `ui/update`, `ui/onboarding`, `ui/account`, `ui/photos`, `ui/layer` |
-| `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
+| `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls`, `ui/nav` |
 | `src/ui/whatsnew.js` | The release notes sheet, its Settings row and the seen version | `whatsnew`, `onboarding`, `i18n`, `storage`, `ds/sheet`, `ui/context`, `ui/layer` |
 | `src/ui/account.js` | The account screens, Another account and the group Account of Settings with the sync state (ACC-1 to ACC-11, SYN-10, SYN-11) | `auth`, `session`, `config`, `places`, `sync`, `ui/context`, `ui/layer` |
 | `src/ui/sync.js` | The triggers of the sync and the photos of a sync (SYN-9, SYN-12) | `sync`, `photos`, `session`, `config`, `auth`, `ui/context`, `ui/account`, `ui/photos` |

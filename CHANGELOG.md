@@ -4,7 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
-No change.
+- A close of the walkthrough shows Explore (ONB-3): `closeOnboarding` calls `go` to `#/explore`, which
+  focuses the heading; on Explore already it focuses `#title`. Before, a walkthrough opened from Settings
+  closed back to Settings with the focus on `#show-onboarding`.
 
 ## 0.4.1 - 2026-12-11
 
