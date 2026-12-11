@@ -135,8 +135,14 @@ const option = (text, pressed, run) => {
 
 const markTiers = () => {
   const [from, to] = filters.tiers;
-  document.querySelectorAll('#filter-price [data-from]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.from) === from)));
-  document.querySelectorAll('#filter-price [data-to]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.to) === to)));
+  const range = document.querySelector('#filter-price .price-range');
+  range.style.setProperty('--from', from);
+  range.style.setProperty('--to', to);
+  for (const [input, tier] of [[$('filter-from'), from], [$('filter-to'), to]]) {
+    input.value = tier;
+    input.setAttribute('aria-valuetext', t(`tier.${tier}`));
+  }
+  range.querySelector('output').textContent = from === to ? t(`tier.${from}`) : t('filter.tiers', { from: t(`tier.${from}`), to: t(`tier.${to}`) });
 };
 
 // The part of the filter sheet of each chip that opens it.
@@ -194,20 +200,16 @@ export const bind = () => {
   $('filter-close').addEventListener('click', closeFilterSheet);
   bindSheetDrag($('filter-sheet'), { close: closeFilterSheet });
   $('filter-clear').addEventListener('click', clearFilter);
-  // A pick of one end moves the other end when it would cross it.
-  document.querySelectorAll('#filter-price [data-from]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const from = Number(button.dataset.from);
-      setFilters({ ...filters, tiers: [from, Math.max(from, filters.tiers[1])] });
-      render();
-    });
+  // A thumb that passes the other one pushes it along.
+  $('filter-from').addEventListener('input', (event) => {
+    const from = Number(event.target.value);
+    setFilters({ ...filters, tiers: [from, Math.max(from, filters.tiers[1])] });
+    render();
   });
-  document.querySelectorAll('#filter-price [data-to]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const to = Number(button.dataset.to);
-      setFilters({ ...filters, tiers: [Math.min(to, filters.tiers[0]), to] });
-      render();
-    });
+  $('filter-to').addEventListener('input', (event) => {
+    const to = Number(event.target.value);
+    setFilters({ ...filters, tiers: [Math.min(to, filters.tiers[0]), to] });
+    render();
   });
   $('filter-max').addEventListener('submit', (event) => {
     event.preventDefault();

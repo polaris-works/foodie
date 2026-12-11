@@ -4,6 +4,9 @@ User-visible changes, newest first.
 
 ## Unreleased
 
+- The Price part of the filter sheet is one slider with two thumbs (`#filter-from`, `#filter-to`, two
+  `type="range"` inputs over tiers 1 to 4) in place of the From and To tier-pickers. `filters.tiers`
+  is unchanged (PLC-34).
 - The add button (`.fab`) draws the `plus` icon of `icons.svg` as a block with auto margins, in place
   of the text `+`, which sat on the font baseline: 24px from the top, 15px from the bottom.
 

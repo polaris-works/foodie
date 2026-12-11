@@ -265,6 +265,11 @@
      @summary The parts of the filter sheet: one shows at a time, by the chip that opened it. Price is one slider with two thumbs over the four tiers (From and To); Distance and Cuisine are clusters of chips; Max price is a price field with Apply.
      @part filter-part  One part of the sheet.
      @part filter-hint  A line of help above a field, in muted text.
+     @part price-range        The Price part: the value, the track and the tier names under it. --from and --to are the tiers of the fill.
+     @part price-range-value  The range as text, above the track.
+     @part price-range-track  The rail with the fill from --from to --to; it holds the two inputs.
+     @part price-range-input  One thumb, a type="range" input from 1 to 4: From first, To second. Only its thumb takes the pointer.
+     @part price-range-ticks  The four tier names, each under its stop, hidden from assistive technology.
      @example <div class="filter-part"><p class="filter-hint">Dishes with no price or a higher price drop out.</p><div class="input-row"><input class="input" type="text" inputmode="decimal" aria-label="Max price"><button class="button primary" type="button">Apply</button></div></div> */
   .filter-part {
     min-width: 0;
@@ -302,7 +307,7 @@
     content: '';
     position: absolute;
     top: 50%;
-    height: 6px;
+    height: var(--space-1);
     border-radius: var(--radius-pill);
     transform: translateY(-50%);
   }
@@ -338,7 +343,7 @@
   .price-range-input::-webkit-slider-thumb {
     width: var(--thumb);
     height: var(--thumb);
-    border: 3px solid var(--primary);
+    border: var(--space-1) solid var(--primary);
     border-radius: 50%;
     background: var(--surface);
     box-shadow: var(--shadow-s);
@@ -351,7 +356,7 @@
     box-sizing: border-box;
     width: var(--thumb);
     height: var(--thumb);
-    border: 3px solid var(--primary);
+    border: var(--space-1) solid var(--primary);
     border-radius: 50%;
     background: var(--surface);
     box-shadow: var(--shadow-s);

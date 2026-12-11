@@ -266,9 +266,14 @@
 
   /* @component filter-sheet
      @scope explore
-     @summary The parts of the filter sheet: one shows at a time, by the chip that opened it. Price is two tier-pickers (From and To); Distance is a cluster of chips, Cuisine headed clusters by group; Max price is a price field with Apply.
+     @summary The parts of the filter sheet: one shows at a time, by the chip that opened it. Price is one slider with two thumbs over the four tiers (From and To); Distance is a cluster of chips, Cuisine headed clusters by group; Max price is a price field with Apply.
      @part filter-part  One part of the sheet.
      @part filter-hint  A line of help above a field, in muted text.
+     @part price-range        The Price part: the value, the track and the tier names under it. --from and --to are the tiers of the fill.
+     @part price-range-value  The range as text, above the track.
+     @part price-range-track  The rail with the fill from --from to --to; it holds the two inputs.
+     @part price-range-input  One thumb, a type="range" input from 1 to 4: From first, To second. Only its thumb takes the pointer.
+     @part price-range-ticks  The four tier names, each under its stop, hidden from assistive technology.
      @part filter-groups  The Cuisine part: one filter-group per group of cuisines, then the cluster of Other.
      @part filter-group  One group: its heading over its cluster of chips.
      @part filter-group-head  The small muted heading of a group.
@@ -281,6 +286,112 @@
     margin: var(--space-2) 0;
     color: var(--muted);
     font-size: var(--text-s);
+  }
+
+  /* Price: two range inputs laid on one track. Only the thumbs take the pointer, so each end drags on its own.
+     The --primary fill runs from --from to --to, tiers 1 to 4; the track is inset by half a thumb so the fill meets the thumb centres. */
+  .price-range {
+    --thumb: 28px;
+    --step: calc((100% - var(--thumb)) / 3);
+    padding: var(--space-2) 0;
+  }
+
+  .price-range-value {
+    display: block;
+    font-size: var(--text-l);
+    font-weight: var(--weight-strong);
+    text-align: center;
+  }
+
+  .price-range-track {
+    position: relative;
+    height: var(--tap);
+    margin-top: var(--space-2);
+  }
+
+  .price-range-track::before,
+  .price-range-track::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: var(--space-1);
+    border-radius: var(--radius-pill);
+    transform: translateY(-50%);
+  }
+
+  .price-range-track::before {
+    left: calc(var(--thumb) / 2);
+    right: calc(var(--thumb) / 2);
+    background: var(--surface-2);
+  }
+
+  .price-range-track::after {
+    left: calc(var(--thumb) / 2 + (var(--from) - 1) * var(--step));
+    width: calc((var(--to) - var(--from)) * var(--step));
+    background: var(--primary);
+  }
+
+  .price-range-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+  }
+
+  .price-range-input::-webkit-slider-runnable-track {
+    background: none;
+  }
+
+  .price-range-input::-webkit-slider-thumb {
+    width: var(--thumb);
+    height: var(--thumb);
+    border: var(--space-1) solid var(--primary);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-s);
+    cursor: grab;
+    pointer-events: auto;
+    appearance: none;
+  }
+
+  .price-range-input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--thumb);
+    height: var(--thumb);
+    border: var(--space-1) solid var(--primary);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: var(--shadow-s);
+    cursor: grab;
+    pointer-events: auto;
+  }
+
+  .price-range-input:focus-visible {
+    outline: none;
+  }
+
+  .price-range-input:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .price-range-input:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  .price-range-ticks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 calc(var(--thumb) / 2 - var(--step) / 2);
+    color: var(--muted);
+    font-size: var(--text-s);
+    text-align: center;
   }
 
   /* Cuisine: one headed cluster per group (My styles, Cuisines of the world, Dishes, Diets, Breakfast and treats), Other last. */

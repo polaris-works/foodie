@@ -202,8 +202,10 @@ section, the `#place-sheet`, the `#dish-sheet` and the `#filter-sheet` of `index
   Escape close it. **Clear filter**, in the foot of every part but Distance, sets the default of
   PLC-15 for that part.
 - **PLC-34** **Price** shows `filter.price` for `[1, 4]`, one `tier.<n>` for one tier, else
-  `filter.tiers`. Its part has **From** and **To**, four tier segments each; a pick of one end
-  moves the other end to it when they would cross. **Cuisine** shows `filter.cuisine` with none,
+  `filter.tiers`. Its part is one slider over the four tiers with two thumbs, **From** (left)
+  and **To** (right), two range inputs with `aria-valuetext` `tier.<n>`; the value above it is
+  one `tier.<n>` when they meet, else `filter.tiers`. A thumb that passes the other one pushes it
+  along. **Cuisine** shows `filter.cuisine` with none,
   the emoji and name of one, else `filter.cuisines` with the count. It counts only the ids that
   PLC-16 applies. Its part has, for each section of `cuisineSections(state.cuisines)` but
   `other`, a muted heading `cuisine.group.<group>` over one chip for each of its cuisines, then the chip of `other`

@@ -126,12 +126,13 @@ test('the filter sheet has a veil, a dialog with Done, the four parts and Clear 
   assert.match(layer, /<footer class="sheet-foot"><button id="filter-clear" class="button outline wide" type="button" data-i18n="filter.clear"><\/button><\/footer>/);
 });
 
-test('the price part of the filter sheet has From and To, four tiers each (PLC-34)', () => {
-  const [part = ''] = filterSheet().match(/<div id="filter-price"[\s\S]*?<\/div>\s*<\/fieldset>\s*<\/div>/) ?? [];
-  const ends = (name) => [...part.matchAll(new RegExp(`<button class="segment" type="button" data-${name}="(\\d)" data-i18n="tier\\.(\\d)"><\/button>`, 'g'))].map(([, tier, key]) => [tier, key]);
-  const tiers = [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']];
-  assert.deepEqual(ends('from'), tiers);
-  assert.deepEqual(ends('to'), tiers);
+test('the price part of the filter sheet is one slider with a From and a To thumb over four tiers (PLC-34)', () => {
+  const [part = ''] = filterSheet().match(/<div id="filter-price"[\s\S]*?<div id="filter-distance"/) ?? [];
+  for (const name of ['from', 'to']) {
+    assert.match(part, new RegExp(`<input id="filter-${name}" class="price-range-input" type="range" min="1" max="4" step="1" data-${name} data-i18n-attr="aria-label:filter\\.${name}">`), name);
+  }
+  assert.ok(part.indexOf('filter-from') < part.indexOf('filter-to'));
+  assert.deepEqual([...part.matchAll(/<span data-i18n="tier\.(\d)"><\/span>/g)].map(([, tier]) => tier), ['1', '2', '3', '4']);
 });
 
 const roulette = () => body.match(/<section id="roulette" class="roulette" hidden>[\s\S]*?<\/section>/)?.[0] ?? '';

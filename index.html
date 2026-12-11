@@ -290,14 +290,11 @@
         <header class="sheet-head"><h2 id="filter-sheet-title" class="sheet-title main"></h2><button id="filter-close" class="button tonal" type="button" data-i18n="filter.done"></button></header>
         <div class="sheet-body">
           <div id="filter-price" class="filter-part" hidden>
-            <fieldset class="place-group">
-              <legend class="field-label" data-i18n="filter.from"></legend>
-              <div class="segmented tier-picker"><button class="segment" type="button" data-from="1" data-i18n="tier.1"></button><button class="segment" type="button" data-from="2" data-i18n="tier.2"></button><button class="segment" type="button" data-from="3" data-i18n="tier.3"></button><button class="segment" type="button" data-from="4" data-i18n="tier.4"></button></div>
-            </fieldset>
-            <fieldset class="place-group">
-              <legend class="field-label" data-i18n="filter.to"></legend>
-              <div class="segmented tier-picker"><button class="segment" type="button" data-to="1" data-i18n="tier.1"></button><button class="segment" type="button" data-to="2" data-i18n="tier.2"></button><button class="segment" type="button" data-to="3" data-i18n="tier.3"></button><button class="segment" type="button" data-to="4" data-i18n="tier.4"></button></div>
-            </fieldset>
+            <div class="price-range">
+              <output class="price-range-value" for="filter-from filter-to"></output>
+              <div class="price-range-track"><input id="filter-from" class="price-range-input" type="range" min="1" max="4" step="1" data-from data-i18n-attr="aria-label:filter.from"><input id="filter-to" class="price-range-input" type="range" min="1" max="4" step="1" data-to data-i18n-attr="aria-label:filter.to"></div>
+              <div class="price-range-ticks" aria-hidden="true"><span data-i18n="tier.1"></span><span data-i18n="tier.2"></span><span data-i18n="tier.3"></span><span data-i18n="tier.4"></span></div>
+            </div>
           </div>
           <div id="filter-distance" class="filter-part cluster" hidden></div>
           <div id="filter-cuisine" class="filter-part filter-groups" hidden></div>
